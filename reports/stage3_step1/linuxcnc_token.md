@@ -22,9 +22,9 @@
 | lc01 | 1.00 | 0.29 | 1.00 | 1.00 | нет | This section describes the recommended way to download and make a fresh install of Linu… |
 | lc02 | 1.00 | 0.27 | 1.00 | 1.00 | нет | See the table below for details. However for code testing and simulation it is possible… |
 | lc03 | 1.00 | 0.32 | 0.75 | 1.00 | нет | See the table below for details. However for code testing and simulation it is possible… |
-| lc04 | 1.00 | 0.39 | 1.00 | 1.00 | нет | Software for LinuxCNC to download is presented on the project’s [Downloads page](https:… |
-| lc05 | 1.00 | 0.17 | 1.00 | 1.00 | нет | Software for LinuxCNC to download is presented on the project’s [Downloads page](https:… |
-| lc06 | 1.00 | 0.25 | 1.00 | 1.00 | нет | Software for LinuxCNC to download is presented on the project’s [Downloads page](https:… |
+| lc04 | 1.00 | 0.39 | 1.00 | 1.00 | нет | Software for LinuxCNC to download is presented on the project’s [Downloads page](https://linuxcnc.org/downloads/)… |
+| lc05 | 1.00 | 0.17 | 1.00 | 1.00 | нет | Software for LinuxCNC to download is presented on the project’s [Downloads page](https://linuxcnc.org/downloads/)… |
+| lc06 | 1.00 | 0.25 | 1.00 | 1.00 | нет | Software for LinuxCNC to download is presented on the project’s [Downloads page](https://linuxcnc.org/downloads/)… |
 | lc07 | 1.00 | 0.36 | 1.00 | 1.00 | нет | `zsync` is a download application that efficiently resumes interrupted downloads and ef… |
 | lc08 | 1.00 | 0.18 | 1.00 | 1.00 | нет | `zsync` is a download application that efficiently resumes interrupted downloads and ef… |
 | lc09 | 1.00 | 0.25 | 1.00 | 1.00 | нет | (This step is unnecessary if you used `zsync`.)  1. After downloading, verify the check… |
@@ -55,7 +55,7 @@
 | lc34 | 1.00 | 0.40 | 1.00 | 1.00 | нет | on the next invocation of the Configuration Selector.  The Configuration Selector offer… |
 | lc35 | 1.00 | 0.29 | 1.00 | 1.00 | нет | All configurations listed under Sample Configurations/sim are intended to run on any co… |
 | lc36 | 1.00 | 0.29 | 0.25 | 1.00 | нет | in a text file named after a specific configuration (`inifilename.txt`). That latter tw… |
-| lc37 | — | — | — | — | нет ✘ (ловушка) | Software for LinuxCNC to download is presented on the project’s [Downloads page](https:… |
+| lc37 | — | — | — | — | нет ✘ (ловушка) | Software for LinuxCNC to download is presented on the project’s [Downloads page](https://linuxcnc.org/downloads/)… |
 | lc38 | — | — | — | — | нет ✘ (ловушка) | The LinuxCNC Live/Install ISO Image is a hybrid ISO image which can be written directly… |
 | lc39 | — | — | — | — | нет ✘ (ловушка) | When starting LinuxCNC (from the CNC menu or from the command line without specifying a… |
 | lc40 | — | — | — | — | нет ✘ (ловушка) | Download and install [Balena Etcher](https://etcher.balena.io/#download-etcher) (Linux,… |
