@@ -8,3 +8,7 @@ tmp/
 # Полные извлечённые тексты PDF-аудита — большие и воспроизводятся скриптом
 reports/pdf_audit/linuxcnc_before.txt
 reports/pdf_audit/linuxcnc_after.txt
+
+# Промежуточные состояния длительных прогонов; итоговые JSON сохраняются отдельно
+reports/**/checkpoint.json
+reports/**/reranker_checkpoint.json

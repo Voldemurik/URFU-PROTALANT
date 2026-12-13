@@ -19,11 +19,19 @@ from pathlib import Path
 from techdoc_assistant.chunking import split_documents
 from techdoc_assistant.config import Config
 from techdoc_assistant.documents import Chunk, Document
-from techdoc_assistant.embeddings import Embedder, OllamaEmbedder
+from techdoc_assistant.embeddings import Embedder, OllamaEmbedder, SentenceTransformerEmbedder
 from techdoc_assistant.llm import LLM, OllamaLLM
 from techdoc_assistant.loaders import load_documents
 from techdoc_assistant.ollama_client import OllamaClient
-from techdoc_assistant.prompts import NO_ANSWER_MARKER, SYSTEM_PROMPT, build_user_prompt, is_refusal
+from techdoc_assistant.prompts import (
+    NO_ANSWER_MARKER,
+    VERIFICATION_SYSTEM_PROMPT,
+    build_user_prompt,
+    build_verification_prompt,
+    get_system_prompt,
+    is_refusal,
+    verification_rejects,
+)
 from techdoc_assistant.retriever import Hit, HybridRetriever
 from techdoc_assistant.vector_store import VectorStore
 
@@ -90,9 +98,15 @@ class RagPipeline:
     ):
         self.config = config or Config()
         client: OllamaClient | None = None
-        if embedder is None or llm is None:
+        needs_ollama_embeddings = self.config.embeddings.provider == "ollama"
+        if embedder is None and needs_ollama_embeddings or llm is None:
             client = OllamaClient(self.config.ollama)
-        self.embedder: Embedder = embedder or OllamaEmbedder(client, self.config.embeddings)  # type: ignore[arg-type]
+        if embedder is not None:
+            self.embedder = embedder
+        elif needs_ollama_embeddings:
+            self.embedder = OllamaEmbedder(client, self.config.embeddings)  # type: ignore[arg-type]
+        else:
+            self.embedder = SentenceTransformerEmbedder(self.config.embeddings)
         self.llm: LLM = llm or OllamaLLM(client, self.config.llm)  # type: ignore[arg-type]
         self.store = store or VectorStore(embedder_name=self.embedder.name)
         self.retriever = HybridRetriever(self.store, self.embedder, self.config.retrieval)
@@ -158,9 +172,20 @@ class RagPipeline:
                 latency_s=time.perf_counter() - started,
             )
         chunks = [hit.chunk for hit in hits]
-        raw = self.llm.generate(SYSTEM_PROMPT, build_user_prompt(question, chunks))
+        raw = self.llm.generate(
+            get_system_prompt(self.config.answer.prompt_profile),
+            build_user_prompt(question, chunks),
+        )
         text = raw.strip()
         refused = is_refusal(text)
+        if self.config.answer.verification and not refused:
+            verdict = self.llm.generate(
+                VERIFICATION_SYSTEM_PROMPT,
+                build_verification_prompt(question, text, chunks),
+            )
+            if verification_rejects(verdict):
+                text = NO_ANSWER_MARKER
+                refused = True
         citations = [] if refused else _extract_citations(text, chunks)
         return Answer(
             question=question,

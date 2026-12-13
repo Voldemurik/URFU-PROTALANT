@@ -1,0 +1,33 @@
+ollama:
+  host: http://localhost:11434
+  timeout: 600.0
+embeddings:
+  model: qwen3-embedding:0.6b
+  batch_size: 8
+  provider: ollama
+  device: cpu
+llm:
+  model: qwen3.5:0.8b
+  temperature: 0.1
+  num_ctx: 8192
+  think: false
+  max_tokens: 1024
+answer:
+  prompt_profile: strict
+  verification: true
+chunking:
+  chunk_size: 1200
+  chunk_overlap: 150
+  min_chunk_size: 80
+retrieval:
+  top_k: 3
+  candidates: 20
+  hybrid: true
+  bm25_normalization: token
+  rrf_k: 60
+  min_score: 0.0
+  reranker_model: ""
+  reranker_candidates: 20
+  reranker_batch_size: 8
+  reranker_device: cpu
+index_dir: storage/index_stage4_final

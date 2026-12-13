@@ -7,8 +7,10 @@ ollama:
   timeout: 600.0                 # секунд; первая загрузка модели в память бывает долгой
 
 embeddings:
-  model: qwen3-embedding:0.6b                  # многоязычная модель эмбеддингов; альтернативы: bge-m3, nomic-embed-text-v2-moe
+  model: qwen3-embedding:0.6b                  # многоязычная модель эмбеддингов; альтернатива: bge-m3
   batch_size: 4
+  provider: ollama                             # ollama или sentence_transformers (локальные веса Hugging Face)
+  device: cpu
 
 llm:
   model: qwen3.5:0.8b              # для более сильных машин qwen3.5:9b, qwen3.5:27b или gemma4:12b
@@ -16,6 +18,10 @@ llm:
   num_ctx: 8192                  # контекстное окно в токенах (top_k × chunk_size должно помещаться)
   think: false                   # выключить режим рассуждений «думающих» моделей (быстрее)
   max_tokens: 1024
+
+answer:
+  prompt_profile: baseline                     # strict — усиленные правила против догадок и противоречий
+  verification: false                          # true — второй проход SUPPORTED/REJECT поверх готового ответа
 
 chunking:
   chunk_size: 900                # символов в фрагменте
@@ -29,5 +35,9 @@ retrieval:
   bm25_normalization: token      # token — исходные словоформы; lemma — русские леммы (extra: morphology)
   rrf_k: 60
   min_score: 0.0                 # отсечка по RRF-скору; шкала мала: максимум 2/(rrf_k+1) ≈ 0.033, обычно 0.01–0.03
+  reranker_model: ""             # пусто — выключено; BAAI/bge-reranker-v2-m3 — кросс-энкодер 568M
+  reranker_candidates: 20        # сколько верхних кандидатов RRF переупорядочить
+  reranker_batch_size: 8
+  reranker_device: cpu
 
 index_dir: storage/index         # где хранится индекс

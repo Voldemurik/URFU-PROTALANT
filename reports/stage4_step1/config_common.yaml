@@ -1,0 +1,25 @@
+embeddings:
+  model: qwen3-embedding:0.6b
+  batch_size: 8
+  provider: ollama
+  device: cpu
+chunking:
+  chunk_size: 900
+  chunk_overlap: 150
+  min_chunk_size: 80
+retrieval:
+  top_k: 5
+  candidates: 20
+  hybrid: true
+  bm25_normalization: token
+  rrf_k: 60
+  min_score: 0.0
+  reranker_model: ""
+answer:
+  prompt_profile: baseline
+  verification: false
+llm:
+  temperature: 0.1
+  num_ctx: 8192
+  think: false
+  max_tokens: 1024

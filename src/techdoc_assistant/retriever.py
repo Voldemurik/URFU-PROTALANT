@@ -39,6 +39,12 @@ class HybridRetriever:
         self.embedder = embedder
         self.cfg = cfg or RetrievalConfig()
         self.bm25 = self._build_bm25()
+        self._reranker = None
+        self.reranker = None
+
+    def set_reranker(self, scorer) -> None:
+        """Внедрить scorer; используется также для лёгких тестов без нейросети."""
+        self.reranker = scorer
 
     def _build_bm25(self) -> BM25Index:
         return BM25Index(normalization=self.cfg.bm25_normalization).build(
@@ -74,4 +80,28 @@ class HybridRetriever:
         hits = sorted(fused.values(), key=lambda h: (-h.score, h.chunk.chunk_id))
         if self.cfg.min_score > 0:
             hits = [h for h in hits if h.score >= self.cfg.min_score]
+        if self.cfg.reranker_model:
+            hits = self._rerank(query, hits)
         return hits[:top_k]
+
+    def _rerank(self, query: str, hits: list[Hit]) -> list[Hit]:
+        candidates = hits[: self.cfg.reranker_candidates]
+        if self.reranker is None:
+            if self._reranker is None:
+                from techdoc_assistant.reranker import CrossEncoderReranker
+
+                self._reranker = CrossEncoderReranker(
+                    self.cfg.reranker_model,
+                    device=self.cfg.reranker_device,
+                    batch_size=self.cfg.reranker_batch_size,
+                )
+            self.reranker = self._reranker
+        scores = self.reranker.score(query, [hit.chunk.index_text() for hit in candidates])
+        if len(scores) != len(candidates):
+            raise ValueError("Кросс-энкодер вернул неверное число оценок")
+        for hit, score in zip(candidates, scores, strict=True):
+            hit.details["rrf"] = hit.score
+            hit.details["reranker"] = score
+            hit.score = score
+        reranked = sorted(candidates, key=lambda h: (-h.score, h.chunk.chunk_id))
+        return reranked + hits[len(candidates) :]

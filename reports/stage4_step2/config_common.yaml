@@ -1,0 +1,17 @@
+chunking:
+  chunk_size: 900
+  chunk_overlap: 150
+  min_chunk_size: 80
+retrieval:
+  top_k: 5
+  candidates: 20
+  hybrid: true
+  bm25_normalization: token
+  rrf_k: 60
+  min_score: 0.0
+  reranker_model: ""
+answer:
+  prompt_profile: baseline
+  verification: false
+# По очереди: qwen3-embedding:0.6b и bge-m3:latest.
+# Генерация заменена ExtractiveLLM, чтобы сравнивать только поиск.

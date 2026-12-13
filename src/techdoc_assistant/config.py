@@ -29,6 +29,12 @@ class EmbeddingConfig:
 
     model: str = "qwen3-embedding:0.6b"  # многоязычная, лёгкая; хорошо работает с русским
     batch_size: int = 16
+    provider: str = "ollama"  # ollama или sentence_transformers
+    device: str = "cpu"
+
+    def __post_init__(self) -> None:
+        if self.provider not in {"ollama", "sentence_transformers"}:
+            raise ValueError("embeddings.provider должен быть 'ollama' или 'sentence_transformers'")
 
 
 @dataclass
@@ -40,6 +46,18 @@ class LLMConfig:
     num_ctx: int = 8192  # размер контекстного окна в токенах
     think: bool = False  # для «думающих» моделей: отключаем цепочку рассуждений
     max_tokens: int = 1024
+
+
+@dataclass
+class AnswerConfig:
+    """Поведение генерации ответа и дополнительной проверки."""
+
+    prompt_profile: str = "baseline"  # baseline — исходный промпт; strict — усиленные ограничения
+    verification: bool = False  # второй проход: отклонить ответ, не подтверждённый контекстом
+
+    def __post_init__(self) -> None:
+        if self.prompt_profile not in {"baseline", "strict"}:
+            raise ValueError("answer.prompt_profile должен быть 'baseline' или 'strict'")
 
 
 @dataclass
@@ -61,6 +79,10 @@ class RetrievalConfig:
     bm25_normalization: str = "token"  # token — исходные словоформы; lemma — русские леммы pymorphy3
     rrf_k: int = 60  # константа Reciprocal Rank Fusion
     min_score: float = 0.0  # отсечка по RRF-скору (0 — без отсечки); шкала: максимум 2/(rrf_k+1) ≈ 0.033
+    reranker_model: str = ""  # пусто — выключено; например BAAI/bge-reranker-v2-m3
+    reranker_candidates: int = 20  # верхние кандидаты RRF, оцениваемые кросс-энкодером
+    reranker_batch_size: int = 8
+    reranker_device: str = "cpu"
 
     def __post_init__(self) -> None:
         if self.bm25_normalization not in {"token", "lemma"}:
@@ -68,6 +90,8 @@ class RetrievalConfig:
                 "retrieval.bm25_normalization должен быть 'token' или 'lemma', "
                 f"получено: {self.bm25_normalization!r}"
             )
+        if self.candidates < 1 or self.reranker_candidates < 1 or self.reranker_batch_size < 1:
+            raise ValueError("candidates и параметры переранжирования должны быть положительными")
 
 
 @dataclass
@@ -77,6 +101,7 @@ class Config:
     ollama: OllamaConfig = field(default_factory=OllamaConfig)
     embeddings: EmbeddingConfig = field(default_factory=EmbeddingConfig)
     llm: LLMConfig = field(default_factory=LLMConfig)
+    answer: AnswerConfig = field(default_factory=AnswerConfig)
     chunking: ChunkingConfig = field(default_factory=ChunkingConfig)
     retrieval: RetrievalConfig = field(default_factory=RetrievalConfig)
     index_dir: Path = Path("storage/index")

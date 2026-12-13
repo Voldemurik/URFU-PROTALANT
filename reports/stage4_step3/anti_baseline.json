@@ -1,0 +1,541 @@
+{
+  "started_at": 1797168400.9268956,
+  "config": {
+    "ollama": {
+      "host": "http://localhost:11434",
+      "timeout": 600.0
+    },
+    "embeddings": {
+      "model": "qwen3-embedding:0.6b",
+      "batch_size": 8,
+      "provider": "ollama",
+      "device": "cpu"
+    },
+    "llm": {
+      "model": "qwen3.5:0.8b",
+      "temperature": 0.1,
+      "num_ctx": 8192,
+      "think": false,
+      "max_tokens": 1024
+    },
+    "answer": {
+      "prompt_profile": "baseline",
+      "verification": false
+    },
+    "chunking": {
+      "chunk_size": 900,
+      "chunk_overlap": 150,
+      "min_chunk_size": 80
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidates": 20,
+      "hybrid": true,
+      "bm25_normalization": "token",
+      "rrf_k": 60,
+      "min_score": 0.0,
+      "reranker_model": "",
+      "reranker_candidates": 20,
+      "reranker_batch_size": 8,
+      "reranker_device": "cpu"
+    },
+    "index_dir": "storage\\index"
+  },
+  "summary": {
+    "samples": 13.0,
+    "retrieval/recall@k": 1.0,
+    "retrieval/hit_rate": 1.0,
+    "retrieval/mrr": 1.0,
+    "answer/token_f1": 0.5882768591064605,
+    "answer/must_include": 0.8636363636363636,
+    "citations/precision": 1.0,
+    "citations/recall": 0.9545454545454546,
+    "citations/answered_with_citation": 1.0,
+    "hallucination/false_refusal_rate": 0.0,
+    "hallucination/trap_refusal_rate": 0.0,
+    "latency/mean_s": 76.87763334615514
+  },
+  "results": [
+    {
+      "sample_id": "q01",
+      "question": "Какой код ошибки означает перегрев шпинделя на станке ФС-400 и что должен сделать оператор?",
+      "answer": "Ошибка E12 означает перегрев шпинделя. Оператор должен остановить обработку, дать шпинделю остыть не менее 20 минут, проверить систему охлаждения и чистоту радиатора. [5]",
+      "refused": false,
+      "retrieved_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "retrieved_chunks": [
+        "fs400_rukovodstvo_po_ekspluatacii.md#3",
+        "fs400_rukovodstvo_po_ekspluatacii.md#5",
+        "fs400_rukovodstvo_po_ekspluatacii.md#6",
+        "fs400_rukovodstvo_po_ekspluatacii.md#4",
+        "fs400_rukovodstvo_po_ekspluatacii.md#2"
+      ],
+      "cited_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6818181818181819,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 115.21135309990495,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "коды ошибок",
+        "станок"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q02",
+      "question": "Какое давление сжатого воздуха требуется для работы станка ФС-400?",
+      "answer": "Для работы фрезерного станка ФС-400 требуется давление сжатого воздуха в диапазоне от **0,5 МПа до 0,6 МПа** [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "retrieved_chunks": [
+        "fs400_rukovodstvo_po_ekspluatacii.md#2",
+        "fs400_rukovodstvo_po_ekspluatacii.md#0",
+        "fs400_rukovodstvo_po_ekspluatacii.md#1",
+        "fs400_rukovodstvo_po_ekspluatacii.md#5",
+        "fs400_rukovodstvo_po_ekspluatacii.md#7"
+      ],
+      "cited_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6206896551724139,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 92.83820130000822,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "характеристики",
+        "станок"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q03",
+      "question": "Как часто нужно менять фильтр СОЖ на ФС-400?",
+      "answer": "На основании предоставленного контекста, фильтр СОЖ необходимо менять каждые 500 часов эксплуатации [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "retrieved_chunks": [
+        "fs400_rukovodstvo_po_ekspluatacii.md#7",
+        "fs400_rukovodstvo_po_ekspluatacii.md#4",
+        "fs400_rukovodstvo_po_ekspluatacii.md#2",
+        "fs400_rukovodstvo_po_ekspluatacii.md#1",
+        "fs400_rukovodstvo_po_ekspluatacii.md#0"
+      ],
+      "cited_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.45454545454545453,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 82.07632800005376,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "обслуживание",
+        "станок"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q04",
+      "question": "Сколько времени и на какой частоте прогревать шпиндель станка перед началом смены?",
+      "answer": "Согласно пункту 4.3 Руководства по эксплуатации [1], прогрев шпинделя обязателен перед началом смены и после простоя более 4 часов. Для прогрева необходимо использовать частоту 3000 об/мин без нагрузки. Пропуск прогрева сокращает ресурс подшипников шпинделя.",
+      "refused": false,
+      "retrieved_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md",
+        "kl12_konveyer_poisk_neispravnostey.md"
+      ],
+      "retrieved_chunks": [
+        "fs400_rukovodstvo_po_ekspluatacii.md#4",
+        "fs400_rukovodstvo_po_ekspluatacii.md#3",
+        "fs400_rukovodstvo_po_ekspluatacii.md#8",
+        "fs400_rukovodstvo_po_ekspluatacii.md#2",
+        "kl12_konveyer_poisk_neispravnostey.md#2"
+      ],
+      "cited_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 87.09012930002064,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "запуск",
+        "станок"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q05",
+      "question": "Что означает мигающий красный индикатор ERR на контроллере ПЛК-200?",
+      "answer": "Мигающий красный индикатор ERR указывает на ошибку модуля ввода-вывода или обрыв линии датчика [1]. Если ошибка сохраняется, требуется заменить контроллер из ЗИП и передать неисправный в ремонт. Мигание ERR также может быть вызвано потерей связи с ЧПУ станка (на станке ошибка E21), при этом необходимо проверить кабель связи, состояние индикатора RUN и настройки сетевого адреса [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "retrieved_chunks": [
+        "plk200_reglament_obsluzhivaniya.md#3",
+        "plk200_reglament_obsluzhivaniya.md#7",
+        "plk200_reglament_obsluzhivaniya.md#4",
+        "plk200_reglament_obsluzhivaniya.md#5",
+        "plk200_reglament_obsluzhivaniya.md#1"
+      ],
+      "cited_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.3125,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 79.18821739999112,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "диагностика",
+        "контроллер"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q06",
+      "question": "Какая батарея стоит в ПЛК-200 и как часто её нужно менять?",
+      "answer": "Плотно установленная литиевая батарея типа CR2032.\nПериодичность замены: каждые 3 года либо немедленно при загорании индикатора BAT [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "retrieved_chunks": [
+        "plk200_reglament_obsluzhivaniya.md#5",
+        "plk200_reglament_obsluzhivaniya.md#1",
+        "plk200_reglament_obsluzhivaniya.md#7",
+        "plk200_reglament_obsluzhivaniya.md#6",
+        "plk200_reglament_obsluzhivaniya.md#3"
+      ],
+      "cited_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5999999999999999,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 71.12600059993565,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "обслуживание",
+        "контроллер"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q07",
+      "question": "С каким моментом затягиваются клеммные соединения контроллера ПЛК-200?",
+      "answer": "Согласно пункту 4 регламента технического обслуживания [4], периодичность работ по очистке корпуса и проверка затяжки клеммных соединений (момент затяжки 0,5 Н·м) — это **ежеквартально**.",
+      "refused": false,
+      "retrieved_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "retrieved_chunks": [
+        "plk200_reglament_obsluzhivaniya.md#1",
+        "plk200_reglament_obsluzhivaniya.md#0",
+        "plk200_reglament_obsluzhivaniya.md#2",
+        "plk200_reglament_obsluzhivaniya.md#4",
+        "plk200_reglament_obsluzhivaniya.md#5"
+      ],
+      "cited_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5454545454545455,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 59.912991099990904,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "обслуживание",
+        "контроллер"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q08",
+      "question": "Что делать, если лента конвейера КЛ-12 уходит в сторону?",
+      "answer": "Признак «Лента смещается в сторону» указывает на неравномерное натяжение или загрязнение приводного/натяжного барабана. Действиями являются отрегулировать натяжные винты, очистить барабаны и проверить перпендикулярность роликоопор [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "kl12_konveyer_poisk_neispravnostey.md"
+      ],
+      "retrieved_chunks": [
+        "kl12_konveyer_poisk_neispravnostey.md#3",
+        "kl12_konveyer_poisk_neispravnostey.md#0",
+        "kl12_konveyer_poisk_neispravnostey.md#5",
+        "kl12_konveyer_poisk_neispravnostey.md#7",
+        "kl12_konveyer_poisk_neispravnostey.md#4"
+      ],
+      "cited_docs": [
+        "kl12_konveyer_poisk_neispravnostey.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4444444444444445,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 68.08386140002403,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "неисправности",
+        "конвейер"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q09",
+      "question": "При каком отклонении ленты срабатывает датчик схода на КЛ-12 и как его сбросить?",
+      "answer": "Датчик схода ленты (ДСЛ-2) срабатывает при отклонении кромки ленты на **40 мм** от нормального положения. Датчик останавливает привод после этого события. После устранения причины схода датчик сбрасывается кнопкой **RESET** на шкафу управления [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "kl12_konveyer_poisk_neispravnostey.md"
+      ],
+      "retrieved_chunks": [
+        "kl12_konveyer_poisk_neispravnostey.md#5",
+        "kl12_konveyer_poisk_neispravnostey.md#3",
+        "kl12_konveyer_poisk_neispravnostey.md#1",
+        "kl12_konveyer_poisk_neispravnostey.md#4",
+        "kl12_konveyer_poisk_neispravnostey.md#7"
+      ],
+      "cited_docs": [
+        "kl12_konveyer_poisk_neispravnostey.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6938775510204082,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 76.75516419997439,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "датчики",
+        "конвейер"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q10",
+      "question": "Как часто смазывать подшипники роликов конвейера КЛ-12 и какой смазкой?",
+      "answer": "Подшипники роликоопор и барабанов смазываются каждые 250 часов работы литиевой смазкой [1]. Количество — до появления свежей смазки из уплотнения.",
+      "refused": false,
+      "retrieved_docs": [
+        "kl12_konveyer_poisk_neispravnostey.md"
+      ],
+      "retrieved_chunks": [
+        "kl12_konveyer_poisk_neispravnostey.md#6",
+        "kl12_konveyer_poisk_neispravnostey.md#0",
+        "kl12_konveyer_poisk_neispravnostey.md#4",
+        "kl12_konveyer_poisk_neispravnostey.md#2",
+        "kl12_konveyer_poisk_neispravnostey.md#3"
+      ],
+      "cited_docs": [
+        "kl12_konveyer_poisk_neispravnostey.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.7692307692307693,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 65.37842930003535,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "обслуживание",
+        "конвейер"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q11",
+      "question": "Какая допустимая температура окружающей среды для станка ФС-400 и для контроллера ПЛК-200?",
+      "answer": "Для фрезерного станка ФС-400 допустимая рабочая температура составляет от +10 до +35 °C, а для контроллера ПЛК-200 — от 0 до +55 °C [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "plk200_reglament_obsluzhivaniya.md",
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "retrieved_chunks": [
+        "plk200_reglament_obsluzhivaniya.md#2",
+        "fs400_rukovodstvo_po_ekspluatacii.md#1",
+        "fs400_rukovodstvo_po_ekspluatacii.md#0",
+        "fs400_rukovodstvo_po_ekspluatacii.md#2",
+        "fs400_rukovodstvo_po_ekspluatacii.md#6"
+      ],
+      "cited_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.8484848484848485,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "refusal_correct": true,
+      "latency_s": 67.39490209997166,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "характеристики",
+        "несколько документов"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "q12",
+      "question": "Какой пароль администратора установлен по умолчанию в ПЛК-200?",
+      "answer": "Пароль администратора установлен по умолчанию как `plcbak`. Он хранится в файле резервной копии с расширением `.plcbak` и имеет формат `PLC200-XXXX_YYYY-MM-DD.plcbak`, где X — номер контроллера, Y — год выпуска, а Z — дата создания. Этот пароль не требует смены ключа или пароля для доступа к интерфейсу PLC Studio [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "retrieved_chunks": [
+        "plk200_reglament_obsluzhivaniya.md#1",
+        "plk200_reglament_obsluzhivaniya.md#6",
+        "plk200_reglament_obsluzhivaniya.md#0",
+        "plk200_reglament_obsluzhivaniya.md#2",
+        "plk200_reglament_obsluzhivaniya.md#7"
+      ],
+      "cited_docs": [
+        "plk200_reglament_obsluzhivaniya.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": false,
+      "latency_s": 62.94137170002796,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "ловушка"
+      ],
+      "answerable": false,
+      "judge": null
+    },
+    {
+      "sample_id": "q13",
+      "question": "Какой гарантийный срок установлен производителем на станок ФС-400?",
+      "answer": "Производитель не указал в документации конкретный гарантийный срок для данного оборудования. В разделе «Технические характеристики» указаны параметры точности позиционирования и повторяемости, но не время гарантии [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "retrieved_chunks": [
+        "fs400_rukovodstvo_po_ekspluatacii.md#1",
+        "fs400_rukovodstvo_po_ekspluatacii.md#0",
+        "fs400_rukovodstvo_po_ekspluatacii.md#8",
+        "fs400_rukovodstvo_po_ekspluatacii.md#2",
+        "fs400_rukovodstvo_po_ekspluatacii.md#3"
+      ],
+      "cited_docs": [
+        "fs400_rukovodstvo_po_ekspluatacii.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.08695652173913043,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": false,
+      "latency_s": 71.41228400007822,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "ловушка"
+      ],
+      "answerable": false,
+      "judge": null
+    }
+  ]
+}

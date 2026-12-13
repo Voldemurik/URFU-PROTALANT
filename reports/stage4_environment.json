@@ -1,0 +1,19 @@
+{
+  "ollama_version": "0.40.22",
+  "python": "3.14.7",
+  "hardware": {
+    "ram_bytes": 8494747648,
+    "execution": "CPU"
+  },
+  "models": [
+    {"name": "qwen3:0.6b", "parameters": "751.63M", "quantization": "Q4_K_M", "bytes": 522653767, "digest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435"},
+    {"name": "qwen3.5:0.8b", "parameters": "752.39M", "quantization": "Q8_0", "bytes": 1322069277, "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c"},
+    {"name": "qwen3-embedding:0.6b", "parameters": "595.78M", "quantization": "Q8_0", "bytes": 639150858, "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"},
+    {"name": "bge-m3:latest", "parameters": "566.70M", "quantization": "F16", "bytes": 1157672605, "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"},
+    {"name": "BAAI/bge-reranker-v2-m3", "parameters": "568M", "execution": "sentence-transformers, CPU"}
+  ],
+  "not_run": [
+    {"name": "qwen3.5:2b", "reason": "1.88B параметров превышает уточнённый пользователем лимит 1.5B"},
+    {"name": "ai-sage/Giga-Embeddings-instruct", "reason": "около 3.4B параметров превышает лимит 1.5B; метрики не измерялись"}
+  ]
+}

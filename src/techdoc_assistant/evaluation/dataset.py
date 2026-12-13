@@ -38,6 +38,8 @@ class EvalSample:
     must_include: list[str] = field(default_factory=list)
     answerable: bool = True
     tags: list[str] = field(default_factory=list)
+    benchmark_language: str | None = None
+    source_sections: list[str] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> EvalSample:

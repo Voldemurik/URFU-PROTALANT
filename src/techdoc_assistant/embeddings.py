@@ -122,6 +122,36 @@ class OllamaEmbedder:
 _TOKEN_RE = re.compile(r"\w+", re.UNICODE)
 
 
+class SentenceTransformerEmbedder:
+    """Локальные эмбеддинги Hugging Face без сетевых запросов при инференсе."""
+
+    def __init__(self, cfg: EmbeddingConfig):
+        try:
+            from sentence_transformers import SentenceTransformer
+        except ModuleNotFoundError as exc:
+            raise ModuleNotFoundError(
+                'Для provider=sentence_transformers установите `pip install -e ".[local_embeddings]"`.'
+            ) from exc
+        self.cfg = cfg
+        self.model = SentenceTransformer(cfg.model, device=cfg.device)
+        self.dim: int | None = self.model.get_sentence_embedding_dimension()
+
+    @property
+    def name(self) -> str:
+        return f"sentence_transformers:{self.cfg.model}"
+
+    def embed(self, texts: list[str]) -> np.ndarray:
+        if not texts:
+            return np.zeros((0, self.dim or 0), dtype=np.float32)
+        vectors = self.model.encode(
+            texts,
+            batch_size=self.cfg.batch_size,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+        return np.asarray(vectors, dtype=np.float32)
+
+
 class HashingEmbedder:
     """Детерминированный «эмбеддер» без нейросети.
 
