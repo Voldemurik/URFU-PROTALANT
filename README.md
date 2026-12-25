@@ -16,7 +16,7 @@
   <img alt="Ollama" src="https://img.shields.io/badge/LLM-Ollama%20%C2%B7%20local-000000">
   <img alt="Ruff" src="https://img.shields.io/badge/code%20style-ruff-261230">
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
-  <img alt="Status" src="https://img.shields.io/badge/status-этап%203%20%C2%B7%20Повышение%20качества%20поиска%20и%20обработки%20PDF-yellow">
+  <img alt="Статус: этап 5" src="https://img.shields.io/badge/status-%D1%8D%D1%82%D0%B0%D0%BF%205%20%C2%B7%20%D0%94%D0%B5%D0%BC%D0%BE%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BA%20%D0%BF%D1%80%D0%BE%D0%BC%D0%B5%D0%B6%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B5-yellow">
 </p>
 
 <p align="center">
