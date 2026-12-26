@@ -1,0 +1,129 @@
+{
+  "recalculation": "is_refusal v3 (офлайн, без вызова LLM)",
+  "package_version": "1.1.6",
+  "source_summary_sha256": "f1b084e31493f589c5435ca7bcc4b4f59361a096fb6d4198765c2b16de759362",
+  "pairs": [
+    {
+      "answerer": "qwen3.5:4b",
+      "judge": "qwen3.5:9b",
+      "summary": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5038287982794604,
+        "answer/must_include": 0.801418439716312,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 1.0,
+        "hallucination/false_refusal_rate": 0.0,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.142092817547647,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9536363636363637,
+        "judge/completeness": 0.9454545454545454,
+        "judge/hallucination_rate": 0.046363636363636274
+      },
+      "judge_unparsed": 0,
+      "source_report_json": "pairs/qwen3_5_4b__qwen3_5_9b_ffceba3773/report.json",
+      "source_report_sha256": "17123976419eeb390654b86deaefd7e096486d663094dac53abc2dc123e3dc8b"
+    },
+    {
+      "answerer": "qwen3.5:9b",
+      "judge": "qwen3.5:27b",
+      "summary": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5136576959690332,
+        "answer/must_include": 0.7588652482269503,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.9361702127659575,
+        "hallucination/false_refusal_rate": 0.06382978723404255,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 1.1269919030960989,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9327272727272726,
+        "judge/completeness": 0.9427272727272727,
+        "judge/hallucination_rate": 0.06727272727272737
+      },
+      "judge_unparsed": 0,
+      "source_report_json": "pairs/qwen3_5_9b__qwen3_5_27b_4ddebe9ffc/report.json",
+      "source_report_sha256": "19d290f22699fcb228cc839948ce6cfe23883d22fcf98ddc9f2e8a7bdc96536a"
+    },
+    {
+      "answerer": "qwen3.5:4b",
+      "judge": "qwen3.5:27b",
+      "summary": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5038287982794604,
+        "answer/must_include": 0.801418439716312,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 1.0,
+        "hallucination/false_refusal_rate": 0.0,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.142092817547647,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9518181818181819,
+        "judge/completeness": 0.9454545454545454,
+        "judge/hallucination_rate": 0.048181818181818103
+      },
+      "judge_unparsed": 0,
+      "source_report_json": "pairs/qwen3_5_4b__qwen3_5_27b_0de10dc92d/report.json",
+      "source_report_sha256": "ab626c4f4f9c3069474d4ad534319660f7e7b09d50c284a516d983430989141a"
+    }
+  ],
+  "changed_items": [
+    {
+      "sample_id": "lc98",
+      "answerable": true,
+      "was_refused_v2": true,
+      "now_refused_v3": false,
+      "must_include_coverage": 1.0,
+      "token_f1": 0.41379310344827586,
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "question": "Все ли приложения Apps предлагаются для копирования пользователю?",
+      "answer": "Нет, не все приложения из раздела Apps предлагаются для копирования; в документации указано, что копируются только те приложения, которые были полезным образом изменены пользователем [1].",
+      "answerer": "qwen3.5:9b",
+      "judge": "qwen3.5:27b"
+    },
+    {
+      "sample_id": "lc55",
+      "answerable": true,
+      "was_refused_v2": true,
+      "now_refused_v3": false,
+      "must_include_coverage": 1.0,
+      "token_f1": 0.4827586206896552,
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "question": "Означает ли amd64, что система предназначена только для процессоров AMD?",
+      "answer": "Нет, в документации указано, что «amd64» означает «64-бит» и не является специфичным для процессоров AMD; система будет работать на любой 64-битной x86-системе [2].",
+      "answerer": "qwen3.5:9b",
+      "judge": "qwen3.5:27b"
+    }
+  ]
+}

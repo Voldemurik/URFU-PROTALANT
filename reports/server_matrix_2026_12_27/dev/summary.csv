@@ -1,0 +1,4 @@
+﻿answerer,judge,samples,answer/must_include,answer/token_f1,hallucination/trap_refusal_rate,hallucination/false_refusal_rate,answer/answered_rate,citations/precision,retrieval/recall@k,judge/faithfulness,judge/completeness,judge_unparsed,latency/mean_s,report_json
+qwen3.5:4b,qwen3.5:9b,55.0,0.773,0.4949,1.0,0.0851,0.9149,1.0,1.0,0.9691,0.9482,0,13.1116,reports/server_matrix_dev/pairs/qwen3_5_4b__qwen3_5_9b_8d6ac11c67/report.json
+qwen3.5:9b,qwen3.5:27b,55.0,0.7589,0.4847,1.0,0.0638,0.9362,1.0,1.0,0.9873,0.9782,0,1.0533,reports/server_matrix_dev/pairs/qwen3_5_9b__qwen3_5_27b_5e10248ed1/report.json
+qwen3.5:4b,qwen3.5:27b,55.0,0.773,0.4949,1.0,0.0851,0.9149,1.0,1.0,0.9536,0.9664,0,13.1116,reports/server_matrix_dev/pairs/qwen3_5_4b__qwen3_5_27b_34c0cb3c08/report.json

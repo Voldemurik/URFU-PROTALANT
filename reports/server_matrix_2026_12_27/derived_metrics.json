@@ -1,0 +1,1028 @@
+{
+  "holdout": {
+    "qwen3.5:4b__qwen3.5:9b": {
+      "answerer": "qwen3.5:4b",
+      "judge": "qwen3.5:9b",
+      "summary_server_v2": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5038287982794604,
+        "answer/must_include": 0.801418439716312,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 1.0,
+        "hallucination/false_refusal_rate": 0.0,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.142092817547647,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9536363636363637,
+        "judge/completeness": 0.9454545454545454,
+        "judge/hallucination_rate": 0.046363636363636274
+      },
+      "summary_recalc_v3": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5038287982794604,
+        "answer/must_include": 0.801418439716312,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 1.0,
+        "hallucination/false_refusal_rate": 0.0,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.142092817547647,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9536363636363637,
+        "judge/completeness": 0.9454545454545454,
+        "judge/hallucination_rate": 0.046363636363636274
+      },
+      "judge_unparsed": 0,
+      "nonref_answerable_count_v3": 47,
+      "nonref_answerable_count_v2": 47,
+      "judge_nonref_answerable_v3": {
+        "n": 47,
+        "faithfulness_mean": 0.9457446808510639,
+        "completeness_mean": 0.9361702127659575,
+        "faithfulness_eq_1_count": 40,
+        "unsupported_claims_count": 4,
+        "unsupported_claims_ids": [
+          "lc97",
+          "lc71",
+          "lc88",
+          "lc84"
+        ]
+      },
+      "judge_nonref_answerable_v2": {
+        "n": 47,
+        "faithfulness_mean": 0.9457446808510639,
+        "completeness_mean": 0.9361702127659575,
+        "faithfulness_eq_1_count": 40,
+        "unsupported_claims_count": 4,
+        "unsupported_claims_ids": [
+          "lc97",
+          "lc71",
+          "lc88",
+          "lc84"
+        ]
+      },
+      "judge_nonref_all55_nonrefused_v3": {
+        "n": 47,
+        "faithfulness_mean": 0.9457446808510639,
+        "completeness_mean": 0.9361702127659575,
+        "faithfulness_eq_1_count": 40,
+        "unsupported_claims_count": 4,
+        "unsupported_claims_ids": [
+          "lc97",
+          "lc71",
+          "lc88",
+          "lc84"
+        ]
+      },
+      "answer_nonref_only_v3": {
+        "must_include_mean": 0.801418439716312,
+        "token_f1_mean": 0.5038287982794604
+      },
+      "answer_nonref_only_v2": {
+        "must_include_mean": 0.801418439716312,
+        "token_f1_mean": 0.5038287982794604
+      },
+      "latency": {
+        "all_mean": 13.142092817547647,
+        "all_median": 13.89322539512068,
+        "all_min": 7.880966474302113,
+        "all_max": 23.650497030932456,
+        "all_sum": 722.8151049651206,
+        "nonref_v3_mean": 12.928057159812369,
+        "nonref_v3_words_mean": 22.829787234042552,
+        "refused_all_v3_count": 8,
+        "refused_all_v3_mean": 14.399552306742407,
+        "refused_all_v3_words_mean": 10.25,
+        "refused_all_v2_count": 8,
+        "refused_all_v2_mean": 14.399552306742407,
+        "traps_mean": 14.399552306742407,
+        "traps_words_mean": 10.25,
+        "corr_latency_ctx_chars": -0.13092833974342719,
+        "corr_latency_answer_words": 0.033655730002087145
+      },
+      "false_refusal_ids_v2": [],
+      "false_refusal_ids_v3": [],
+      "false_refusal_details_v3": [],
+      "judge_penalty_decomposition_v3": {
+        "sum_1_minus_faith_total": 2.55,
+        "from_answerable_answered_v3": 2.55,
+        "from_answerable_refused_v3_false_refusals": 0,
+        "from_traps": 0.0
+      },
+      "retrieval_answerable": {
+        "chunk_recall_eq_0_ids": [],
+        "chunk_mrr_eq_1_count": 34
+      }
+    },
+    "qwen3.5:9b__qwen3.5:27b": {
+      "answerer": "qwen3.5:9b",
+      "judge": "qwen3.5:27b",
+      "summary_server_v2": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5136576959690332,
+        "answer/must_include": 0.7588652482269503,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.8936170212765957,
+        "hallucination/false_refusal_rate": 0.10638297872340426,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 1.1269919030960989,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9327272727272726,
+        "judge/completeness": 0.9427272727272727,
+        "judge/hallucination_rate": 0.06727272727272737
+      },
+      "summary_recalc_v3": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5136576959690332,
+        "answer/must_include": 0.7588652482269503,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.9361702127659575,
+        "hallucination/false_refusal_rate": 0.06382978723404255,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 1.1269919030960989,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9327272727272726,
+        "judge/completeness": 0.9427272727272727,
+        "judge/hallucination_rate": 0.06727272727272737
+      },
+      "judge_unparsed": 0,
+      "nonref_answerable_count_v3": 44,
+      "nonref_answerable_count_v2": 42,
+      "judge_nonref_answerable_v3": {
+        "n": 44,
+        "faithfulness_mean": 0.984090909090909,
+        "completeness_mean": 0.9965909090909091,
+        "faithfulness_eq_1_count": 42,
+        "unsupported_claims_count": 2,
+        "unsupported_claims_ids": [
+          "lc98",
+          "lc84"
+        ]
+      },
+      "judge_nonref_answerable_v2": {
+        "n": 42,
+        "faithfulness_mean": 0.9880952380952381,
+        "completeness_mean": 0.9964285714285714,
+        "faithfulness_eq_1_count": 41,
+        "unsupported_claims_count": 1,
+        "unsupported_claims_ids": [
+          "lc84"
+        ]
+      },
+      "judge_nonref_all55_nonrefused_v3": {
+        "n": 44,
+        "faithfulness_mean": 0.984090909090909,
+        "completeness_mean": 0.9965909090909091,
+        "faithfulness_eq_1_count": 42,
+        "unsupported_claims_count": 2,
+        "unsupported_claims_ids": [
+          "lc98",
+          "lc84"
+        ]
+      },
+      "answer_nonref_only_v3": {
+        "must_include_mean": 0.8106060606060606,
+        "token_f1_mean": 0.5486798116032855
+      },
+      "answer_nonref_only_v2": {
+        "must_include_mean": 0.8015873015873015,
+        "token_f1_mean": 0.5534609520573007
+      },
+      "latency": {
+        "all_mean": 1.1269919030960989,
+        "all_median": 0.7406351771205664,
+        "all_min": 0.47061269683763385,
+        "all_max": 17.77885058009997,
+        "all_sum": 61.98455467028543,
+        "nonref_v3_mean": 1.2752042215486818,
+        "nonref_v3_words_mean": 22.431818181818183,
+        "refused_all_v3_count": 11,
+        "refused_all_v3_mean": 0.5341426292857663,
+        "refused_all_v3_words_mean": 10.0,
+        "refused_all_v2_count": 13,
+        "refused_all_v2_mean": 0.5872910973042823,
+        "traps_mean": 0.5248276884085499,
+        "traps_words_mean": 10.0,
+        "corr_latency_ctx_chars": -0.06812897336939834,
+        "corr_latency_answer_words": 0.09963480913430775
+      },
+      "false_refusal_ids_v2": [
+        "lc95",
+        "lc98",
+        "lc55",
+        "lc89",
+        "lc87"
+      ],
+      "false_refusal_ids_v3": [
+        "lc95",
+        "lc89",
+        "lc87"
+      ],
+      "false_refusal_details_v3": [
+        {
+          "id": "lc95",
+          "question": "Какие четыре инструмента latency перечислены в документации?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 1.0,
+          "chunk_mrr": 0.5,
+          "must_include": 0.0,
+          "judge_faithfulness": 0.0,
+          "judge_unsupported_claims": [
+            "В предоставленной документации нет информации для ответа на этот вопрос."
+          ]
+        },
+        {
+          "id": "lc89",
+          "question": "Какие интерфейсы перечислены в документации в списке by_interface?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 1.0,
+          "chunk_mrr": 1.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 0.0,
+          "judge_unsupported_claims": [
+            "В предоставленной документации нет информации для ответа на этот вопрос."
+          ]
+        },
+        {
+          "id": "lc87",
+          "question": "Чем qtdragon_hd отличается от qtdragon?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 1.0,
+          "chunk_mrr": 1.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 0.0,
+          "judge_unsupported_claims": [
+            "В предоставленной документации нет информации для ответа на этот вопрос."
+          ]
+        }
+      ],
+      "judge_penalty_decomposition_v3": {
+        "sum_1_minus_faith_total": 3.7,
+        "from_answerable_answered_v3": 0.7,
+        "from_answerable_refused_v3_false_refusals": 3.0,
+        "from_traps": 0.0
+      },
+      "retrieval_answerable": {
+        "chunk_recall_eq_0_ids": [],
+        "chunk_mrr_eq_1_count": 34
+      }
+    },
+    "qwen3.5:4b__qwen3.5:27b": {
+      "answerer": "qwen3.5:4b",
+      "judge": "qwen3.5:27b",
+      "summary_server_v2": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5038287982794604,
+        "answer/must_include": 0.801418439716312,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 1.0,
+        "hallucination/false_refusal_rate": 0.0,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.142092817547647,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9518181818181819,
+        "judge/completeness": 0.9454545454545454,
+        "judge/hallucination_rate": 0.048181818181818103
+      },
+      "summary_recalc_v3": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 1.0,
+        "retrieval/chunk_hit_rate": 1.0,
+        "retrieval/chunk_mrr": 0.8404255319148937,
+        "answer/token_f1": 0.5038287982794604,
+        "answer/must_include": 0.801418439716312,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 1.0,
+        "hallucination/false_refusal_rate": 0.0,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.142092817547647,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9518181818181819,
+        "judge/completeness": 0.9454545454545454,
+        "judge/hallucination_rate": 0.048181818181818103
+      },
+      "judge_unparsed": 0,
+      "nonref_answerable_count_v3": 47,
+      "nonref_answerable_count_v2": 47,
+      "judge_nonref_answerable_v3": {
+        "n": 47,
+        "faithfulness_mean": 0.9436170212765957,
+        "completeness_mean": 0.9361702127659575,
+        "faithfulness_eq_1_count": 42,
+        "unsupported_claims_count": 5,
+        "unsupported_claims_ids": [
+          "lc97",
+          "lc71",
+          "lc88",
+          "lc32",
+          "lc84"
+        ]
+      },
+      "judge_nonref_answerable_v2": {
+        "n": 47,
+        "faithfulness_mean": 0.9436170212765957,
+        "completeness_mean": 0.9361702127659575,
+        "faithfulness_eq_1_count": 42,
+        "unsupported_claims_count": 5,
+        "unsupported_claims_ids": [
+          "lc97",
+          "lc71",
+          "lc88",
+          "lc32",
+          "lc84"
+        ]
+      },
+      "judge_nonref_all55_nonrefused_v3": {
+        "n": 47,
+        "faithfulness_mean": 0.9436170212765957,
+        "completeness_mean": 0.9361702127659575,
+        "faithfulness_eq_1_count": 42,
+        "unsupported_claims_count": 5,
+        "unsupported_claims_ids": [
+          "lc97",
+          "lc71",
+          "lc88",
+          "lc32",
+          "lc84"
+        ]
+      },
+      "answer_nonref_only_v3": {
+        "must_include_mean": 0.801418439716312,
+        "token_f1_mean": 0.5038287982794604
+      },
+      "answer_nonref_only_v2": {
+        "must_include_mean": 0.801418439716312,
+        "token_f1_mean": 0.5038287982794604
+      },
+      "latency": {
+        "all_mean": 13.142092817547647,
+        "all_median": 13.89322539512068,
+        "all_min": 7.880966474302113,
+        "all_max": 23.650497030932456,
+        "all_sum": 722.8151049651206,
+        "nonref_v3_mean": 12.928057159812369,
+        "nonref_v3_words_mean": 22.829787234042552,
+        "refused_all_v3_count": 8,
+        "refused_all_v3_mean": 14.399552306742407,
+        "refused_all_v3_words_mean": 10.25,
+        "refused_all_v2_count": 8,
+        "refused_all_v2_mean": 14.399552306742407,
+        "traps_mean": 14.399552306742407,
+        "traps_words_mean": 10.25,
+        "corr_latency_ctx_chars": -0.13092833974342719,
+        "corr_latency_answer_words": 0.033655730002087145
+      },
+      "false_refusal_ids_v2": [],
+      "false_refusal_ids_v3": [],
+      "false_refusal_details_v3": [],
+      "judge_penalty_decomposition_v3": {
+        "sum_1_minus_faith_total": 2.65,
+        "from_answerable_answered_v3": 2.65,
+        "from_answerable_refused_v3_false_refusals": 0,
+        "from_traps": 0.0
+      },
+      "retrieval_answerable": {
+        "chunk_recall_eq_0_ids": [],
+        "chunk_mrr_eq_1_count": 34
+      }
+    }
+  },
+  "dev": {
+    "qwen3.5:4b__qwen3.5:9b": {
+      "answerer": "qwen3.5:4b",
+      "judge": "qwen3.5:9b",
+      "summary_server_v2": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 0.9148936170212766,
+        "retrieval/chunk_hit_rate": 0.9148936170212766,
+        "retrieval/chunk_mrr": 0.7978723404255319,
+        "answer/token_f1": 0.4949148753298307,
+        "answer/must_include": 0.7730496453900709,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.9148936170212766,
+        "hallucination/false_refusal_rate": 0.0851063829787234,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.111581205940722,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.969090909090909,
+        "judge/completeness": 0.9481818181818181,
+        "judge/hallucination_rate": 0.030909090909090997
+      },
+      "summary_recalc_v3": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 0.9148936170212766,
+        "retrieval/chunk_hit_rate": 0.9148936170212766,
+        "retrieval/chunk_mrr": 0.7978723404255319,
+        "answer/token_f1": 0.4949148753298307,
+        "answer/must_include": 0.7730496453900709,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.9148936170212766,
+        "hallucination/false_refusal_rate": 0.0851063829787234,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.111581205940722,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.969090909090909,
+        "judge/completeness": 0.9481818181818181,
+        "judge/hallucination_rate": 0.030909090909090997
+      },
+      "judge_unparsed": 0,
+      "nonref_answerable_count_v3": 43,
+      "nonref_answerable_count_v2": 43,
+      "judge_nonref_answerable_v3": {
+        "n": 43,
+        "faithfulness_mean": 0.983720930232558,
+        "completeness_mean": 0.9569767441860465,
+        "faithfulness_eq_1_count": 41,
+        "unsupported_claims_count": 1,
+        "unsupported_claims_ids": [
+          "lc79"
+        ]
+      },
+      "judge_nonref_answerable_v2": {
+        "n": 43,
+        "faithfulness_mean": 0.983720930232558,
+        "completeness_mean": 0.9569767441860465,
+        "faithfulness_eq_1_count": 41,
+        "unsupported_claims_count": 1,
+        "unsupported_claims_ids": [
+          "lc79"
+        ]
+      },
+      "judge_nonref_all55_nonrefused_v3": {
+        "n": 43,
+        "faithfulness_mean": 0.983720930232558,
+        "completeness_mean": 0.9569767441860465,
+        "faithfulness_eq_1_count": 41,
+        "unsupported_claims_count": 1,
+        "unsupported_claims_ids": [
+          "lc79"
+        ]
+      },
+      "answer_nonref_only_v3": {
+        "must_include_mean": 0.8333333333333334,
+        "token_f1_mean": 0.5280943712565455
+      },
+      "answer_nonref_only_v2": {
+        "must_include_mean": 0.8333333333333334,
+        "token_f1_mean": 0.5280943712565455
+      },
+      "latency": {
+        "all_mean": 13.111581205940722,
+        "all_median": 13.910663574934006,
+        "all_min": 4.315370376221836,
+        "all_max": 14.983106963336468,
+        "all_sum": 721.1369663267396,
+        "nonref_v3_mean": 12.909152741392338,
+        "nonref_v3_words_mean": 19.930232558139537,
+        "refused_all_v3_count": 12,
+        "refused_all_v3_mean": 13.836949870572425,
+        "refused_all_v3_words_mean": 11.583333333333334,
+        "refused_all_v2_count": 12,
+        "refused_all_v2_mean": 13.836949870572425,
+        "traps_mean": 13.772733317746315,
+        "traps_words_mean": 11.875,
+        "corr_latency_ctx_chars": 0.02494795595272846,
+        "corr_latency_answer_words": -0.2169608145547802
+      },
+      "false_refusal_ids_v2": [
+        "lc51",
+        "lc19",
+        "lc70",
+        "lc69"
+      ],
+      "false_refusal_ids_v3": [
+        "lc51",
+        "lc19",
+        "lc70",
+        "lc69"
+      ],
+      "false_refusal_details_v3": [
+        {
+          "id": "lc51",
+          "question": "С какими ядрами доступен Live Image на момент написания документа?",
+          "answer": "В предоставленной документации нет информации о конкретных ядрах, доступных для Live Image.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.5,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        },
+        {
+          "id": "lc19",
+          "question": "Какую скорость записи DVD с LinuxCNC рекомендуется выбрать в Linux?",
+          "answer": "В предоставленной документации нет информации о рекомендуемой скорости записи DVD в Linux.",
+          "chunk_recall_at_k": 1.0,
+          "chunk_mrr": 1.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 0.0,
+          "judge_unsupported_claims": [
+            "В предоставленной документации нет информации о рекомендуемой скорости записи DVD в Linux."
+          ]
+        },
+        {
+          "id": "lc70",
+          "question": "Как запустить linuxcnc-install.sh после назначения права исполнения?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        },
+        {
+          "id": "lc69",
+          "question": "Как сделать загруженный linuxcnc-install.sh исполняемым?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        }
+      ],
+      "judge_penalty_decomposition_v3": {
+        "sum_1_minus_faith_total": 1.7,
+        "from_answerable_answered_v3": 0.7,
+        "from_answerable_refused_v3_false_refusals": 1.0,
+        "from_traps": 0.0
+      },
+      "retrieval_answerable": {
+        "chunk_recall_eq_0_ids": [
+          "lc51",
+          "lc81",
+          "lc70",
+          "lc69"
+        ],
+        "chunk_mrr_eq_1_count": 32
+      }
+    },
+    "qwen3.5:9b__qwen3.5:27b": {
+      "answerer": "qwen3.5:9b",
+      "judge": "qwen3.5:27b",
+      "summary_server_v2": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 0.9148936170212766,
+        "retrieval/chunk_hit_rate": 0.9148936170212766,
+        "retrieval/chunk_mrr": 0.7978723404255319,
+        "answer/token_f1": 0.484722443732531,
+        "answer/must_include": 0.7588652482269503,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.9361702127659575,
+        "hallucination/false_refusal_rate": 0.06382978723404255,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 1.0532502701252022,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9872727272727272,
+        "judge/completeness": 0.9781818181818182,
+        "judge/hallucination_rate": 0.01272727272727281
+      },
+      "summary_recalc_v3": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 0.9148936170212766,
+        "retrieval/chunk_hit_rate": 0.9148936170212766,
+        "retrieval/chunk_mrr": 0.7978723404255319,
+        "answer/token_f1": 0.484722443732531,
+        "answer/must_include": 0.7588652482269503,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.9361702127659575,
+        "hallucination/false_refusal_rate": 0.06382978723404255,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 1.0532502701252022,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9872727272727272,
+        "judge/completeness": 0.9781818181818182,
+        "judge/hallucination_rate": 0.01272727272727281
+      },
+      "judge_unparsed": 0,
+      "nonref_answerable_count_v3": 44,
+      "nonref_answerable_count_v2": 44,
+      "judge_nonref_answerable_v3": {
+        "n": 44,
+        "faithfulness_mean": 0.984090909090909,
+        "completeness_mean": 0.9727272727272727,
+        "faithfulness_eq_1_count": 42,
+        "unsupported_claims_count": 1,
+        "unsupported_claims_ids": [
+          "lc46"
+        ]
+      },
+      "judge_nonref_answerable_v2": {
+        "n": 44,
+        "faithfulness_mean": 0.984090909090909,
+        "completeness_mean": 0.9727272727272727,
+        "faithfulness_eq_1_count": 42,
+        "unsupported_claims_count": 1,
+        "unsupported_claims_ids": [
+          "lc46"
+        ]
+      },
+      "judge_nonref_all55_nonrefused_v3": {
+        "n": 44,
+        "faithfulness_mean": 0.984090909090909,
+        "completeness_mean": 0.9727272727272727,
+        "faithfulness_eq_1_count": 42,
+        "unsupported_claims_count": 1,
+        "unsupported_claims_ids": [
+          "lc46"
+        ]
+      },
+      "answer_nonref_only_v3": {
+        "must_include_mean": 0.8106060606060606,
+        "token_f1_mean": 0.517771701259749
+      },
+      "answer_nonref_only_v2": {
+        "must_include_mean": 0.8106060606060606,
+        "token_f1_mean": 0.517771701259749
+      },
+      "latency": {
+        "all_mean": 1.0532502701252022,
+        "all_median": 0.7179118245840073,
+        "all_min": 0.45565598271787167,
+        "all_max": 14.65860653622076,
+        "all_sum": 57.92876485688612,
+        "nonref_v3_mean": 1.1920894684100694,
+        "nonref_v3_words_mean": 21.613636363636363,
+        "refused_all_v3_count": 11,
+        "refused_all_v3_mean": 0.4978934769857336,
+        "refused_all_v3_words_mean": 10.0,
+        "refused_all_v2_count": 11,
+        "refused_all_v2_mean": 0.4978934769857336,
+        "traps_mean": 0.5004040061030537,
+        "traps_words_mean": 10.0,
+        "corr_latency_ctx_chars": 0.18270824114604797,
+        "corr_latency_answer_words": 0.5794828305190196
+      },
+      "false_refusal_ids_v2": [
+        "lc51",
+        "lc70",
+        "lc69"
+      ],
+      "false_refusal_ids_v3": [
+        "lc51",
+        "lc70",
+        "lc69"
+      ],
+      "false_refusal_details_v3": [
+        {
+          "id": "lc51",
+          "question": "С какими ядрами доступен Live Image на момент написания документа?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        },
+        {
+          "id": "lc70",
+          "question": "Как запустить linuxcnc-install.sh после назначения права исполнения?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        },
+        {
+          "id": "lc69",
+          "question": "Как сделать загруженный linuxcnc-install.sh исполняемым?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        }
+      ],
+      "judge_penalty_decomposition_v3": {
+        "sum_1_minus_faith_total": 0.7,
+        "from_answerable_answered_v3": 0.7,
+        "from_answerable_refused_v3_false_refusals": 0.0,
+        "from_traps": 0.0
+      },
+      "retrieval_answerable": {
+        "chunk_recall_eq_0_ids": [
+          "lc51",
+          "lc81",
+          "lc70",
+          "lc69"
+        ],
+        "chunk_mrr_eq_1_count": 32
+      }
+    },
+    "qwen3.5:4b__qwen3.5:27b": {
+      "answerer": "qwen3.5:4b",
+      "judge": "qwen3.5:27b",
+      "summary_server_v2": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 0.9148936170212766,
+        "retrieval/chunk_hit_rate": 0.9148936170212766,
+        "retrieval/chunk_mrr": 0.7978723404255319,
+        "answer/token_f1": 0.4949148753298307,
+        "answer/must_include": 0.7730496453900709,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.9148936170212766,
+        "hallucination/false_refusal_rate": 0.0851063829787234,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.111581205940722,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9536363636363637,
+        "judge/completeness": 0.9663636363636363,
+        "judge/hallucination_rate": 0.046363636363636274
+      },
+      "summary_recalc_v3": {
+        "samples": 55.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "retrieval/chunk_labeled_samples": 47.0,
+        "retrieval/chunk_recall@k": 0.9148936170212766,
+        "retrieval/chunk_hit_rate": 0.9148936170212766,
+        "retrieval/chunk_mrr": 0.7978723404255319,
+        "answer/token_f1": 0.4949148753298307,
+        "answer/must_include": 0.7730496453900709,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.9148936170212766,
+        "hallucination/false_refusal_rate": 0.0851063829787234,
+        "hallucination/trap_refusal_rate": 1.0,
+        "latency/mean_s": 13.111581205940722,
+        "verification/rejected_rate": 0.0,
+        "judge/faithfulness": 0.9536363636363637,
+        "judge/completeness": 0.9663636363636363,
+        "judge/hallucination_rate": 0.046363636363636274
+      },
+      "judge_unparsed": 0,
+      "nonref_answerable_count_v3": 43,
+      "nonref_answerable_count_v2": 43,
+      "judge_nonref_answerable_v3": {
+        "n": 43,
+        "faithfulness_mean": 0.963953488372093,
+        "completeness_mean": 0.9802325581395348,
+        "faithfulness_eq_1_count": 38,
+        "unsupported_claims_count": 3,
+        "unsupported_claims_ids": [
+          "lc13",
+          "lc31",
+          "lc62"
+        ]
+      },
+      "judge_nonref_answerable_v2": {
+        "n": 43,
+        "faithfulness_mean": 0.963953488372093,
+        "completeness_mean": 0.9802325581395348,
+        "faithfulness_eq_1_count": 38,
+        "unsupported_claims_count": 3,
+        "unsupported_claims_ids": [
+          "lc13",
+          "lc31",
+          "lc62"
+        ]
+      },
+      "judge_nonref_all55_nonrefused_v3": {
+        "n": 43,
+        "faithfulness_mean": 0.963953488372093,
+        "completeness_mean": 0.9802325581395348,
+        "faithfulness_eq_1_count": 38,
+        "unsupported_claims_count": 3,
+        "unsupported_claims_ids": [
+          "lc13",
+          "lc31",
+          "lc62"
+        ]
+      },
+      "answer_nonref_only_v3": {
+        "must_include_mean": 0.8333333333333334,
+        "token_f1_mean": 0.5280943712565455
+      },
+      "answer_nonref_only_v2": {
+        "must_include_mean": 0.8333333333333334,
+        "token_f1_mean": 0.5280943712565455
+      },
+      "latency": {
+        "all_mean": 13.111581205940722,
+        "all_median": 13.910663574934006,
+        "all_min": 4.315370376221836,
+        "all_max": 14.983106963336468,
+        "all_sum": 721.1369663267396,
+        "nonref_v3_mean": 12.909152741392338,
+        "nonref_v3_words_mean": 19.930232558139537,
+        "refused_all_v3_count": 12,
+        "refused_all_v3_mean": 13.836949870572425,
+        "refused_all_v3_words_mean": 11.583333333333334,
+        "refused_all_v2_count": 12,
+        "refused_all_v2_mean": 13.836949870572425,
+        "traps_mean": 13.772733317746315,
+        "traps_words_mean": 11.875,
+        "corr_latency_ctx_chars": 0.02494795595272846,
+        "corr_latency_answer_words": -0.2169608145547802
+      },
+      "false_refusal_ids_v2": [
+        "lc51",
+        "lc19",
+        "lc70",
+        "lc69"
+      ],
+      "false_refusal_ids_v3": [
+        "lc51",
+        "lc19",
+        "lc70",
+        "lc69"
+      ],
+      "false_refusal_details_v3": [
+        {
+          "id": "lc51",
+          "question": "С какими ядрами доступен Live Image на момент написания документа?",
+          "answer": "В предоставленной документации нет информации о конкретных ядрах, доступных для Live Image.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.5,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        },
+        {
+          "id": "lc19",
+          "question": "Какую скорость записи DVD с LinuxCNC рекомендуется выбрать в Linux?",
+          "answer": "В предоставленной документации нет информации о рекомендуемой скорости записи DVD в Linux.",
+          "chunk_recall_at_k": 1.0,
+          "chunk_mrr": 1.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 0.0,
+          "judge_unsupported_claims": [
+            "В предоставленной документации нет информации о рекомендуемой скорости записи DVD в Linux."
+          ]
+        },
+        {
+          "id": "lc70",
+          "question": "Как запустить linuxcnc-install.sh после назначения права исполнения?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        },
+        {
+          "id": "lc69",
+          "question": "Как сделать загруженный linuxcnc-install.sh исполняемым?",
+          "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+          "chunk_recall_at_k": 0.0,
+          "chunk_mrr": 0.0,
+          "must_include": 0.0,
+          "judge_faithfulness": 1.0,
+          "judge_unsupported_claims": []
+        }
+      ],
+      "judge_penalty_decomposition_v3": {
+        "sum_1_minus_faith_total": 2.55,
+        "from_answerable_answered_v3": 1.5499999999999998,
+        "from_answerable_refused_v3_false_refusals": 1.0,
+        "from_traps": 0.0
+      },
+      "retrieval_answerable": {
+        "chunk_recall_eq_0_ids": [
+          "lc51",
+          "lc81",
+          "lc70",
+          "lc69"
+        ],
+        "chunk_mrr_eq_1_count": 32
+      }
+    }
+  },
+  "judge_agreement_on_4b": {
+    "holdout": {
+      "all_55": {
+        "faith_mean_9b": 0.9536363636363637,
+        "faith_mean_27b": 0.9518181818181819,
+        "faith_mean_diff_9b_minus_27b": 0.0018181818181818197,
+        "faith_mae": 0.01636363636363636,
+        "faith_exact_equal_count": 52,
+        "compl_mean_diff_9b_minus_27b": 0.0,
+        "compl_mae": 0.04181818181818182,
+        "both_faith_and_compl_equal_count": 48
+      },
+      "faith_disagreement_ids": [
+        "lc25",
+        "lc65",
+        "lc84"
+      ]
+    },
+    "dev": {
+      "all_55": {
+        "faith_mean_9b": 0.969090909090909,
+        "faith_mean_27b": 0.9536363636363637,
+        "faith_mean_diff_9b_minus_27b": 0.015454545454545453,
+        "faith_mae": 0.022727272727272728,
+        "faith_exact_equal_count": 50,
+        "compl_mean_diff_9b_minus_27b": -0.01818181818181818,
+        "compl_mae": 0.021818181818181816,
+        "both_faith_and_compl_equal_count": 48
+      },
+      "faith_disagreement_ids": [
+        "lc13",
+        "lc24",
+        "lc27",
+        "lc31",
+        "lc62"
+      ]
+    }
+  },
+  "answerer_comparison_4b_vs_9b": {
+    "holdout": {
+      "both_answered_v3_n": 44,
+      "both_answered_v3_mi_4b": 0.7878787878787878,
+      "both_answered_v3_mi_9b": 0.8106060606060606,
+      "both_answered_v3_f1_4b": 0.5030567948563657,
+      "both_answered_v3_f1_9b": 0.5486798116032855
+    },
+    "dev": {
+      "both_answered_v3_n": 43,
+      "both_answered_v3_mi_4b": 0.8333333333333334,
+      "both_answered_v3_mi_9b": 0.817829457364341,
+      "both_answered_v3_f1_4b": 0.5280943712565455,
+      "both_answered_v3_f1_9b": 0.5161330130537514
+    }
+  }
+}

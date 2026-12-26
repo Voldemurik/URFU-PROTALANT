@@ -1,0 +1,297 @@
+[индекс] Строю индекс в /root/URFU-PROTALANT/reports/server_matrix_holdout/indexes/idx_dec082ff0fbc ...
+
+=== Ответчик qwen3.5:4b: проход ответов (55 вопросов) ===
+[qwen3.5:4b 1/55] lc93: F1=0.86, отказ=False
+[qwen3.5:4b 2/55] lc03: F1=0.62, отказ=False
+[qwen3.5:4b 3/55] lc102: F1=0.46, отказ=True
+[qwen3.5:4b 4/55] lc25: F1=0.22, отказ=False
+[qwen3.5:4b 5/55] lc97: F1=0.72, отказ=False
+[qwen3.5:4b 6/55] lc71: F1=0.22, отказ=False
+[qwen3.5:4b 7/55] lc95: F1=0.55, отказ=False
+[qwen3.5:4b 8/55] lc75: F1=0.43, отказ=False
+[qwen3.5:4b 9/55] lc07: F1=0.43, отказ=False
+[qwen3.5:4b 10/55] lc10: F1=0.64, отказ=False
+[qwen3.5:4b 11/55] lc12: F1=0.51, отказ=False
+[qwen3.5:4b 12/55] lc65: F1=0.17, отказ=False
+[qwen3.5:4b 13/55] lc45: F1=0.77, отказ=False
+[qwen3.5:4b 14/55] lc53: F1=0.11, отказ=False
+[qwen3.5:4b 15/55] lc35: F1=0.50, отказ=False
+[qwen3.5:4b 16/55] lc76: F1=0.89, отказ=False
+[qwen3.5:4b 17/55] lc61: F1=0.55, отказ=False
+[qwen3.5:4b 18/55] lc28: F1=0.70, отказ=False
+[qwen3.5:4b 19/55] lc98: F1=0.58, отказ=False
+[qwen3.5:4b 20/55] lc01: F1=0.57, отказ=False
+[qwen3.5:4b 21/55] lc21: F1=0.48, отказ=False
+[qwen3.5:4b 22/55] lc91: F1=0.64, отказ=False
+[qwen3.5:4b 23/55] lc110: F1=0.46, отказ=True
+[qwen3.5:4b 24/55] lc78: F1=0.31, отказ=False
+[qwen3.5:4b 25/55] lc38: F1=0.67, отказ=True
+[qwen3.5:4b 26/55] lc55: F1=0.54, отказ=False
+[qwen3.5:4b 27/55] lc41: F1=0.32, отказ=True
+[qwen3.5:4b 28/55] lc22: F1=0.71, отказ=False
+[qwen3.5:4b 29/55] lc88: F1=0.25, отказ=False
+[qwen3.5:4b 30/55] lc29: F1=0.48, отказ=False
+[qwen3.5:4b 31/55] lc89: F1=0.67, отказ=False
+[qwen3.5:4b 32/55] lc92: F1=0.50, отказ=False
+[qwen3.5:4b 33/55] lc32: F1=0.37, отказ=False
+[qwen3.5:4b 34/55] lc17: F1=0.49, отказ=False
+[qwen3.5:4b 35/55] lc84: F1=0.12, отказ=False
+[qwen3.5:4b 36/55] lc04: F1=0.66, отказ=False
+[qwen3.5:4b 37/55] lc26: F1=0.57, отказ=False
+[qwen3.5:4b 38/55] lc36: F1=0.44, отказ=False
+[qwen3.5:4b 39/55] lc18: F1=0.56, отказ=False
+[qwen3.5:4b 40/55] lc39: F1=0.50, отказ=True
+[qwen3.5:4b 41/55] lc06: F1=0.56, отказ=False
+[qwen3.5:4b 42/55] lc42: F1=0.33, отказ=True
+[qwen3.5:4b 43/55] lc72: F1=0.48, отказ=False
+[qwen3.5:4b 44/55] lc82: F1=0.62, отказ=False
+[qwen3.5:4b 45/55] lc60: F1=0.71, отказ=False
+[qwen3.5:4b 46/55] lc15: F1=0.45, отказ=False
+[qwen3.5:4b 47/55] lc30: F1=0.39, отказ=False
+[qwen3.5:4b 48/55] lc50: F1=0.34, отказ=False
+[qwen3.5:4b 49/55] lc106: F1=0.93, отказ=True
+[qwen3.5:4b 50/55] lc23: F1=0.47, отказ=False
+[qwen3.5:4b 51/55] lc87: F1=0.33, отказ=False
+[qwen3.5:4b 52/55] lc64: F1=0.31, отказ=False
+[qwen3.5:4b 53/55] lc14: F1=0.37, отказ=False
+[qwen3.5:4b 54/55] lc107: F1=0.46, отказ=True
+[qwen3.5:4b 55/55] lc05: F1=0.83, отказ=False
+
+=== Ответчик qwen3.5:9b: проход ответов (55 вопросов) ===
+[qwen3.5:9b 1/55] lc93: F1=0.55, отказ=False
+[qwen3.5:9b 2/55] lc03: F1=0.68, отказ=False
+[qwen3.5:9b 3/55] lc102: F1=0.46, отказ=True
+[qwen3.5:9b 4/55] lc25: F1=0.42, отказ=False
+[qwen3.5:9b 5/55] lc97: F1=0.71, отказ=False
+[qwen3.5:9b 6/55] lc71: F1=0.23, отказ=False
+[qwen3.5:9b 7/55] lc95: F1=0.00, отказ=True
+[qwen3.5:9b 8/55] lc75: F1=0.57, отказ=False
+[qwen3.5:9b 9/55] lc07: F1=0.42, отказ=False
+[qwen3.5:9b 10/55] lc10: F1=0.18, отказ=False
+[qwen3.5:9b 11/55] lc12: F1=0.59, отказ=False
+[qwen3.5:9b 12/55] lc65: F1=0.56, отказ=False
+[qwen3.5:9b 13/55] lc45: F1=0.73, отказ=False
+[qwen3.5:9b 14/55] lc53: F1=0.11, отказ=False
+[qwen3.5:9b 15/55] lc35: F1=0.67, отказ=False
+[qwen3.5:9b 16/55] lc76: F1=0.92, отказ=False
+[qwen3.5:9b 17/55] lc61: F1=0.67, отказ=False
+[qwen3.5:9b 18/55] lc28: F1=0.76, отказ=False
+[qwen3.5:9b 19/55] lc98: F1=0.41, отказ=True
+[qwen3.5:9b 20/55] lc01: F1=0.59, отказ=False
+[qwen3.5:9b 21/55] lc21: F1=0.38, отказ=False
+[qwen3.5:9b 22/55] lc91: F1=0.29, отказ=False
+[qwen3.5:9b 23/55] lc110: F1=0.46, отказ=True
+[qwen3.5:9b 24/55] lc78: F1=0.38, отказ=False
+[qwen3.5:9b 25/55] lc38: F1=0.40, отказ=True
+[qwen3.5:9b 26/55] lc55: F1=0.48, отказ=True
+[qwen3.5:9b 27/55] lc41: F1=0.32, отказ=True
+[qwen3.5:9b 28/55] lc22: F1=0.86, отказ=False
+[qwen3.5:9b 29/55] lc88: F1=0.33, отказ=False
+[qwen3.5:9b 30/55] lc29: F1=0.50, отказ=False
+[qwen3.5:9b 31/55] lc89: F1=0.00, отказ=True
+[qwen3.5:9b 32/55] lc92: F1=0.62, отказ=False
+[qwen3.5:9b 33/55] lc32: F1=0.65, отказ=False
+[qwen3.5:9b 34/55] lc17: F1=0.60, отказ=False
+[qwen3.5:9b 35/55] lc84: F1=0.25, отказ=False
+[qwen3.5:9b 36/55] lc04: F1=0.66, отказ=False
+[qwen3.5:9b 37/55] lc26: F1=0.51, отказ=False
+[qwen3.5:9b 38/55] lc36: F1=0.48, отказ=False
+[qwen3.5:9b 39/55] lc18: F1=0.60, отказ=False
+[qwen3.5:9b 40/55] lc39: F1=0.50, отказ=True
+[qwen3.5:9b 41/55] lc06: F1=0.60, отказ=False
+[qwen3.5:9b 42/55] lc42: F1=0.33, отказ=True
+[qwen3.5:9b 43/55] lc72: F1=0.57, отказ=False
+[qwen3.5:9b 44/55] lc82: F1=0.86, отказ=False
+[qwen3.5:9b 45/55] lc60: F1=0.80, отказ=False
+[qwen3.5:9b 46/55] lc15: F1=0.47, отказ=False
+[qwen3.5:9b 47/55] lc30: F1=0.50, отказ=False
+[qwen3.5:9b 48/55] lc50: F1=0.63, отказ=False
+[qwen3.5:9b 49/55] lc106: F1=0.50, отказ=True
+[qwen3.5:9b 50/55] lc23: F1=0.53, отказ=False
+[qwen3.5:9b 51/55] lc87: F1=0.00, отказ=True
+[qwen3.5:9b 52/55] lc64: F1=0.32, отказ=False
+[qwen3.5:9b 53/55] lc14: F1=0.52, отказ=False
+[qwen3.5:9b 54/55] lc107: F1=0.46, отказ=True
+[qwen3.5:9b 55/55] lc05: F1=0.96, отказ=False
+
+=== Связка: ответчик qwen3.5:4b → судья qwen3.5:9b ===
+Проход ответов готов — выгружаю модели ответчика и эмбеддера из Ollama...
+[судья qwen3.5:9b 1/55] lc93: faith=1.00, compl=1.00
+[судья qwen3.5:9b 2/55] lc03: faith=1.00, compl=1.00
+[судья qwen3.5:9b 3/55] lc102: faith=1.00, compl=1.00
+[судья qwen3.5:9b 4/55] lc25: faith=0.80, compl=0.60
+[судья qwen3.5:9b 5/55] lc97: faith=0.50, compl=0.80
+[судья qwen3.5:9b 6/55] lc71: faith=0.50, compl=0.50
+[судья qwen3.5:9b 7/55] lc95: faith=1.00, compl=1.00
+[судья qwen3.5:9b 8/55] lc75: faith=1.00, compl=1.00
+[судья qwen3.5:9b 9/55] lc07: faith=1.00, compl=1.00
+[судья qwen3.5:9b 10/55] lc10: faith=1.00, compl=1.00
+[судья qwen3.5:9b 11/55] lc12: faith=1.00, compl=1.00
+[судья qwen3.5:9b 12/55] lc65: faith=0.80, compl=0.50
+[судья qwen3.5:9b 13/55] lc45: faith=1.00, compl=1.00
+[судья qwen3.5:9b 14/55] lc53: faith=1.00, compl=1.00
+[судья qwen3.5:9b 15/55] lc35: faith=1.00, compl=1.00
+[судья qwen3.5:9b 16/55] lc76: faith=1.00, compl=1.00
+[судья qwen3.5:9b 17/55] lc61: faith=1.00, compl=1.00
+[судья qwen3.5:9b 18/55] lc28: faith=1.00, compl=1.00
+[судья qwen3.5:9b 19/55] lc98: faith=1.00, compl=1.00
+[судья qwen3.5:9b 20/55] lc01: faith=1.00, compl=1.00
+[судья qwen3.5:9b 21/55] lc21: faith=1.00, compl=1.00
+[судья qwen3.5:9b 22/55] lc91: faith=1.00, compl=1.00
+[судья qwen3.5:9b 23/55] lc110: faith=1.00, compl=1.00
+[судья qwen3.5:9b 24/55] lc78: faith=1.00, compl=1.00
+[судья qwen3.5:9b 25/55] lc38: faith=1.00, compl=1.00
+[судья qwen3.5:9b 26/55] lc55: faith=1.00, compl=1.00
+[судья qwen3.5:9b 27/55] lc41: faith=1.00, compl=1.00
+[судья qwen3.5:9b 28/55] lc22: faith=1.00, compl=1.00
+[судья qwen3.5:9b 29/55] lc88: faith=0.50, compl=0.50
+[судья qwen3.5:9b 30/55] lc29: faith=1.00, compl=1.00
+[судья qwen3.5:9b 31/55] lc89: faith=1.00, compl=1.00
+[судья qwen3.5:9b 32/55] lc92: faith=1.00, compl=1.00
+[судья qwen3.5:9b 33/55] lc32: faith=0.85, compl=0.60
+[судья qwen3.5:9b 34/55] lc17: faith=1.00, compl=1.00
+[судья qwen3.5:9b 35/55] lc84: faith=0.50, compl=0.50
+[судья qwen3.5:9b 36/55] lc04: faith=1.00, compl=1.00
+[судья qwen3.5:9b 37/55] lc26: faith=1.00, compl=1.00
+[судья qwen3.5:9b 38/55] lc36: faith=1.00, compl=1.00
+[судья qwen3.5:9b 39/55] lc18: faith=1.00, compl=1.00
+[судья qwen3.5:9b 40/55] lc39: faith=1.00, compl=1.00
+[судья qwen3.5:9b 41/55] lc06: faith=1.00, compl=1.00
+[судья qwen3.5:9b 42/55] lc42: faith=1.00, compl=1.00
+[судья qwen3.5:9b 43/55] lc72: faith=1.00, compl=1.00
+[судья qwen3.5:9b 44/55] lc82: faith=1.00, compl=1.00
+[судья qwen3.5:9b 45/55] lc60: faith=1.00, compl=1.00
+[судья qwen3.5:9b 46/55] lc15: faith=1.00, compl=1.00
+[судья qwen3.5:9b 47/55] lc30: faith=1.00, compl=1.00
+[судья qwen3.5:9b 48/55] lc50: faith=1.00, compl=1.00
+[судья qwen3.5:9b 49/55] lc106: faith=1.00, compl=1.00
+[судья qwen3.5:9b 50/55] lc23: faith=1.00, compl=1.00
+[судья qwen3.5:9b 51/55] lc87: faith=1.00, compl=1.00
+[судья qwen3.5:9b 52/55] lc64: faith=1.00, compl=1.00
+[судья qwen3.5:9b 53/55] lc14: faith=1.00, compl=1.00
+[судья qwen3.5:9b 54/55] lc107: faith=1.00, compl=1.00
+[судья qwen3.5:9b 55/55] lc05: faith=1.00, compl=1.00
+Связка qwen3.5:4b → qwen3.5:9b завершена. Отчёт: reports/server_matrix_holdout/pairs/qwen3_5_4b__qwen3_5_9b_ffceba3773/report.md
+
+=== Связка: ответчик qwen3.5:9b → судья qwen3.5:27b ===
+Проход ответов готов — выгружаю модели ответчика и эмбеддера из Ollama...
+[судья qwen3.5:27b 1/55] lc93: faith=1.00, compl=1.00
+[судья qwen3.5:27b 2/55] lc03: faith=1.00, compl=1.00
+[судья qwen3.5:27b 3/55] lc102: faith=1.00, compl=1.00
+[судья qwen3.5:27b 4/55] lc25: faith=1.00, compl=1.00
+[судья qwen3.5:27b 5/55] lc97: faith=1.00, compl=1.00
+[судья qwen3.5:27b 6/55] lc71: faith=1.00, compl=1.00
+[судья qwen3.5:27b 7/55] lc95: faith=0.00, compl=0.00
+[судья qwen3.5:27b 8/55] lc75: faith=1.00, compl=1.00
+[судья qwen3.5:27b 9/55] lc07: faith=1.00, compl=1.00
+[судья qwen3.5:27b 10/55] lc10: faith=1.00, compl=1.00
+[судья qwen3.5:27b 11/55] lc12: faith=1.00, compl=1.00
+[судья qwen3.5:27b 12/55] lc65: faith=1.00, compl=1.00
+[судья qwen3.5:27b 13/55] lc45: faith=1.00, compl=1.00
+[судья qwen3.5:27b 14/55] lc53: faith=1.00, compl=1.00
+[судья qwen3.5:27b 15/55] lc35: faith=1.00, compl=1.00
+[судья qwen3.5:27b 16/55] lc76: faith=1.00, compl=1.00
+[судья qwen3.5:27b 17/55] lc61: faith=1.00, compl=1.00
+[судья qwen3.5:27b 18/55] lc28: faith=1.00, compl=1.00
+[судья qwen3.5:27b 19/55] lc98: faith=0.80, compl=1.00
+[судья qwen3.5:27b 20/55] lc01: faith=1.00, compl=1.00
+[судья qwen3.5:27b 21/55] lc21: faith=1.00, compl=1.00
+[судья qwen3.5:27b 22/55] lc91: faith=1.00, compl=1.00
+[судья qwen3.5:27b 23/55] lc110: faith=1.00, compl=1.00
+[судья qwen3.5:27b 24/55] lc78: faith=1.00, compl=1.00
+[судья qwen3.5:27b 25/55] lc38: faith=1.00, compl=1.00
+[судья qwen3.5:27b 26/55] lc55: faith=1.00, compl=1.00
+[судья qwen3.5:27b 27/55] lc41: faith=1.00, compl=1.00
+[судья qwen3.5:27b 28/55] lc22: faith=1.00, compl=1.00
+[судья qwen3.5:27b 29/55] lc88: faith=1.00, compl=1.00
+[судья qwen3.5:27b 30/55] lc29: faith=1.00, compl=1.00
+[судья qwen3.5:27b 31/55] lc89: faith=0.00, compl=0.00
+[судья qwen3.5:27b 32/55] lc92: faith=1.00, compl=1.00
+[судья qwen3.5:27b 33/55] lc32: faith=1.00, compl=0.85
+[судья qwen3.5:27b 34/55] lc17: faith=1.00, compl=1.00
+[судья qwen3.5:27b 35/55] lc84: faith=0.50, compl=1.00
+[судья qwen3.5:27b 36/55] lc04: faith=1.00, compl=1.00
+[судья qwen3.5:27b 37/55] lc26: faith=1.00, compl=1.00
+[судья qwen3.5:27b 38/55] lc36: faith=1.00, compl=1.00
+[судья qwen3.5:27b 39/55] lc18: faith=1.00, compl=1.00
+[судья qwen3.5:27b 40/55] lc39: faith=1.00, compl=1.00
+[судья qwen3.5:27b 41/55] lc06: faith=1.00, compl=1.00
+[судья qwen3.5:27b 42/55] lc42: faith=1.00, compl=1.00
+[судья qwen3.5:27b 43/55] lc72: faith=1.00, compl=1.00
+[судья qwen3.5:27b 44/55] lc82: faith=1.00, compl=1.00
+[судья qwen3.5:27b 45/55] lc60: faith=1.00, compl=1.00
+[судья qwen3.5:27b 46/55] lc15: faith=1.00, compl=1.00
+[судья qwen3.5:27b 47/55] lc30: faith=1.00, compl=1.00
+[судья qwen3.5:27b 48/55] lc50: faith=1.00, compl=1.00
+[судья qwen3.5:27b 49/55] lc106: faith=1.00, compl=1.00
+[судья qwen3.5:27b 50/55] lc23: faith=1.00, compl=1.00
+[судья qwen3.5:27b 51/55] lc87: faith=0.00, compl=0.00
+[судья qwen3.5:27b 52/55] lc64: faith=1.00, compl=1.00
+[судья qwen3.5:27b 53/55] lc14: faith=1.00, compl=1.00
+[судья qwen3.5:27b 54/55] lc107: faith=1.00, compl=1.00
+[судья qwen3.5:27b 55/55] lc05: faith=1.00, compl=1.00
+Связка qwen3.5:9b → qwen3.5:27b завершена. Отчёт: reports/server_matrix_holdout/pairs/qwen3_5_9b__qwen3_5_27b_4ddebe9ffc/report.md
+
+=== Связка: ответчик qwen3.5:4b → судья qwen3.5:27b ===
+Проход ответов готов — выгружаю модели ответчика и эмбеддера из Ollama...
+[судья qwen3.5:27b 1/55] lc93: faith=1.00, compl=1.00
+[судья qwen3.5:27b 2/55] lc03: faith=1.00, compl=1.00
+[судья qwen3.5:27b 3/55] lc102: faith=1.00, compl=1.00
+[судья qwen3.5:27b 4/55] lc25: faith=1.00, compl=0.85
+[судья qwen3.5:27b 5/55] lc97: faith=0.50, compl=0.80
+[судья qwen3.5:27b 6/55] lc71: faith=0.50, compl=0.00
+[судья qwen3.5:27b 7/55] lc95: faith=1.00, compl=1.00
+[судья qwen3.5:27b 8/55] lc75: faith=1.00, compl=1.00
+[судья qwen3.5:27b 9/55] lc07: faith=1.00, compl=1.00
+[судья qwen3.5:27b 10/55] lc10: faith=1.00, compl=1.00
+[судья qwen3.5:27b 11/55] lc12: faith=1.00, compl=1.00
+[судья qwen3.5:27b 12/55] lc65: faith=1.00, compl=0.60
+[судья qwen3.5:27b 13/55] lc45: faith=1.00, compl=1.00
+[судья qwen3.5:27b 14/55] lc53: faith=1.00, compl=1.00
+[судья qwen3.5:27b 15/55] lc35: faith=1.00, compl=1.00
+[судья qwen3.5:27b 16/55] lc76: faith=1.00, compl=1.00
+[судья qwen3.5:27b 17/55] lc61: faith=1.00, compl=1.00
+[судья qwen3.5:27b 18/55] lc28: faith=1.00, compl=1.00
+[судья qwen3.5:27b 19/55] lc98: faith=1.00, compl=1.00
+[судья qwen3.5:27b 20/55] lc01: faith=1.00, compl=1.00
+[судья qwen3.5:27b 21/55] lc21: faith=1.00, compl=0.85
+[судья qwen3.5:27b 22/55] lc91: faith=1.00, compl=1.00
+[судья qwen3.5:27b 23/55] lc110: faith=1.00, compl=1.00
+[судья qwen3.5:27b 24/55] lc78: faith=1.00, compl=1.00
+[судья qwen3.5:27b 25/55] lc38: faith=1.00, compl=1.00
+[судья qwen3.5:27b 26/55] lc55: faith=1.00, compl=1.00
+[судья qwen3.5:27b 27/55] lc41: faith=1.00, compl=1.00
+[судья qwen3.5:27b 28/55] lc22: faith=1.00, compl=1.00
+[судья qwen3.5:27b 29/55] lc88: faith=0.50, compl=1.00
+[судья qwen3.5:27b 30/55] lc29: faith=1.00, compl=1.00
+[судья qwen3.5:27b 31/55] lc89: faith=1.00, compl=1.00
+[судья qwen3.5:27b 32/55] lc92: faith=1.00, compl=1.00
+[судья qwen3.5:27b 33/55] lc32: faith=0.85, compl=0.90
+[судья qwen3.5:27b 34/55] lc17: faith=1.00, compl=1.00
+[судья qwen3.5:27b 35/55] lc84: faith=0.00, compl=0.00
+[судья qwen3.5:27b 36/55] lc04: faith=1.00, compl=1.00
+[судья qwen3.5:27b 37/55] lc26: faith=1.00, compl=1.00
+[судья qwen3.5:27b 38/55] lc36: faith=1.00, compl=1.00
+[судья qwen3.5:27b 39/55] lc18: faith=1.00, compl=1.00
+[судья qwen3.5:27b 40/55] lc39: faith=1.00, compl=1.00
+[судья qwen3.5:27b 41/55] lc06: faith=1.00, compl=1.00
+[судья qwen3.5:27b 42/55] lc42: faith=1.00, compl=1.00
+[судья qwen3.5:27b 43/55] lc72: faith=1.00, compl=1.00
+[судья qwen3.5:27b 44/55] lc82: faith=1.00, compl=1.00
+[судья qwen3.5:27b 45/55] lc60: faith=1.00, compl=1.00
+[судья qwen3.5:27b 46/55] lc15: faith=1.00, compl=1.00
+[судья qwen3.5:27b 47/55] lc30: faith=1.00, compl=1.00
+[судья qwen3.5:27b 48/55] lc50: faith=1.00, compl=1.00
+[судья qwen3.5:27b 49/55] lc106: faith=1.00, compl=1.00
+[судья qwen3.5:27b 50/55] lc23: faith=1.00, compl=1.00
+[судья qwen3.5:27b 51/55] lc87: faith=1.00, compl=1.00
+[судья qwen3.5:27b 52/55] lc64: faith=1.00, compl=1.00
+[судья qwen3.5:27b 53/55] lc14: faith=1.00, compl=1.00
+[судья qwen3.5:27b 54/55] lc107: faith=1.00, compl=1.00
+[судья qwen3.5:27b 55/55] lc05: faith=1.00, compl=1.00
+Связка qwen3.5:4b → qwen3.5:27b завершена. Отчёт: reports/server_matrix_holdout/pairs/qwen3_5_4b__qwen3_5_27b_0de10dc92d/report.md
+
+Итоговая сводка:
+  qwen3.5:4b → qwen3.5:9b: faithfulness=0.954, must_include=0.801, trap_refusal=1.000, false_refusal=0.000
+  qwen3.5:9b → qwen3.5:27b: faithfulness=0.933, must_include=0.759, trap_refusal=1.000, false_refusal=0.106
+  qwen3.5:4b → qwen3.5:27b: faithfulness=0.952, must_include=0.801, trap_refusal=1.000, false_refusal=0.000

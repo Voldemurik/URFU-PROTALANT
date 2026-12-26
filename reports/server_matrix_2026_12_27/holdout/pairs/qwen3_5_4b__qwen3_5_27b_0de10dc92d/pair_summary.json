@@ -1,0 +1,31 @@
+{
+  "answerer": "qwen3.5:4b",
+  "judge": "qwen3.5:27b",
+  "summary": {
+    "samples": 55.0,
+    "retrieval/recall@k": 1.0,
+    "retrieval/hit_rate": 1.0,
+    "retrieval/mrr": 1.0,
+    "retrieval/chunk_labeled_samples": 47.0,
+    "retrieval/chunk_recall@k": 1.0,
+    "retrieval/chunk_hit_rate": 1.0,
+    "retrieval/chunk_mrr": 0.8404255319148937,
+    "answer/token_f1": 0.5038287982794604,
+    "answer/must_include": 0.801418439716312,
+    "citations/precision": 1.0,
+    "citations/recall": 1.0,
+    "citations/answered_with_citation": 1.0,
+    "answer/answered_rate": 1.0,
+    "hallucination/false_refusal_rate": 0.0,
+    "hallucination/trap_refusal_rate": 1.0,
+    "latency/mean_s": 13.142092817547647,
+    "verification/rejected_rate": 0.0,
+    "judge/faithfulness": 0.9518181818181819,
+    "judge/completeness": 0.9454545454545454,
+    "judge/hallucination_rate": 0.048181818181818103
+  },
+  "judge_unparsed": 0,
+  "checkpoint": "reports/server_matrix_holdout/pairs/qwen3_5_4b__qwen3_5_27b_0de10dc92d/ckpt.json",
+  "report_json": "reports/server_matrix_holdout/pairs/qwen3_5_4b__qwen3_5_27b_0de10dc92d/report.json",
+  "report_md": "reports/server_matrix_holdout/pairs/qwen3_5_4b__qwen3_5_27b_0de10dc92d/report.md"
+}

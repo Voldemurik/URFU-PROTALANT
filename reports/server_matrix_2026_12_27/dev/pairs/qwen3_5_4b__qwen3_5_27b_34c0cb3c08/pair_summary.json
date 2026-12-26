@@ -1,0 +1,31 @@
+{
+  "answerer": "qwen3.5:4b",
+  "judge": "qwen3.5:27b",
+  "summary": {
+    "samples": 55.0,
+    "retrieval/recall@k": 1.0,
+    "retrieval/hit_rate": 1.0,
+    "retrieval/mrr": 1.0,
+    "retrieval/chunk_labeled_samples": 47.0,
+    "retrieval/chunk_recall@k": 0.9148936170212766,
+    "retrieval/chunk_hit_rate": 0.9148936170212766,
+    "retrieval/chunk_mrr": 0.7978723404255319,
+    "answer/token_f1": 0.4949148753298307,
+    "answer/must_include": 0.7730496453900709,
+    "citations/precision": 1.0,
+    "citations/recall": 1.0,
+    "citations/answered_with_citation": 1.0,
+    "answer/answered_rate": 0.9148936170212766,
+    "hallucination/false_refusal_rate": 0.0851063829787234,
+    "hallucination/trap_refusal_rate": 1.0,
+    "latency/mean_s": 13.111581205940722,
+    "verification/rejected_rate": 0.0,
+    "judge/faithfulness": 0.9536363636363637,
+    "judge/completeness": 0.9663636363636363,
+    "judge/hallucination_rate": 0.046363636363636274
+  },
+  "judge_unparsed": 0,
+  "checkpoint": "reports/server_matrix_dev/pairs/qwen3_5_4b__qwen3_5_27b_34c0cb3c08/ckpt.json",
+  "report_json": "reports/server_matrix_dev/pairs/qwen3_5_4b__qwen3_5_27b_34c0cb3c08/report.json",
+  "report_md": "reports/server_matrix_dev/pairs/qwen3_5_4b__qwen3_5_27b_34c0cb3c08/report.md"
+}

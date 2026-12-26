@@ -1,0 +1,7 @@
+﻿half,answerer,judge,samples,answerable,traps,must_include,token_f1,trap_refusal,false_refusal_v2_server,false_refusal_v3_recalc,answered_v2_server,answered_v3_recalc,citations_precision_v3,retrieval_chunk_recall@k,retrieval_chunk_mrr,judge_faithfulness_all55,judge_completeness_all55,judge_nonref_v3_faithfulness,judge_nonref_v3_completeness,judge_hallucination_rate_1_minus_faith,judge_unparsed,latency_mean_s
+holdout,qwen3.5:4b,qwen3.5:9b,55,47,8,0.8014,0.5038,1.0,0.0,0.0,1.0,1.0,1.0,1.0,0.8404,0.9536,0.9455,0.9457,0.9362,0.0464,0,13.142
+holdout,qwen3.5:9b,qwen3.5:27b,55,47,8,0.7589,0.5137,1.0,0.1064,0.0638,0.8936,0.9362,1.0,1.0,0.8404,0.9327,0.9427,0.9841,0.9966,0.0673,0,1.127
+holdout,qwen3.5:4b,qwen3.5:27b,55,47,8,0.8014,0.5038,1.0,0.0,0.0,1.0,1.0,1.0,1.0,0.8404,0.9518,0.9455,0.9436,0.9362,0.0482,0,13.142
+dev,qwen3.5:4b,qwen3.5:9b,55,47,8,0.773,0.4949,1.0,0.0851,0.0851,0.9149,0.9149,1.0,0.9149,0.7979,0.9691,0.9482,0.9837,0.957,0.0309,0,13.112
+dev,qwen3.5:9b,qwen3.5:27b,55,47,8,0.7589,0.4847,1.0,0.0638,0.0638,0.9362,0.9362,1.0,0.9149,0.7979,0.9873,0.9782,0.9841,0.9727,0.0127,0,1.053
+dev,qwen3.5:4b,qwen3.5:27b,55,47,8,0.773,0.4949,1.0,0.0851,0.0851,0.9149,0.9149,1.0,0.9149,0.7979,0.9536,0.9664,0.964,0.9802,0.0464,0,13.112
