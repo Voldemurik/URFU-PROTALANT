@@ -1,4 +1,13 @@
-"""Сравнения этапа 4: LLM, эмбеддинги и антигаллюцинационные режимы."""
+"""Сравнения этапа 4: LLM, эмбеддинги и антигаллюцинационные режимы.
+
+Режимы:
+* ``models`` — сравнение генеративных моделей LLM (``--models qwen3:0.6b qwen3.5:0.8b ...``);
+* ``embeddings`` — сравнение моделей эмбеддингов (``--models qwen3-embedding:0.6b bge-m3``),
+  ответы при этом даёт офлайн-склейка ``ExtractiveLLM``, чтобы LLM не влияла на вывод;
+* ``anti`` — сравнение профилей промпта и верификации. По умолчанию берётся ``--llm-model``;
+  если передан ``--models m1 m2 ...``, прогон выполняется для каждой из них (при нескольких
+  моделях к имени файла добавляется суффикс ``_<модель>``).
+"""
 
 from __future__ import annotations
 
@@ -37,14 +46,20 @@ def save(report, output: Path, name: str) -> None:
     print(name, json.dumps(report.aggregate(), ensure_ascii=False), flush=True)
 
 
+def _set_llm_model(pipeline: RagPipeline, model: str) -> None:
+    pipeline.config.llm.model = model
+    cfg = getattr(pipeline.llm, "cfg", None)
+    if cfg is not None:
+        cfg.model = model
+
+
 def run_models(args: argparse.Namespace) -> None:
     samples = load_dataset(args.dataset)
     config = new_config(args)
     pipeline = RagPipeline(config)
     pipeline.ingest_paths([args.documents])
     for model in args.models:
-        pipeline.config.llm.model = model
-        pipeline.llm.cfg.model = model
+        _set_llm_model(pipeline, model)
         report = evaluate(pipeline, samples, progress=progress)
         save(report, Path(args.output_dir), "model_" + safe_name(model))
 
@@ -64,14 +79,20 @@ def run_embeddings(args: argparse.Namespace) -> None:
 def run_anti(args: argparse.Namespace) -> None:
     samples = load_dataset(args.dataset)
     config = new_config(args)
-    pipeline = RagPipeline(config)
-    pipeline.ingest_paths([args.documents])
-    for profile, verification in (("baseline", False), ("strict", False), ("strict", True)):
-        pipeline.config.answer.prompt_profile = profile
-        pipeline.config.answer.verification = verification
-        name = f"anti_{profile}" + ("_verified" if verification else "")
-        report = evaluate(pipeline, samples, progress=progress)
-        save(report, Path(args.output_dir), name)
+    models = list(args.models) if args.models else [args.llm_model]
+    for model in models:
+        config.llm.model = model
+        pipeline = RagPipeline(config)
+        _set_llm_model(pipeline, model)
+        pipeline.ingest_paths([args.documents])
+        for profile, verification in (("baseline", False), ("strict", False), ("strict", True)):
+            pipeline.config.answer.prompt_profile = profile
+            pipeline.config.answer.verification = verification
+            name = f"anti_{profile}" + ("_verified" if verification else "")
+            if len(models) > 1:
+                name += "_" + safe_name(model)
+            report = evaluate(pipeline, samples, progress=progress)
+            save(report, Path(args.output_dir), name)
 
 
 def safe_name(value: str) -> str:
@@ -84,7 +105,7 @@ def main() -> int:
     parser.add_argument("documents")
     parser.add_argument("dataset")
     parser.add_argument("--output-dir", required=True)
-    parser.add_argument("--models", nargs="+", required=True)
+    parser.add_argument("--models", nargs="+", default=None, help="модели LLM (режимы models, anti) или эмбеддингов (режим embeddings)")
     parser.add_argument("--embedding-model", default="qwen3-embedding:0.6b")
     parser.add_argument("--llm-model", default="qwen3.5:0.8b")
     parser.add_argument("--batch-size", type=int, default=8)
@@ -94,6 +115,8 @@ def main() -> int:
     parser.add_argument("--candidates", type=int, default=20)
     parser.add_argument("--reranker-model", default="")
     args = parser.parse_args()
+    if args.mode in {"models", "embeddings"} and not args.models:
+        parser.error("--models обязателен для режимов models и embeddings")
     {"models": run_models, "embeddings": run_embeddings, "anti": run_anti}[args.mode](args)
     return 0
 

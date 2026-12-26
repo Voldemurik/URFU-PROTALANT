@@ -8,8 +8,7 @@ import time
 from pathlib import Path
 
 from techdoc_assistant.baselines import ExtractiveLLM
-from techdoc_assistant.chunking import split_documents
-from techdoc_assistant.config import ChunkingConfig, Config
+from techdoc_assistant.config import Config
 from techdoc_assistant.evaluation import metrics as m
 from techdoc_assistant.evaluation.dataset import EvalSample, load_dataset
 from techdoc_assistant.loaders import load_documents
@@ -19,17 +18,21 @@ from techdoc_assistant.retriever import Hit
 
 def score_hits(hits: list[Hit], sample: EvalSample) -> dict[str, float]:
     docs = list(dict.fromkeys(hit.chunk.doc_id for hit in hits))
-    chunks = [hit.chunk.chunk_id for hit in hits]
     result = {
         "recall": m.recall_at_k(docs, sample.relevant_docs),
         "hit_rate": m.hit_rate(docs, sample.relevant_docs),
         "mrr": m.mrr(docs, sample.relevant_docs),
     }
     if sample.relevant_chunks:
+        chunk_scores = m.chunk_relevance_scores(
+            [hit.chunk.chunk_id for hit in hits],
+            [hit.chunk.text for hit in hits],
+            sample.relevant_chunks,
+        )
         result.update(
-            chunk_recall=m.recall_at_k(chunks, sample.relevant_chunks),
-            chunk_hit_rate=m.hit_rate(chunks, sample.relevant_chunks),
-            chunk_mrr=m.mrr(chunks, sample.relevant_chunks),
+            chunk_recall=chunk_scores["recall"],
+            chunk_hit_rate=chunk_scores["hit_rate"],
+            chunk_mrr=chunk_scores["mrr"],
         )
     return result
 
@@ -48,18 +51,22 @@ def run_grid(args: argparse.Namespace) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     rows = []
     for size in args.chunk_sizes:
-        chunks = split_documents(
-            documents,
-            ChunkingConfig(chunk_size=size, chunk_overlap=args.overlap, min_chunk_size=80),
-        )
         config = Config()
+        config.chunking.chunk_size = size
+        config.chunking.chunk_overlap = args.overlap
+        config.chunking.min_chunk_size = 80
         config.embeddings.model = args.embedding_model
         config.embeddings.batch_size = args.batch_size
         config.retrieval.candidates = args.candidates
         config.retrieval.bm25_normalization = "token"
+        # Индекс строится в памяти для каждого размера отдельно — на диск не сохраняется.
+        config.index_dir = output / f"grid_index_{size}"
         pipeline = RagPipeline(config, llm=ExtractiveLLM())
         started = time.perf_counter()
-        pipeline.ingest_documents(chunks)
+        # Передаём исходные документы: нарезку делает ingest_documents ровно один раз
+        # с config.chunking. (До 26.12.2026 сюда передавали готовые чанки — они
+        # нарезались повторно с дефолтным chunk_size=900.)
+        pipeline.ingest_documents(documents)
         indexing_s = time.perf_counter() - started
         for top_k in args.top_k:
             results = []
@@ -73,7 +80,9 @@ def run_grid(args: argparse.Namespace) -> dict:
                 "chunk_size": size,
                 "chunk_overlap": args.overlap,
                 "top_k": top_k,
-                "chunks": len(chunks),
+                "chunks": len(pipeline.store),
+                "max_chunk_chars": max((len(c.text) for c in pipeline.store.chunks), default=0),
+                "chunks_with_section": sum(1 for c in pipeline.store.chunks if c.section),
                 "indexing_s": indexing_s,
                 "mean_query_ms": 1000 * query_s / len(samples),
                 **summarize(results),
@@ -87,7 +96,13 @@ def run_grid(args: argparse.Namespace) -> dict:
         "dataset": args.dataset,
         "embedding_model": args.embedding_model,
         "candidates": args.candidates,
-        "note": "Документная разметка; однодокументные наборы не различают качество фрагментов.",
+        "chunking": {"chunk_size_grid": list(args.chunk_sizes), "chunk_overlap": args.overlap, "min_chunk_size": 80},
+        "note": (
+            "Однодокументная разметка релевантных документов не различает качество фрагментов при потолке recall. "
+            "Критерий выбора: MRR, затем recall, hit_rate, меньшее число чанков. "
+            "Сетка переписана 26.12.2026: ранее документы нарезались дважды (с фактическим размером 900), "
+            "поэтому строки старого прогона до перепрогона недействительны для size != 900."
+        ),
         "best": best,
         "results": rows,
     }
@@ -196,7 +211,7 @@ def main() -> int:
             p.add_argument("--overlap", type=int, default=150)
         else:
             p.add_argument("--reranker-model", default="BAAI/bge-reranker-v2-m3")
-            p.add_argument("--reranker-candidates", type=int, default=10)
+            p.add_argument("--reranker-candidates", type=int, default=20)
             p.add_argument("--reranker-batch-size", type=int, default=8)
             p.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()

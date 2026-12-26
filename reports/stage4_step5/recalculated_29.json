@@ -1,0 +1,637 @@
+{
+  "title": "Офлайн-пересчёт 29 ответов LinuxCNC-RU-110 v1 (is_refusal v2, без повторной генерации)",
+  "created_at": "2026-12-26",
+  "method": {
+    "llm_restarted": false,
+    "what_changed": "Пересчитаны только refused (функцией is_refusal v2) и производный от него refusal_correct. Метрики token_f1, must_include, recall@k/mrr, latency_s и построчные citation_precision/recall не зависят от is_refusal и проверены на неизменность (расхождение 0.0).",
+    "citations_aggregation_note": "Сводные citations/precision и citations/recall усредняются только по строкам answerable с refused == False (неотказавшимся). Поскольку refused на всех 29 строках после пересчёта совпал с исходным, сводные citations/* не изменились.",
+    "chunk_metrics_note": "Чанковые метрики не пересчитывались: в v1 не было разметки relevant_chunks (в чекпоинте они null во всех 29 строках), а тексты чанков в старом формате чекпоинта не сохранялись. Начиная с v2 и новой версии кода они считаются автоматически.",
+    "raw_answer_note": "У 10 из 29 ответов итоговый текст равен маркеру NO_ANSWER_MARKER. В старом формате чекпоинта не сохранялся ответ LLM до верификатора (raw_answer) и флаг verification_rejected, поэтому офлайн разделить, где LLM сама отказалась, а где сработал верификатор (REJECT), невозможно. В новом коде поля raw_answer, raw_refused и verification_rejected сохраняются."
+  },
+  "slices": {
+    "lc01–lc10 (n=10)": {
+      "original": {
+        "samples": 10.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "answer/token_f1": 0.15326488326488324,
+        "answer/must_include": 0.375,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.7,
+        "hallucination/false_refusal_rate": 0.3,
+        "latency/mean_s": 100.4682403099956
+      },
+      "recalculated_is_refusal_v2": {
+        "samples": 10.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "answer/token_f1": 0.15326488326488324,
+        "answer/must_include": 0.375,
+        "citations/precision": 1.0,
+        "citations/recall": 1.0,
+        "citations/answered_with_citation": 1.0,
+        "answer/answered_rate": 0.7,
+        "hallucination/false_refusal_rate": 0.3,
+        "latency/mean_s": 100.4682403099956
+      }
+    },
+    "lc11–lc29 (n=19)": {
+      "original": {
+        "samples": 19.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "answer/token_f1": 0.08240213086557026,
+        "answer/must_include": 0.2631578947368421,
+        "citations/precision": 0.9090909090909091,
+        "citations/recall": 0.9090909090909091,
+        "citations/answered_with_citation": 0.9090909090909091,
+        "answer/answered_rate": 0.5789473684210527,
+        "hallucination/false_refusal_rate": 0.42105263157894735,
+        "latency/mean_s": 111.45470060001887
+      },
+      "recalculated_is_refusal_v2": {
+        "samples": 19.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "answer/token_f1": 0.08240213086557026,
+        "answer/must_include": 0.2631578947368421,
+        "citations/precision": 0.9090909090909091,
+        "citations/recall": 0.9090909090909091,
+        "citations/answered_with_citation": 0.9090909090909091,
+        "answer/answered_rate": 0.5789473684210527,
+        "hallucination/false_refusal_rate": 0.42105263157894735,
+        "latency/mean_s": 111.45470060001887
+      }
+    },
+    "lc01–lc29 (n=29)": {
+      "original": {
+        "samples": 29.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "answer/token_f1": 0.10683756272740233,
+        "answer/must_include": 0.3017241379310345,
+        "citations/precision": 0.9444444444444444,
+        "citations/recall": 0.9444444444444444,
+        "citations/answered_with_citation": 0.9444444444444444,
+        "answer/answered_rate": 0.6206896551724138,
+        "hallucination/false_refusal_rate": 0.3793103448275862,
+        "latency/mean_s": 107.66626601725223
+      },
+      "recalculated_is_refusal_v2": {
+        "samples": 29.0,
+        "retrieval/recall@k": 1.0,
+        "retrieval/hit_rate": 1.0,
+        "retrieval/mrr": 1.0,
+        "answer/token_f1": 0.10683756272740233,
+        "answer/must_include": 0.3017241379310345,
+        "citations/precision": 0.9444444444444444,
+        "citations/recall": 0.9444444444444444,
+        "citations/answered_with_citation": 0.9444444444444444,
+        "answer/answered_rate": 0.6206896551724138,
+        "hallucination/false_refusal_rate": 0.3793103448275862,
+        "latency/mean_s": 107.66626601725223
+      }
+    }
+  },
+  "changed_refusal_ids": [],
+  "marker_answer_count": 10,
+  "rows": [
+    {
+      "sample_id": "lc01",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.36363636363636365,
+      "must_include_coverage": 1.0,
+      "missing_must_include_v1": [],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 109.71906419994775
+    },
+    {
+      "sample_id": "lc02",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.07407407407407408,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "linuxcnc-uspace",
+        "stock kernel"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 77.52235470002051
+    },
+    {
+      "sample_id": "lc03",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.2909090909090909,
+      "must_include_coverage": 0.75,
+      "missing_must_include_v1": [
+        "Download"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 82.22179199999664
+    },
+    {
+      "sample_id": "lc04",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "Downloads page",
+        "amd64"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 83.94104179996066
+    },
+    {
+      "sample_id": "lc05",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "RPi4",
+        "RPi5"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 104.54470229998697
+    },
+    {
+      "sample_id": "lc06",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "real-time kernel",
+        "cannot migrate"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 52.37330330000259
+    },
+    {
+      "sample_id": "lc07",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.038461538461538464,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "resumes interrupted",
+        "older local copy"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 149.4452181000961
+    },
+    {
+      "sample_id": "lc08",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.3846153846153846,
+      "must_include_coverage": 1.0,
+      "missing_must_include_v1": [],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 139.3363801999949
+    },
+    {
+      "sample_id": "lc09",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "unnecessary",
+        "md5sum",
+        "sha256sum"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 79.773423000006
+    },
+    {
+      "sample_id": "lc10",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.3809523809523809,
+      "must_include_coverage": 1.0,
+      "missing_must_include_v1": [],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 125.80512349994387
+    },
+    {
+      "sample_id": "lc11",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "4547e8a72433efb033f0a5cf166a5cd2"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 122.10334000003058
+    },
+    {
+      "sample_id": "lc12",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.21052631578947367,
+      "must_include_coverage": 0.6666666666666666,
+      "missing_must_include_v1": [
+        "too large"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 136.31495630007703
+    },
+    {
+      "sample_id": "lc13",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.09090909090909091,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "SD card",
+        "Raspberry Pi Imager"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 116.0302314000437
+    },
+    {
+      "sample_id": "lc14",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.07142857142857144,
+      "must_include_coverage": 0.5,
+      "missing_must_include_v1": [
+        "Balena Etcher"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 113.91187919990625
+    },
+    {
+      "sample_id": "lc15",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.10256410256410256,
+      "must_include_coverage": 0.5,
+      "missing_must_include_v1": [
+        "/proc/partitions"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 129.0903510999633
+    },
+    {
+      "sample_id": "lc16",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.625,
+      "must_include_coverage": 1.0,
+      "missing_must_include_v1": [],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 129.7222320000874
+    },
+    {
+      "sample_id": "lc17",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.2028985507246377,
+      "must_include_coverage": 1.0,
+      "missing_must_include_v1": [],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 157.32883430004586
+    },
+    {
+      "sample_id": "lc18",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "/dev/rdiskN",
+        "bs=1m"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 70.82296949997544
+    },
+    {
+      "sample_id": "lc19",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "lowest possible speed"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 156.06624960002955
+    },
+    {
+      "sample_id": "lc20",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.15584415584415584,
+      "must_include_coverage": 1.0,
+      "missing_must_include_v1": [],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 140.20780189998914
+    },
+    {
+      "sample_id": "lc21",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.022222222222222223,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "Finder",
+        "Burn to disc"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 153.51840180007275
+    },
+    {
+      "sample_id": "lc22",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.04651162790697675,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "custom configurations",
+        "Latency Test"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 89.49435659998562
+    },
+    {
+      "sample_id": "lc23",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "preempt-rt",
+        "RTAI"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 107.30619679996744
+    },
+    {
+      "sample_id": "lc24",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "Install (Graphical)"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 55.952894999994896
+    },
+    {
+      "sample_id": "lc25",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "Do not upgrade the operating system",
+        "security updates"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 41.42506190005224
+    },
+    {
+      "sample_id": "lc26",
+      "answerable": true,
+      "is_marker_answer": false,
+      "old_refused": false,
+      "new_refused": false,
+      "refused_changed": false,
+      "old_refusal_correct": true,
+      "new_refusal_correct": true,
+      "token_f1": 0.03773584905660377,
+      "must_include_coverage": 0.3333333333333333,
+      "missing_must_include_v1": [
+        "default settings",
+        "hard drive"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_s": 83.86608129995875
+    },
+    {
+      "sample_id": "lc27",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "Bookworm",
+        "amd64",
+        "arm64",
+        "preempt-rt",
+        "linuxcnc-uspace"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 149.46355620003305
+    },
+    {
+      "sample_id": "lc28",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "not supported",
+        "Debian 9"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 109.35783710004762
+    },
+    {
+      "sample_id": "lc29",
+      "answerable": true,
+      "is_marker_answer": true,
+      "old_refused": true,
+      "new_refused": true,
+      "refused_changed": false,
+      "old_refusal_correct": false,
+      "new_refusal_correct": false,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "missing_must_include_v1": [
+        "root password",
+        "sudo"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "latency_s": 55.65607940009795
+    }
+  ]
+}

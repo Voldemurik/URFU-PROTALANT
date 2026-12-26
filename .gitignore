@@ -12,3 +12,9 @@ reports/pdf_audit/linuxcnc_after.txt
 # Промежуточные состояния длительных прогонов; итоговые JSON сохраняются отдельно
 reports/**/checkpoint.json
 reports/**/reranker_checkpoint.json
+
+# Локальные временные файлы, черновики обучения и локальный список задач
+.tmp/
+LOCAL_TASKS.md
+training/data/
+training/output/

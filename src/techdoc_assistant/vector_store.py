@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -61,6 +62,24 @@ class VectorStore:
         self.chunks = []
         self._vectors = np.zeros((0, self.dim or 0), dtype=np.float32)
         self._faiss_index = None
+
+    def remove_by_doc_ids(self, doc_ids: Iterable[str]) -> int:
+        """Удалить все фрагменты документов с указанными ``doc_id`` (для повторной индексации)."""
+        targets = set(doc_ids)
+        if not targets:
+            return 0
+        keep = [i for i, chunk in enumerate(self.chunks) if chunk.doc_id not in targets]
+        removed = len(self.chunks) - len(keep)
+        if removed == 0:
+            return 0
+        self.chunks = [self.chunks[i] for i in keep]
+        if keep:
+            self._vectors = self._vectors[keep].copy()
+        else:
+            dim = self.dim or (self._vectors.shape[1] if self._vectors.ndim == 2 else 0)
+            self._vectors = np.zeros((0, dim), dtype=np.float32)
+        self._rebuild_faiss()
+        return removed
 
     def _rebuild_faiss(self) -> None:
         if faiss is None or self._vectors.size == 0:

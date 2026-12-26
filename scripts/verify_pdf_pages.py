@@ -47,6 +47,13 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _rel(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        return str(path)
+
+
 def _probes(chunk: Chunk, limit: int = 3) -> list[str]:
     """До limit длинных «обычных» строк чанка для поиска на странице."""
     lines = [
@@ -55,7 +62,18 @@ def _probes(chunk: Chunk, limit: int = 3) -> list[str]:
         if len(line.strip()) >= 40 and not line.lstrip().startswith(("|", "#", "```"))
     ]
     if not lines:
-        lines = [line.strip() for line in chunk.text.splitlines() if len(line.strip()) >= 25]
+        lines = [
+            line.strip()
+            for line in chunk.text.splitlines()
+            if len(line.strip()) >= 25 and "```" not in line
+        ]
+    if not lines:
+        # Для строк Markdown-таблиц ищем самую длинную ячейку без символов '|'.
+        cells = []
+        for line in chunk.text.splitlines():
+            if "|" in line:
+                cells.extend(part.strip() for part in line.split("|") if len(part.strip()) >= 25)
+        lines = cells
     return sorted(set(lines), key=len, reverse=True)[:limit]
 
 
@@ -88,8 +106,7 @@ def verify_chunk(chunk: Chunk, reader: PdfReader) -> dict:
         return result
     probes = _probes(chunk)
     if not probes:
-        result["note"] = "нет подходящей строки для сверки"
-        result["verified"] = True  # нечего проверять — не считаем ошибкой
+        result["note"] = "нет подходящего текстового фрагмента для независимой сверки (не засчитано как подтверждённое)"
         return result
     haystack = _page_texts(reader, page_start, page_end)
     for probe in probes:
@@ -160,8 +177,8 @@ def main() -> int:
         log.warning("Не подтверждён %s: %s", item["chunk_id"], item["probe"])
 
     verification_report = {
-        "pdf": str(pdf_path.relative_to(ROOT)),
-        "index_dir": str(index_dir.relative_to(ROOT)),
+        "pdf": _rel(pdf_path),
+        "index_dir": _rel(index_dir),
         "structural": structural,
         "content_verified": verified,
         "content_total": len(chunks),
@@ -190,14 +207,13 @@ def main() -> int:
         for hit in hits:
             chunk = hit.chunk
             check = verify_chunk(chunk, reader)
-            page = chunk.metadata.get("page_start")
             entry["hits"].append(
                 {
                     "label": chunk.label(),
                     "score": round(hit.score, 4),
                     "page_start": chunk.metadata.get("page_start"),
                     "page_end": chunk.metadata.get("page_end"),
-                    "link": f"{chunk.source}#page={page}" if page else chunk.source,
+                    "link": chunk.link_url(),
                     "page_verified": check["verified"],
                     "excerpt": _norm(chunk.text)[:240],
                 }

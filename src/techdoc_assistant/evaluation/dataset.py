@@ -6,15 +6,20 @@
      "question": "Какой код ошибки означает перегрев шпинделя?",
      "reference_answer": "Перегреву шпинделя соответствует код E12.",
      "relevant_docs": ["fs400_manual.md"],
-     "relevant_chunks": ["fs400_manual.md#5"],
+     "relevant_chunks": ["Перегрев шпинделя соответствует коду ошибки E12"],
      "must_include": ["E12"],
      "answerable": true,
-     "tags": ["коды ошибок"]}
+     "tags": ["коды ошибок"],
+     "split": "dev"}
 
 Поле ``relevant_chunks`` необязательно: если оно заполнено, дополнительно
-считаются метрики поиска на уровне фрагментов. Поле ``answerable: false``
-помечает вопросы-ловушки, ответа на которые в документации нет: правильное
-поведение — отказ, а не выдумка.
+считаются метрики поиска на уровне фрагментов. Каждый элемент — либо точный
+``chunk_id`` (``<doc_id>#<номер>``), либо дословная подстрока текста нужного
+фрагмента длиной от 12 символов (такой вариант не ломается при смене
+``chunk_size``). Поле ``answerable: false`` помечает вопросы-ловушки, ответа
+на которые в документации нет: правильное поведение — отказ, а не выдумка.
+Поле ``split`` (``"dev"`` / ``"holdout"`` / ``""``) помечает разбиение набора
+на открытую часть для настройки и закрытую для финальной проверки.
 """
 
 from __future__ import annotations
@@ -40,6 +45,7 @@ class EvalSample:
     tags: list[str] = field(default_factory=list)
     benchmark_language: str | None = None
     source_sections: list[str] = field(default_factory=list)
+    split: str = ""  # "dev", "holdout" или "" (разбиение не задано)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> EvalSample:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -55,6 +56,9 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     json_path = args.output_dir / f"{args.name}.json"
     text_path = args.output_dir / f"{args.name}.txt"
+    for target in (json_path, text_path):
+        if target.exists():
+            print(f"ВНИМАНИЕ: {target} уже существует и будет перезаписан", file=sys.stderr)
 
     json_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2),

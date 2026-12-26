@@ -6,7 +6,7 @@
     techdoc ingest data/sample_docs      # проиндексировать документы
     techdoc search "перегрев шпинделя"   # найти фрагменты без генерации
     techdoc ask "Что делать при E12?"    # ответ со ссылками на источники
-    techdoc chat                         # интерактивный диалог
+    techdoc chat                         # серия вопросов в терминале (без истории диалога)
     techdoc eval data/eval/sample_qa.jsonl --report-md report.md
 """
 
@@ -77,13 +77,26 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             print(f"Ollama: не удалось получить список моделей — {exc}")
             models = set()
             ok = False
-        for role, name in (("эмбеддинги", config.embeddings.model), ("LLM", config.llm.model)):
-            wanted = name if ":" in name else f"{name}:latest"
+        if config.embeddings.provider == "ollama":
+            wanted = config.embeddings.model if ":" in config.embeddings.model else f"{config.embeddings.model}:latest"
             if wanted in models:
-                print(f"  модель {role}: {name} — есть")
+                print(f"  модель эмбеддингов: {config.embeddings.model} — есть")
             else:
-                print(f"  модель {role}: {name} — НЕ НАЙДЕНА, выполните `ollama pull {name}`")
+                print(f"  модель эмбеддингов: {config.embeddings.model} — НЕ НАЙДЕНА, выполните `ollama pull {config.embeddings.model}`")
                 ok = False
+        else:
+            print(
+                f"  модель эмбеддингов: {config.embeddings.model} — локальный провайдер "
+                "sentence_transformers (веса загружаются с Hugging Face Hub при первом запуске, "
+                "не через ollama pull)"
+            )
+        name = config.llm.model
+        wanted = name if ":" in name else f"{name}:latest"
+        if wanted in models:
+            print(f"  модель LLM: {name} — есть")
+        else:
+            print(f"  модель LLM: {name} — НЕ НАЙДЕНА, выполните `ollama pull {name}`")
+            ok = False
 
     index_dir = Path(config.index_dir)
     if (index_dir / "chunks.jsonl").exists():
@@ -96,6 +109,17 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
 def cmd_ingest(args: argparse.Namespace) -> int:
     pipeline = _build_pipeline(args, need_llm=False)
+    appended = False
+    if getattr(args, "append", False):
+        try:
+            existing = pipeline.load_index()
+        except FileNotFoundError:
+            print("Существующий индекс не найден — будет создан новый.")
+        except IndexMismatchError as exc:
+            sys.exit(f"Ошибка: {exc}")
+        else:
+            appended = True
+            print(f"Дополняем индекс ({existing} фрагментов); документы с теми же doc_id будут заменены.")
     try:
         count = pipeline.ingest_paths(args.paths)
     except OllamaError as exc:
@@ -103,7 +127,10 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     if count == 0:
         sys.exit("Не найдено ни одного документа для индексации")
     directory = pipeline.save_index()
-    print(f"Проиндексировано фрагментов: {count}. Индекс сохранён в {directory}")
+    if appended:
+        print(f"Добавлено/обновлено фрагментов: {count}, всего в индексе: {len(pipeline.store)}. Индекс сохранён в {directory}")
+    else:
+        print(f"Проиндексировано фрагментов: {count} (индекс пересоздан). Индекс сохранён в {directory}")
     return 0
 
 
@@ -117,6 +144,7 @@ def cmd_search(args: argparse.Namespace) -> int:
     for number, hit in enumerate(hits, start=1):
         ranks = f"dense={hit.dense_rank or '-'} bm25={hit.lexical_rank or '-'}"
         print(f"[{number}] {hit.chunk.label()}  (score={hit.score:.4f}, {ranks})")
+        print(f"    Источник: {hit.chunk.link_url()}")
         print("    " + hit.chunk.text[:300].replace("\n", " ") + ("…" if len(hit.chunk.text) > 300 else ""))
     return 0
 
@@ -143,7 +171,7 @@ def cmd_ask(args: argparse.Namespace) -> int:
 def cmd_chat(args: argparse.Namespace) -> int:
     pipeline = _build_pipeline(args)
     _load_or_die(pipeline)
-    print("Задавайте вопросы по документации. Пустая строка или Ctrl+C — выход.")
+    print("Задавайте вопросы по документации (каждый вопрос независим, история не передаётся). Пустая строка или Ctrl+C — выход.")
     while True:
         try:
             question = input("\n> ").strip()
@@ -235,8 +263,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-c", "--config", default=None)
     p.set_defaults(func=cmd_doctor)
 
-    p = sub.add_parser("ingest", help="проиндексировать документы (существующий индекс заменяется)")
+    p = sub.add_parser("ingest", help="проиндексировать документы (по умолчанию индекс пересоздаётся)")
     p.add_argument("paths", nargs="+", help="файлы или каталоги с документацией")
+    p.add_argument("--append", action="store_true", help="дополнить существующий индекс (документы с теми же doc_id заменяются)")
     common(p, llm=False)
     p.set_defaults(func=cmd_ingest)
 
@@ -253,7 +282,7 @@ def build_parser() -> argparse.ArgumentParser:
     common(p)
     p.set_defaults(func=cmd_ask)
 
-    p = sub.add_parser("chat", help="интерактивный режим")
+    p = sub.add_parser("chat", help="интерактивная серия независимых вопросов (без истории диалога)")
     p.add_argument("-k", "--top-k", type=int, default=None)
     common(p)
     p.set_defaults(func=cmd_chat)

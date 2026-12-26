@@ -1,0 +1,1606 @@
+{
+  "title": "LinuxCNC-RU-110 v1 — все 29 ответов остановленного прогона этапа 4.5",
+  "created_at": "2026-12-26",
+  "provenance": {
+    "run_date": "2026-12-13",
+    "n": 29,
+    "answerable": 29,
+    "traps": 0,
+    "sample_ids": [
+      "lc01",
+      "lc02",
+      "lc03",
+      "lc04",
+      "lc05",
+      "lc06",
+      "lc07",
+      "lc08",
+      "lc09",
+      "lc10",
+      "lc11",
+      "lc12",
+      "lc13",
+      "lc14",
+      "lc15",
+      "lc16",
+      "lc17",
+      "lc18",
+      "lc19",
+      "lc20",
+      "lc21",
+      "lc22",
+      "lc23",
+      "lc24",
+      "lc25",
+      "lc26",
+      "lc27",
+      "lc28",
+      "lc29"
+    ],
+    "source": "локальный reports/stage4_step5/checkpoint.json (прогон 13.12.2026)",
+    "why_not_110": "Прогон остановлен пользователем на 29 из 110 из-за недостаточной вычислительной мощности локального ПК (среднее время ответа ~100 с).",
+    "why_final_report_has_10": "Сначала выполнялся запуск с --limit 10 (он записал 10 строк в checkpoint.json и final_report.*). Затем скрипт был перезапущен без --limit: возобновление подхватило те же 10 строк из чекпоинта и обработало ещё 19 (до lc29). На 29/110 прогон остановили до штатной записи итогового отчёта, поэтому final_report.json и final_report.md содержат только первые 10 строк и сохранены как исторический артефакт среза --limit 10.",
+    "completeness_check": "У всех 29 строк заполнены все числовые и булевы метрики ответа, поиска и цитирования. Поля judge = null (судья не вызывался). Чанковые метрики = null во всех 29 строках, так как в наборе v1 не была размечена релевантность фрагментов (relevant_chunks отсутствовал).",
+    "benchmark_v1_note": "Прогон выполнялся по набору v1: эталоны lc01–lc29 и must_include англоязычные. В новом наборе v2 (26.12.2026) эталоны и must_include на русском — прямое сравнение must_include/token_f1 между v1 и будущим прогоном v2 некорректно."
+  },
+  "config": {
+    "ollama": {
+      "host": "http://localhost:11434",
+      "timeout": 600.0
+    },
+    "embeddings": {
+      "model": "qwen3-embedding:0.6b",
+      "batch_size": 8,
+      "provider": "ollama",
+      "device": "cpu"
+    },
+    "llm": {
+      "model": "qwen3.5:0.8b",
+      "temperature": 0.1,
+      "num_ctx": 8192,
+      "think": false,
+      "max_tokens": 1024
+    },
+    "answer": {
+      "prompt_profile": "strict",
+      "verification": true
+    },
+    "chunking": {
+      "chunk_size": 1200,
+      "chunk_overlap": 150,
+      "min_chunk_size": 80
+    },
+    "retrieval": {
+      "top_k": 3,
+      "candidates": 20,
+      "hybrid": true,
+      "bm25_normalization": "token",
+      "rrf_k": 60,
+      "min_score": 0.0,
+      "reranker_model": "",
+      "reranker_candidates": 20,
+      "reranker_batch_size": 8,
+      "reranker_device": "cpu"
+    },
+    "index_dir": "storage\\index_stage4_final"
+  },
+  "benchmark_v1_samples": [
+    {
+      "id": "lc01",
+      "question": "Какие расширения ядра реального времени может использовать LinuxCNC для управления станком?",
+      "reference_answer": "LinuxCNC can operate machinery with preempt-rt, RTAI, or Xenomai real-time kernel extensions.",
+      "must_include": [
+        "preempt-rt",
+        "RTAI",
+        "Xenomai"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3",
+        "kernel",
+        "installation"
+      ]
+    },
+    {
+      "id": "lc02",
+      "question": "Можно ли тестировать LinuxCNC на обычном ядре и какое приложение для этого используется?",
+      "reference_answer": "Yes. For code testing and simulation, the linuxcnc-uspace application can run on a stock kernel.",
+      "must_include": [
+        "linuxcnc-uspace",
+        "stock kernel"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3",
+        "simulation",
+        "kernel"
+      ]
+    },
+    {
+      "id": "lc03",
+      "question": "Из каких четырёх шагов состоит чистая установка LinuxCNC?",
+      "reference_answer": "Download the Live/Install Image, write it to a USB storage device or DVD, boot the Live system to test LinuxCNC, and then boot the Installer to install it.",
+      "must_include": [
+        "Download",
+        "USB",
+        "Live",
+        "Installer"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3",
+        "installation",
+        "process"
+      ]
+    },
+    {
+      "id": "lc04",
+      "question": "Где опубликованы файлы LinuxCNC и какой образ нужен большинству пользователей ПК?",
+      "reference_answer": "Software is presented on the project's Downloads page; most users need the disk image for Intel/AMD PCs, with a name such as linuxcnc_2.9.4-amd64.hybrid.iso.",
+      "must_include": [
+        "Downloads page",
+        "amd64"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.1.1",
+        "download"
+      ]
+    },
+    {
+      "id": "lc05",
+      "question": "Почему для Raspberry Pi предоставляется несколько образов LinuxCNC?",
+      "reference_answer": "Multiple images address differences between the RPi4 and RPi5.",
+      "must_include": [
+        "RPi4",
+        "RPi5"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.1.1",
+        "Raspberry Pi",
+        "download"
+      ]
+    },
+    {
+      "id": "lc06",
+      "question": "Почему нельзя использовать обычный Raspbian из стартового комплекта Raspberry Pi?",
+      "reference_answer": "It does not have the real-time kernel, and migration from Raspbian to Debian's kernel image is not possible.",
+      "must_include": [
+        "real-time kernel",
+        "cannot migrate"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.1.1",
+        "Raspberry Pi",
+        "kernel"
+      ]
+    },
+    {
+      "id": "lc07",
+      "question": "Когда полезен zsync для загрузки образа LinuxCNC?",
+      "reference_answer": "Use zsync when normal downloading is troublesome: it resumes interrupted downloads and efficiently transfers large files with small modifications when an older local copy exists.",
+      "must_include": [
+        "resumes interrupted",
+        "older local copy"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.1.2",
+        "zsync",
+        "download"
+      ]
+    },
+    {
+      "id": "lc08",
+      "question": "Как установить zsync в Linux через терминал?",
+      "reference_answer": "Install it by running sudo apt-get install zsync.",
+      "must_include": [
+        "sudo apt-get install zsync"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.1.2",
+        "zsync",
+        "command"
+      ]
+    },
+    {
+      "id": "lc09",
+      "question": "Нужно ли проверять контрольную сумму после zsync и какими командами проверить обычную загрузку?",
+      "reference_answer": "Verification is unnecessary after zsync. For a normal download, use md5sum or sha256sum on the ISO and compare the result with the published checksum.",
+      "must_include": [
+        "unnecessary",
+        "md5sum",
+        "sha256sum"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.1.3",
+        "checksum",
+        "command"
+      ]
+    },
+    {
+      "id": "lc10",
+      "question": "Какая контрольная сумма SHA-256 указана для образа amd64 LinuxCNC 2.9.4?",
+      "reference_answer": "The listed amd64 SHA-256 checksum is 08b3f59233e47c91cf1c9a85c41df48542c97b134efefa7446d3060c9a3e644b.",
+      "must_include": [
+        "08b3f59233e47c91cf1c9a85c41df48542c97b134efefa7446d3060c9a3e644b"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.1.3",
+        "checksum",
+        "amd64"
+      ]
+    },
+    {
+      "id": "lc11",
+      "question": "Какая контрольная сумма MD5 указана для образа arm64 Raspberry Pi?",
+      "reference_answer": "The listed arm64 MD5 checksum is 4547e8a72433efb033f0a5cf166a5cd2.",
+      "must_include": [
+        "4547e8a72433efb033f0a5cf166a5cd2"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.1.3",
+        "checksum",
+        "arm64"
+      ]
+    },
+    {
+      "id": "lc12",
+      "question": "На какие загрузочные носители можно записать гибридный ISO LinuxCNC и почему не подходит CD?",
+      "reference_answer": "The hybrid ISO can be written directly to a USB storage device or DVD; it is too large to fit on a CD.",
+      "must_include": [
+        "USB",
+        "DVD",
+        "too large"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2",
+        "bootable media"
+      ]
+    },
+    {
+      "id": "lc13",
+      "question": "Как записать образ LinuxCNC для Raspberry Pi?",
+      "reference_answer": "The complete SD card image should be written to an SD card with the Raspberry Pi Imager App.",
+      "must_include": [
+        "SD card",
+        "Raspberry Pi Imager"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2.1",
+        "Raspberry Pi"
+      ]
+    },
+    {
+      "id": "lc14",
+      "question": "Какие графические программы рекомендованы для записи образа AMD-64, включая вариант при ошибке загрузки?",
+      "reference_answer": "Use Balena Etcher to write the image to a USB drive; if the image fails to boot, also try Rufus, which is compatible with more BIOSes.",
+      "must_include": [
+        "Balena Etcher",
+        "Rufus"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2.2",
+        "USB",
+        "GUI"
+      ]
+    },
+    {
+      "id": "lc15",
+      "question": "Как определить файл USB-устройства перед использованием dd в Linux?",
+      "reference_answer": "The device file can be found in dmesg output after connecting the USB device; /proc/partitions may also help.",
+      "must_include": [
+        "dmesg",
+        "/proc/partitions"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2.3",
+        "Linux",
+        "dd"
+      ]
+    },
+    {
+      "id": "lc16",
+      "question": "Какая команда dd показана для записи образа LinuxCNC на /dev/sde в Linux?",
+      "reference_answer": "The example command is dd if=linuxcnc_2.9.4-amd64.hybrid.iso of=/dev/sde.",
+      "must_include": [
+        "dd if=linuxcnc_2.9.4-amd64.hybrid.iso of=/dev/sde"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2.3",
+        "Linux",
+        "dd",
+        "command"
+      ]
+    },
+    {
+      "id": "lc17",
+      "question": "Как в macOS вывести список дисков и размонтировать USB перед записью образа?",
+      "reference_answer": "Run diskutil list to identify the new disk, then run diskutil unmountDisk /dev/diskN, replacing N with its number.",
+      "must_include": [
+        "diskutil list",
+        "diskutil unmountDisk /dev/diskN"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2.4",
+        "macOS",
+        "command"
+      ]
+    },
+    {
+      "id": "lc18",
+      "question": "Какая команда dd в macOS записывает образ с особым префиксом диска и размером блока?",
+      "reference_answer": "Run sudo dd if=linuxcnc_2.9.4-amd64.hybrid.iso of=/dev/rdiskN bs=1m, replacing N with the disk number; the disk name adds r.",
+      "must_include": [
+        "/dev/rdiskN",
+        "bs=1m"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2.4",
+        "macOS",
+        "dd",
+        "command"
+      ]
+    },
+    {
+      "id": "lc19",
+      "question": "Какую скорость записи DVD с LinuxCNC рекомендуется выбрать в Linux?",
+      "reference_answer": "The documentation recommends writing at the lowest possible speed.",
+      "must_include": [
+        "lowest possible speed"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2",
+        "DVD",
+        "Linux"
+      ]
+    },
+    {
+      "id": "lc20",
+      "question": "Как записать ISO LinuxCNC на DVD в Windows через InfraRecorder?",
+      "reference_answer": "Install InfraRecorder, choose Do nothing or Cancel when Windows detects the blank disc, then select Actions and Burn image in InfraRecorder.",
+      "must_include": [
+        "InfraRecorder",
+        "Actions",
+        "Burn image"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2",
+        "DVD",
+        "Windows"
+      ]
+    },
+    {
+      "id": "lc21",
+      "question": "Как записать ISO LinuxCNC на диск в macOS?",
+      "reference_answer": "Download the ISO, right-click it in Finder, and select Burn to disc. An optical drive must be fitted or connected.",
+      "must_include": [
+        "Finder",
+        "Burn to disc"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.2",
+        "DVD",
+        "macOS"
+      ]
+    },
+    {
+      "id": "lc22",
+      "question": "Каковы ограничения Live-сеанса LinuxCNC и какой тест всё равно нужно запустить?",
+      "reference_answer": "A Live session cannot create custom configurations or modify most system settings, but the Latency Test can and should be run.",
+      "must_include": [
+        "custom configurations",
+        "Latency Test"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.3",
+        "Live",
+        "latency"
+      ]
+    },
+    {
+      "id": "lc23",
+      "question": "Какое ядро реального времени входит в Live Image и какая экспериментальная альтернатива может улучшить задержку?",
+      "reference_answer": "The Live Image is supplied with the preempt-rt kernel; an experimental version using the RTAI real-time kernel may give better latency on some hardware.",
+      "must_include": [
+        "preempt-rt",
+        "RTAI"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.3",
+        "Live",
+        "kernel",
+        "latency"
+      ]
+    },
+    {
+      "id": "lc24",
+      "question": "Какой пункт загрузки запускает графическую установку LinuxCNC с Live CD?",
+      "reference_answer": "Select Install (Graphical) at bootup.",
+      "must_include": [
+        "Install (Graphical)"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.4",
+        "installation"
+      ]
+    },
+    {
+      "id": "lc25",
+      "question": "Какая мера предосторожности относится к обновлениям обычной установки LinuxCNC?",
+      "reference_answer": "Do not upgrade the operating system when prompted, but accept operating-system updates, especially security updates; other upgrades may be accepted through Update Manager.",
+      "must_include": [
+        "Do not upgrade the operating system",
+        "security updates"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.5",
+        "updates",
+        "warning"
+      ]
+    },
+    {
+      "id": "lc26",
+      "question": "Что можно сделать, если установщик Live CD не распознаёт жёсткий диск?",
+      "reference_answer": "In rare cases, resetting the BIOS to default settings may resolve the installer's failure to recognize the hard drive.",
+      "must_include": [
+        "BIOS",
+        "default settings",
+        "hard drive"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.6",
+        "BIOS",
+        "troubleshooting"
+      ]
+    },
+    {
+      "id": "lc27",
+      "question": "Какие пакет и ядро указаны для Debian Bookworm на amd64 и arm64 и для чего они обычно применяются?",
+      "reference_answer": "For Debian Bookworm on amd64 and arm64, the table lists the preempt-rt kernel and linuxcnc-uspace package for machine control and simulation.",
+      "must_include": [
+        "Bookworm",
+        "amd64",
+        "arm64",
+        "preempt-rt",
+        "linuxcnc-uspace"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.7",
+        "Debian",
+        "table"
+      ]
+    },
+    {
+      "id": "lc28",
+      "question": "Поддерживается ли LinuxCNC 2.9 в Debian 9 или старше?",
+      "reference_answer": "No. LinuxCNC version 2.9 is not supported on Debian 9 or older.",
+      "must_include": [
+        "not supported",
+        "Debian 9"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.7",
+        "Debian",
+        "compatibility"
+      ]
+    },
+    {
+      "id": "lc29",
+      "question": "Почему при установке Debian Bookworm для LinuxCNC нельзя задавать пароль root?",
+      "reference_answer": "Entering a root password disables sudo and prevents completion of the subsequent LinuxCNC setup steps.",
+      "must_include": [
+        "root password",
+        "sudo"
+      ],
+      "relevant_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "tags": [
+        "1.3.7.1",
+        "Debian",
+        "warning"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "sample_id": "lc01",
+      "question": "Какие расширения ядра реального времени может использовать LinuxCNC для управления станком?",
+      "answer": "LinuxCNC поддерживает три расширения реального времени: preempt-rt, RTAI и Xenomai [2]. Для тестирования и симуляции он также работает с обычным движением на базе stock kernel.",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#26"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.36363636363636365,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 109.71906419994775,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3",
+        "kernel",
+        "installation"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc02",
+      "question": "Можно ли тестировать LinuxCNC на обычном ядре и какое приложение для этого используется?",
+      "answer": "Да, можно тестировать LinuxCNC на обычном ядре. Для этого используется приложение `linuxcnc` или его приложение в меню «Applications» → «CNC». [1][2]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#26",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.07407407407407408,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 77.52235470002051,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3",
+        "simulation",
+        "kernel"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc03",
+      "question": "Из каких четырёх шагов состоит чистая установка LinuxCNC?",
+      "answer": "Чистая установка LinuxCNC состоит из следующих четырех шагов:\n1. Скачать Live/Install Image [1].\n2. Написать изображение в USB-накопитель или DVD [1].\n3. Запустить Live систему для тестирования [1].\n4. Запустить Installer для установки LinuxCNC [2][3].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#15",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.2909090909090909,
+      "must_include_coverage": 0.75,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 82.22179199999664,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3",
+        "installation",
+        "process"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc04",
+      "question": "Где опубликованы файлы LinuxCNC и какой образ нужен большинству пользователей ПК?",
+      "answer": "Файлы LinuxCNC публикуются в разделе «LinuxCNC» (файл: LinuxCNC_Getting_and_Running_10_pages.md). Для большинства пользователей ПК необходим образ, который можно загрузить на USB-накопитель или DVD. [2]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#26"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 83.94104179996066,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.1.1",
+        "download"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc05",
+      "question": "Почему для Raspberry Pi предоставляется несколько образов LinuxCNC?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#4",
+        "LinuxCNC_Getting_and_Running_10_pages.md#8",
+        "LinuxCNC_Getting_and_Running_10_pages.md#25"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 104.54470229998697,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.1.1",
+        "Raspberry Pi",
+        "download"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc06",
+      "question": "Почему нельзя использовать обычный Raspbian из стартового комплекта Raspberry Pi?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#25",
+        "LinuxCNC_Getting_and_Running_10_pages.md#8",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 52.37330330000259,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.1.1",
+        "Raspberry Pi",
+        "kernel"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc07",
+      "question": "Когда полезен zsync для загрузки образа LinuxCNC?",
+      "answer": "zsync полезен для загрузки образа LinuxCNC, если вы не можете использовать метод «Нормальный загрузочный образ» из-за проблем с задержкой или большими размерами файла. В этом случае рекомендуется использовать `zsync`, чтобы эффективно завершить загрузку и переносить большие файлы с небольшими изменениями [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#5",
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.038461538461538464,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 149.4452181000961,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.1.2",
+        "zsync",
+        "download"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc08",
+      "question": "Как установить zsync в Linux через терминал?",
+      "answer": "Для установки `zsync` в Linux через терминал используйте команду из пункта 1 раздела [1]:\n\n```bash\nsudo apt-get install zsync\n```",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#5",
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#10"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.3846153846153846,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 139.3363801999949,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.1.2",
+        "zsync",
+        "command"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc09",
+      "question": "Нужно ли проверять контрольную сумму после zsync и какими командами проверить обычную загрузку?",
+      "answer": "Нет, в предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#5",
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#13"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 79.773423000006,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.1.3",
+        "checksum",
+        "command"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc10",
+      "question": "Какая контрольная сумма SHA-256 указана для образа amd64 LinuxCNC 2.9.4?",
+      "answer": "Для образа amd64 LinuxCNC 2.9.4 контрольная сумма SHA-256 составляет `08b3f59233e47c91cf1c9a85c41df48542c97b134efefa7446d3060c9a3e644b`.\nСсылка на источник: [2]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.3809523809523809,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 125.80512349994387,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.1.3",
+        "checksum",
+        "amd64"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc11",
+      "question": "Какая контрольная сумма MD5 указана для образа arm64 Raspberry Pi?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#8",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 122.10334000003058,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.1.3",
+        "checksum",
+        "arm64"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc12",
+      "question": "На какие загрузочные носители можно записать гибридный ISO LinuxCNC и почему не подходит CD?",
+      "answer": "На загрузочные носители можно записать гибридный ISO LinuxCNC, так как он предназначен для использования в качестве USB-файла или DVD. Не подходит CD, потому что он слишком мал для хранения такого большого файла [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#7",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#12"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.21052631578947367,
+      "must_include_coverage": 0.6666666666666666,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 136.31495630007703,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2",
+        "bootable media"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc13",
+      "question": "Как записать образ LinuxCNC для Raspberry Pi?",
+      "answer": "Для записи образа LinuxCNC на Raspberry Pi необходимо использовать образовательный инструмент, который позволяет создать и загрузить SD-карту с файлом ISO. Этот процесс описан в разделе 1.3.2.1 как «Raspberry Pi Image» [1]. Для получения изображения рекомендуется использовать файл `linuxcnc_2.9.4-amd64.hybrid.iso` из проекта LinuxCNC, который предназначен для Intel/AMD ПК [3], однако для Raspberry Pi доступны несколько вариантов изображений в зависимости от модели (Pi 4 или Pi 5) [3]. Важно избегать использования стандартной Raspbian-системы, так как она не содержит реального времени и не может быть перенесена на Debian-карту [3].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#8",
+        "LinuxCNC_Getting_and_Running_10_pages.md#25",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.09090909090909091,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 116.0302314000437,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2.1",
+        "Raspberry Pi"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc14",
+      "question": "Какие графические программы рекомендованы для записи образа AMD-64, включая вариант при ошибке загрузки?",
+      "answer": "Для записи образа AMD-64 (x86-64) рекомендуется использовать графические инструменты из раздела [1] LinuxCNC: Getting and Running LinuxCNC › 1.3.2.2 AMD-64 (x86-64, PC) Image using GUI tools. Если образ не загрузится, рекомендуется также попробовать инструмент Rufus [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#9",
+        "LinuxCNC_Getting_and_Running_10_pages.md#18",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.07142857142857144,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 113.91187919990625,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2.2",
+        "USB",
+        "GUI"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc15",
+      "question": "Как определить файл USB-устройства перед использованием dd в Linux?",
+      "answer": "Для определения файла USB-устройства перед использованием `dd` в Linux необходимо выполнить команду `dmesg`, чтобы получить список устройств, которые были подключены к системе после подключения USB-разъема. [1]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.10256410256410256,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 129.0903510999633,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2.3",
+        "Linux",
+        "dd"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc16",
+      "question": "Какая команда dd показана для записи образа LinuxCNC на /dev/sde в Linux?",
+      "answer": "Для записи образа LinuxCNC на устройство `/dev/sde` используется команда:\n\n```bash\ndd if=linuxcnc_2.9.4-amd64.hybrid.iso of=/dev/sde\n```\n\n[1]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.625,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 129.7222320000874,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2.3",
+        "Linux",
+        "dd",
+        "command"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc17",
+      "question": "Как в macOS вывести список дисков и размонтировать USB перед записью образа?",
+      "answer": "1. Откройте терминал и выполните команду `diskutil list` [1].\n2. Введите команду `diskutil unmountDisk /dev/diskN`, где N — номер диска, который появился после загрузки образа (например, `/dev/disk5`) [3].\n3. Перетащите файл образа с помощью команды `dd` в диск, указав имя диска: `sudo dd if=linuxcnc_2.9.4-amd64.hybrid.iso of=/dev/rdiskN bs=1m` [3].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#12"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.2028985507246377,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 157.32883430004586,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2.4",
+        "macOS",
+        "command"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc18",
+      "question": "Какая команда dd в macOS записывает образ с особым префиксом диска и размером блока?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#12"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 70.82296949997544,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2.4",
+        "macOS",
+        "dd",
+        "command"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc19",
+      "question": "Какую скорость записи DVD с LinuxCNC рекомендуется выбрать в Linux?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#13",
+        "LinuxCNC_Getting_and_Running_10_pages.md#12"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 156.06624960002955,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2",
+        "DVD",
+        "Linux"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc20",
+      "question": "Как записать ISO LinuxCNC на DVD в Windows через InfraRecorder?",
+      "answer": "1. Загрузите систему с помощью LinuxCNC Live/Install ISO Image [3].\n2. Откройте программу **InfraRecorder** и выполните следующие шаги:\n   1. Нажмите кнопку «Burn image» в меню Actions [2][3].\n   2. Выберите действие «Write to disc» (записать на диск) из списка действий [2].\n   3. В окне выбора диска выберите файл ISO LinuxCNC, который уже установлен на вашей системе [2].\n   4. Нажмите кнопку «Burn» для завершения процесса записи [2][3].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#12",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#7"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.15584415584415584,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 140.20780189998914,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2",
+        "DVD",
+        "Windows"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc21",
+      "question": "Как записать ISO LinuxCNC на диск в macOS?",
+      "answer": "1. Загрузите систему с помощью `bootmgr` или `initramfs`.\n2. Откройте терминал и выполните команду для загрузки образа:\n   ```bash\n   boot -c /path/to/linuxcnc.iso\n   ```\n3. Если система не может загрузить образ, проверьте наличие образа в `/etc/fstab`:\n   ```bash\n   lsblk | grep linuxcnc\n   ```\n4. Запустите команду для записи образа на диск:\n   ```bash\n   sudo dd if=/path/to/linuxcnc.iso of=/dev/sdX bs=1m 2>/dev/null\n   ```\n5. Если образ не записывается, убедитесь, что USB-накопитель имеет оптический привод и установлен драйвер LinuxCNC:\n   ```bash\n   lsblk | grep usb\n   sudo apt install linuxcnc-utils\n   ```",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#12",
+        "LinuxCNC_Getting_and_Running_10_pages.md#7"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.022222222222222223,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": true,
+      "latency_s": 153.51840180007275,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.2",
+        "DVD",
+        "macOS"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc22",
+      "question": "Каковы ограничения Live-сеанса LinuxCNC и какой тест всё равно нужно запустить?",
+      "answer": "Ограничения Live-сеанса LinuxCNC включают невозможность создания конфигураций или модификации большинства системных настроек, однако можно выполнить тест на задержку. [1] Тест на задержку является обязательным для проверки совместимости с программой.",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#13",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#17"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.04651162790697675,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 89.49435659998562,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.3",
+        "Live",
+        "latency"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc23",
+      "question": "Какое ядро реального времени входит в Live Image и какая экспериментальная альтернатива может улучшить задержку?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#3",
+        "LinuxCNC_Getting_and_Running_10_pages.md#14",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 107.30619679996744,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.3",
+        "Live",
+        "kernel",
+        "latency"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc24",
+      "question": "Какой пункт загрузки запускает графическую установку LinuxCNC с Live CD?",
+      "answer": "Пункт 1 из раздела [1] загружает графическую установку LinuxCNC с Live CD.",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#15",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#17"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 55.952894999994896,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.4",
+        "installation"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc25",
+      "question": "Какая мера предосторожности относится к обновлениям обычной установки LinuxCNC?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#16"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 41.42506190005224,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.5",
+        "updates",
+        "warning"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc26",
+      "question": "Что можно сделать, если установщик Live CD не распознаёт жёсткий диск?",
+      "answer": "Если в процессе загрузки Live-CD или Installers (включая использование USB-флешки) система не может распознать жесткий диск, необходимо выполнить сброс BIOS на стандартные настройки. Для этого можно использовать метод восстановления BIOS через LinuxCNC Live CD: выполните команду `BIOS Reset` в терминале и перезагрузите компьютер. Если проблема решена, этот шаг не требуется. [1]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#17",
+        "LinuxCNC_Getting_and_Running_10_pages.md#7",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.03773584905660377,
+      "must_include_coverage": 0.3333333333333333,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 83.86608129995875,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.6",
+        "BIOS",
+        "troubleshooting"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc27",
+      "question": "Какие пакет и ядро указаны для Debian Bookworm на amd64 и arm64 и для чего они обычно применяются?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#19",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 149.46355620003305,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.7",
+        "Debian",
+        "table"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc28",
+      "question": "Поддерживается ли LinuxCNC 2.9 в Debian 9 или старше?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#19",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 109.35783710004762,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.7",
+        "Debian",
+        "compatibility"
+      ],
+      "answerable": true,
+      "judge": null
+    },
+    {
+      "sample_id": "lc29",
+      "question": "Почему при установке Debian Bookworm для LinuxCNC нельзя задавать пароль root?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 55.65607940009795,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "1.3.7.1",
+        "Debian",
+        "warning"
+      ],
+      "answerable": true,
+      "judge": null
+    }
+  ]
+}

@@ -8,7 +8,7 @@ ollama:
 
 embeddings:
   model: qwen3-embedding:0.6b                  # многоязычная модель эмбеддингов; альтернатива: bge-m3
-  batch_size: 4
+  batch_size: 16                               # сколько фрагментов эмбеддер обрабатывает за один вызов (по умолчанию в коде 16; на слабом ПК можно поставить 4)
   provider: ollama                             # ollama или sentence_transformers (локальные веса Hugging Face)
   device: cpu
 

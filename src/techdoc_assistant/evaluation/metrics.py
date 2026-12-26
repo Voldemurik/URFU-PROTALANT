@@ -58,6 +58,60 @@ def mrr(retrieved: Sequence[str], relevant: Iterable[str]) -> float:
     return 0.0
 
 
+def _chunk_matches(chunk_id: str, chunk_text: str, item: str) -> bool:
+    item_clean = item.strip()
+    if not item_clean:
+        return False
+    if chunk_id == item_clean:
+        return True
+    # Короткие строки вроде «1» не ищем как подстроку — это слишком шумно.
+    if len(item_clean) < 12:
+        return False
+    return _loose(item_clean) in _loose(chunk_text)
+
+
+def chunk_relevance_scores(
+    retrieved_ids: Sequence[str],
+    retrieved_texts: Sequence[str],
+    relevant: Iterable[str],
+) -> dict[str, float]:
+    """Метрики поиска на уровне чанков, когда релевантность задана не только ID.
+
+    Элемент ``relevant`` трактуется как ``chunk_id``, если совпадает с ним точно,
+    либо (при длине от 12 символов) как дословная подстрока текста чанка. Поэтому
+    разметка остаётся валидной при смене ``chunk_size``, которая меняет номера чанков.
+    """
+    relevant_list = [r for r in relevant if r and r.strip()]
+    if not relevant_list:
+        return {"recall": 1.0, "hit_rate": 1.0, "mrr": 1.0}
+
+    ordered: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for cid, text in zip(retrieved_ids, retrieved_texts, strict=False):
+        if cid not in seen:
+            seen.add(cid)
+            ordered.append((cid, text))
+
+    matched: set[int] = set()
+    first_rank: int | None = None
+    for rank, (cid, text) in enumerate(ordered, start=1):
+        found = [
+            idx
+            for idx, item in enumerate(relevant_list)
+            if idx not in matched and _chunk_matches(cid, text, item)
+        ]
+        if found:
+            matched.update(found)
+            if first_rank is None:
+                first_rank = rank
+
+    return {
+        "recall": len(matched) / len(relevant_list),
+        "hit_rate": 1.0 if matched else 0.0,
+        "mrr": (1.0 / first_rank) if first_rank is not None else 0.0,
+    }
+
+
 # --------------------------------------------------------------------- answer
 def token_f1(prediction: str, reference: str) -> float:
     """F1 по мультимножествам содержательных токенов (как в SQuAD, но с русскими стоп-словами)."""

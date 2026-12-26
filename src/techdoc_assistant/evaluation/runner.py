@@ -13,6 +13,7 @@ from typing import Any
 from techdoc_assistant.evaluation import metrics as m
 from techdoc_assistant.evaluation.dataset import EvalSample
 from techdoc_assistant.evaluation.judge import JudgeVerdict, LLMJudge
+from techdoc_assistant.markdown_utils import truncate_markdown
 from techdoc_assistant.rag import Answer, RagPipeline
 
 log = logging.getLogger(__name__)
@@ -42,6 +43,9 @@ class SampleResult:
     tags: list[str] = field(default_factory=list)
     answerable: bool = True
     judge: dict[str, Any] | None = None
+    raw_answer: str = ""  # текст до верификатора (пусто, если LLM не вызывалась или старый отчёт)
+    raw_refused: bool | None = None
+    verification_rejected: bool = False
 
 
 @dataclass
@@ -81,12 +85,16 @@ class EvalReport:
         put("retrieval/chunk_mrr", [r.chunk_mrr for r in chunk_scored if r.chunk_mrr is not None])
         put("answer/token_f1", [r.token_f1 for r in answerable])
         put("answer/must_include", [r.must_include_coverage for r in answerable])
+        # citations/* считаются только среди ответов без отказа: у отказов ссылок нет.
         put("citations/precision", [r.citation_precision for r in answered])
         put("citations/recall", [r.citation_recall for r in answered])
         put("citations/answered_with_citation", [1.0 if r.cited_docs else 0.0 for r in answered])
+        put("answer/answered_rate", [0.0 if r.refused else 1.0 for r in answerable])
         put("hallucination/false_refusal_rate", [1.0 if r.refused else 0.0 for r in answerable])
         put("hallucination/trap_refusal_rate", [1.0 if r.refused else 0.0 for r in traps])
         put("latency/mean_s", [r.latency_s for r in self.results])
+        llm_called = [r for r in answerable if r.raw_answer]
+        put("verification/rejected_rate", [1.0 if r.verification_rejected else 0.0 for r in llm_called])
         if judged:
             summary["judge/faithfulness"] = m.mean(r.judge["faithfulness"] for r in judged)  # type: ignore[index]
             summary["judge/completeness"] = m.mean(r.judge["completeness"] for r in judged)  # type: ignore[index]
@@ -115,9 +123,7 @@ class EvalReport:
             lines.append(f"| `{key}` | {shown} |")
         lines += ["", "## По вопросам", "", "| id | recall@k | F1 | факты | цит. P | отказ | ответ |", "|---|---|---|---|---|---|---|"]
         for r in self.results:
-            answer = r.answer.replace("|", "\\|").replace("\n", " ")
-            if len(answer) > 90:
-                answer = answer[:87] + "…"
+            answer = truncate_markdown(r.answer.replace("\n", " "), 90).replace("|", "\\|")
             refused = "да" if r.refused else "нет"
             if r.answerable:
                 cells = f"{r.recall_at_k:.2f} | {r.token_f1:.2f} | {r.must_include_coverage:.2f} | {r.citation_precision:.2f}"
@@ -150,11 +156,17 @@ def evaluate(
 
 
 def score_sample(sample: EvalSample, answer: Answer) -> SampleResult:
+    ordered_ids = [hit.chunk.chunk_id for hit in answer.hits]
+    ordered_texts = [hit.chunk.text for hit in answer.hits]
     retrieved = _unique(hit.chunk.doc_id for hit in answer.hits)
-    retrieved_chunks = _unique(hit.chunk.chunk_id for hit in answer.hits)
+    retrieved_chunks = _unique(ordered_ids)
     cited = answer.cited_doc_ids
     refusal_correct = answer.refused if not sample.answerable else not answer.refused
-    has_chunk_labels = bool(sample.relevant_chunks)
+    chunk_scores = (
+        m.chunk_relevance_scores(ordered_ids, ordered_texts, sample.relevant_chunks)
+        if sample.relevant_chunks
+        else None
+    )
     return SampleResult(
         sample_id=sample.id,
         question=sample.question,
@@ -172,13 +184,14 @@ def score_sample(sample: EvalSample, answer: Answer) -> SampleResult:
         citation_recall=m.citation_recall(cited, sample.relevant_docs),
         refusal_correct=refusal_correct,
         latency_s=answer.latency_s,
-        chunk_recall_at_k=(
-            m.recall_at_k(retrieved_chunks, sample.relevant_chunks) if has_chunk_labels else None
-        ),
-        chunk_hit_rate=m.hit_rate(retrieved_chunks, sample.relevant_chunks) if has_chunk_labels else None,
-        chunk_mrr=m.mrr(retrieved_chunks, sample.relevant_chunks) if has_chunk_labels else None,
+        chunk_recall_at_k=chunk_scores["recall"] if chunk_scores else None,
+        chunk_hit_rate=chunk_scores["hit_rate"] if chunk_scores else None,
+        chunk_mrr=chunk_scores["mrr"] if chunk_scores else None,
         tags=list(sample.tags),
         answerable=sample.answerable,
+        raw_answer=answer.raw_answer,
+        raw_refused=answer.raw_refused,
+        verification_rejected=answer.verification_rejected,
     )
 
 

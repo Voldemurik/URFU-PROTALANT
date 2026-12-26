@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -22,4 +22,26 @@ jobs:
       - name: Линт
         run: ruff check .
       - name: Тесты
+        run: pytest
+      - name: Валидация оценочных наборов
+        run: |
+          python scripts/validate_eval.py data/eval/sample_qa.jsonl --docs-root data/sample_docs --min-samples 10 --min-traps 2
+          python scripts/validate_eval.py data/eval/bm25_morphology_qa.jsonl --docs-root data/sample_docs --min-samples 30 --retrieval-only
+          python scripts/validate_eval.py data/eval/linuxcnc_getting_running_qa.jsonl --docs-root data/test_docs --min-samples 40 --min-traps 5
+          python scripts/validate_eval.py data/eval/linuxcnc_getting_running_first10_qa.jsonl --docs-root data/test_docs --min-samples 10 --min-traps 0
+          python scripts/validate_eval.py data/eval/linuxcnc_ru_110.jsonl --docs-root data/test_docs --min-samples 100 --min-traps 10
+          python scripts/validate_eval.py data/eval/holdout.jsonl --docs-root data/test_docs --min-samples 50 --min-traps 5
+
+  test-faiss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Установка с FAISS (без тяжёлых нейросетевых пакетов)
+        run: pip install -e ".[dev,faiss,pdf,docx,morphology]"
+      - name: Линт
+        run: ruff check .
+      - name: Тесты с FAISS
         run: pytest

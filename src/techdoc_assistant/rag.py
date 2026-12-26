@@ -9,11 +9,12 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 import time
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from techdoc_assistant.chunking import split_documents
@@ -56,8 +57,11 @@ class Answer:
     text: str
     hits: list[Hit]
     citations: list[Citation] = field(default_factory=list)
-    refused: bool = False  # модель честно сказала, что ответа в документации нет
+    refused: bool = False  # итоговый отказ (с учётом верификатора)
     latency_s: float = 0.0
+    raw_answer: str = ""  # ответ генератора ДО верификатора ("" — LLM не вызывалась)
+    raw_refused: bool | None = None  # отказ в raw_answer по is_refusal
+    verification_rejected: bool = False  # верификатор заменил ответ на маркер отказа
 
     @property
     def context_chunks(self) -> list[Chunk]:
@@ -72,12 +76,14 @@ class Answer:
         return seen
 
     def render(self) -> str:
-        """Текст ответа плюс список источников — для консоли."""
+        """Текст ответа плюс список источников со ссылками — для консоли и Markdown."""
         lines = [self.text.strip(), ""]
         if self.citations:
             lines.append("Источники:")
             for citation in self.citations:
-                lines.append(f"  [{citation.number}] {citation.chunk.label()} — {citation.chunk.source}")
+                source = citation.chunk.source.replace("\\", "/")
+                url = citation.chunk.link_url()
+                lines.append(f"  [{citation.number}] {citation.chunk.label()} — [{source}]({url})")
         return "\n".join(lines).rstrip()
 
 
@@ -113,9 +119,20 @@ class RagPipeline:
 
     # ------------------------------------------------------------- indexing
     def ingest_documents(self, documents: Iterable[Document]) -> int:
-        """Разбить документы на чанки, посчитать эмбеддинги и добавить в индекс."""
-        chunks = split_documents(documents, self.config.chunking)
+        """Разбить документы на чанки, посчитать эмбеддинги и добавить в индекс.
+
+        Если документ с таким ``doc_id`` уже есть в индексе, его старые фрагменты
+        заменяются новыми — повторная индексация не создаёт дублей.
+        """
+        docs = list(documents)
+        doc_ids = {doc.doc_id for doc in docs}
+        if self.store.chunks and doc_ids:
+            removed = self.store.remove_by_doc_ids(doc_ids)
+            if removed:
+                log.info("Удалены старые фрагменты переиндексируемых документов: %d", removed)
+        chunks = split_documents(docs, self.config.chunking)
         if not chunks:
+            self.retriever.refresh()
             return 0
         started = time.perf_counter()
         # Индексируем текст вместе с названием документа и раздела: вопросы часто
@@ -140,6 +157,10 @@ class RagPipeline:
     def save_index(self, directory: str | Path | None = None) -> Path:
         directory = Path(directory or self.config.index_dir)
         self.store.save(directory)
+        meta_path = directory / "meta.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        meta["chunking"] = asdict(self.config.chunking)
+        meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         return directory
 
     def load_index(self, directory: str | Path | None = None) -> int:
@@ -151,6 +172,17 @@ class RagPipeline:
                 f"а сейчас используется «{self.embedder.name}». Переиндексируйте документы "
                 "(`techdoc ingest …`) той же моделью или укажите другой каталог через --index-dir."
             )
+        meta_path = directory / "meta.json"
+        if meta_path.exists():
+            saved_chunking = json.loads(meta_path.read_text(encoding="utf-8")).get("chunking")
+            current_chunking = asdict(self.config.chunking)
+            if saved_chunking and saved_chunking != current_chunking:
+                log.warning(
+                    "Индекс построен с параметрами разбиения %s, а в конфигурации сейчас %s. "
+                    "Фрагменты индекса не изменятся; для чистого эксперимента переиндексируйте документы.",
+                    saved_chunking,
+                    current_chunking,
+                )
         self.store = store
         self.retriever = HybridRetriever(self.store, self.embedder, self.config.retrieval)
         return len(self.store)
@@ -170,14 +202,19 @@ class RagPipeline:
                 hits=[],
                 refused=True,
                 latency_s=time.perf_counter() - started,
+                raw_answer="",
+                raw_refused=None,
             )
         chunks = [hit.chunk for hit in hits]
         raw = self.llm.generate(
             get_system_prompt(self.config.answer.prompt_profile),
             build_user_prompt(question, chunks),
         )
-        text = raw.strip()
-        refused = is_refusal(text)
+        raw_answer = raw.strip()
+        raw_refused = is_refusal(raw_answer)
+        text = raw_answer
+        refused = raw_refused
+        verification_rejected = False
         if self.config.answer.verification and not refused:
             verdict = self.llm.generate(
                 VERIFICATION_SYSTEM_PROMPT,
@@ -186,6 +223,7 @@ class RagPipeline:
             if verification_rejects(verdict):
                 text = NO_ANSWER_MARKER
                 refused = True
+                verification_rejected = True
         citations = [] if refused else _extract_citations(text, chunks)
         return Answer(
             question=question,
@@ -194,6 +232,9 @@ class RagPipeline:
             citations=citations,
             refused=refused,
             latency_s=time.perf_counter() - started,
+            raw_answer=raw_answer,
+            raw_refused=raw_refused,
+            verification_rejected=verification_rejected,
         )
 
 

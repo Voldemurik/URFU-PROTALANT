@@ -13,25 +13,68 @@ from techdoc_assistant.documents import Chunk
 
 NO_ANSWER_MARKER = "В предоставленной документации нет информации для ответа на этот вопрос."
 
-# Модели не всегда воспроизводят фразу-отказ дословно; считаем отказом и короткий
-# ответ без ссылок, где есть отрицание + «информация/сведения/данные» + упоминание
-# документации/контекста («в документации нет сведений о…», «данные … отсутствуют»).
-_NEGATION_RE = re.compile(r"\b(нет|отсутству\w*|не содерж\w*|не привед\w*|не указан\w*|не найден\w*)\b", re.I)
+# Модели не всегда воспроизводят фразу-отказ дословно. Отказ определяем по началу
+# ответа и первому предложению (а не по всему тексту), чтобы содержательный ответ
+# с оговоркой в конце не превращался в отказ. Ссылки [n] и длина сами по себе
+# отказ не отменяют: модели часто пишут «В документации не указан срок [2].»
+_MARKER_PREFIX = NO_ANSWER_MARKER.rstrip(".").lower()
+_NEGATION_RE = re.compile(
+    r"\b(нет|отсутству\w*|не содерж\w*|не привед\w*|не указан\w*|не указал\w*|"
+    r"не найден\w*|не задан\w*|не назван\w*|не описан\w*)\b",
+    re.I,
+)
 _NOUN_RE = re.compile(r"(информаци\w*|сведени\w*|данн\w+)", re.I)
-_SOURCE_RE = re.compile(r"(документ\w*|контекст\w*|материал\w*|источник\w*|фрагмент\w*)", re.I)
-_CITATION_RE = re.compile(r"\[\d{1,3}\]")
+_SOURCE_RE = re.compile(
+    r"(документ\w*|документаци\w*|контекст\w*|материал\w*|источник\w*|фрагмент\w*|руководств\w*)",
+    re.I,
+)
+_ABSENCE_NEAR_SOURCE_RES = (
+    re.compile(
+        r"(нет|отсутству\w*|не содерж\w*|не привед\w*|не указан\w*|не указал\w*|не задан\w*)"
+        r"[^.!?]{0,80}(документ\w*|документаци\w*|контекст\w*|источник\w*|фрагмент\w*|руководств\w*)",
+        re.I,
+    ),
+    re.compile(
+        r"(документ\w*|документаци\w*|контекст\w*|источник\w*|фрагмент\w*|руководств\w*)"
+        r"[^.!?]{0,80}(нет|отсутству\w*|не содерж\w*|не привед\w*|не указан\w*|не указал\w*|не задан\w*)",
+        re.I,
+    ),
+)
+_CONTRAST_RE = re.compile(r"\b(но|однако|зато)\b", re.I)
+
+
+def _is_absence_sentence(sentence: str) -> bool:
+    if _NEGATION_RE.search(sentence) and _NOUN_RE.search(sentence) and _SOURCE_RE.search(sentence):
+        return True
+    return any(pattern.search(sentence) for pattern in _ABSENCE_NEAR_SOURCE_RES)
 
 
 def is_refusal(text: str) -> bool:
-    """Отказ: точная фраза-маркер либо короткий ответ «в документации нет сведений» без ссылок."""
+    """Является ли ответ отказом («в документации нет сведений»).
+
+    Правила:
+    * пустой ответ — отказ;
+    * ответ, начинающийся с фразы-маркера (даже с продолжением или ссылкой [n]), — отказ;
+    * иначе смотрим первое предложение: если в нём есть отрицание отсутствия
+      сведений и указание на документацию/источник — это отказ;
+    * частичный ответ с противопоставлением («в документации нет X, но есть Y»)
+      отказом не считается, если часть после «но/однако» сама не является отказом.
+    """
     stripped = (text or "").strip()
     if not stripped:
         return True
-    if NO_ANSWER_MARKER.rstrip(".").lower() in stripped.lower():
+    cleaned = re.sub(r"^[\s>*_`«\"']+", "", stripped)
+    if cleaned.lower().startswith(_MARKER_PREFIX):
         return True
-    if len(stripped) > 200 or _CITATION_RE.search(stripped):
-        return False
-    return bool(_NEGATION_RE.search(stripped) and _NOUN_RE.search(stripped) and _SOURCE_RE.search(stripped))
+
+    first = re.split(r"(?<=[.!?])\s+|\n", cleaned, maxsplit=1)[0][:240]
+    contrasts = list(_CONTRAST_RE.finditer(first))
+    if contrasts:
+        tail = first[contrasts[-1].end() :].strip()
+        if tail and not _is_absence_sentence(tail):
+            return False
+        first = first[: contrasts[-1].start()]
+    return _is_absence_sentence(first)
 
 
 BASELINE_SYSTEM_PROMPT = f"""Ты — ассистент инженера по технической документации предприятия.
@@ -56,7 +99,7 @@ STRICT_SYSTEM_PROMPT = BASELINE_SYSTEM_PROMPT + """
 """
 
 
-def get_system_prompt(profile: str = "strict") -> str:
+def get_system_prompt(profile: str = "baseline") -> str:
     if profile == "baseline":
         return BASELINE_SYSTEM_PROMPT
     if profile == "strict":

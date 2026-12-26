@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from typing import Any
+from urllib.parse import quote
 
 
 @dataclass
@@ -68,3 +69,17 @@ class Chunk:
         if self.section == self.title:
             head = head[:1]
         return "\n".join([*head, self.text]) if head else self.text
+
+    def link_url(self) -> str:
+        """URL-путь к источнику для Markdown-ссылки (с ``#page=N`` для PDF).
+
+        Номер страницы — это номер страницы в том PDF-файле, который открывается
+        по ссылке (для 25-страничной вырезки LinuxCNC это 1..25, а не номера
+        полного 1347-страничного оригинала).
+        """
+        posix = self.source.replace("\\", "/")
+        url = quote(posix, safe="/:.-_~")
+        page_start = self.metadata.get("page_start")
+        if page_start:
+            url += f"#page={page_start}"
+        return url
