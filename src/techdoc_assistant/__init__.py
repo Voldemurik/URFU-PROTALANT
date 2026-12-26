@@ -24,4 +24,4 @@ from techdoc_assistant.rag import Answer, RagPipeline
 
 __all__ = ["Answer", "Config", "RagPipeline", "__version__"]
 
-__version__ = "1.1.4"
+__version__ = "1.1.5"

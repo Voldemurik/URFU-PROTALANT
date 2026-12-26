@@ -6,10 +6,11 @@ import json
 import logging
 import time
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from typing import Any
 
+from techdoc_assistant.documents import Chunk
 from techdoc_assistant.evaluation import metrics as m
 from techdoc_assistant.evaluation.dataset import EvalSample
 from techdoc_assistant.evaluation.judge import JudgeVerdict, LLMJudge
@@ -140,19 +141,106 @@ def evaluate(
     *,
     judge: LLMJudge | None = None,
     progress: Callable[[int, int, SampleResult], None] | None = None,
+    judge_progress: Callable[[int, int, SampleResult], None] | None = None,
+    before_judge: Callable[[], None] | None = None,
+    checkpoint_path: str | Path | None = None,
+    resume: bool = False,
 ) -> EvalReport:
-    """Прогнать пайплайн по набору и посчитать метрики для каждого вопроса."""
-    results: list[SampleResult] = []
+    """Прогнать пайплайн по набору и посчитать метрики; судья — отдельным вторым проходом.
+
+    Сначала генерируются ответы на ВСЕ вопросы, затем (если передан ``judge``)
+    вызывается ``before_judge`` (через него CLI выгружает модель ответов и эмбеддер
+    из памяти Ollama) и только потом судья оценивает сохранённые ответы. Это не даёт
+    отвечающей модели и судье вытеснять друг друга из видеопамяти на каждом вопросе.
+
+    При ``checkpoint_path`` состояние атомарно сохраняется после каждого ответа и
+    каждой оценки судьи. ``resume=True`` подхватывает готовые строки (и позволяет
+    прогнать сначала только ответы без судьи, а судью запустить позже тем же файлом
+    с ``--resume``). Без ``resume=True`` существующий файл чекпоинта перезаписывается.
+    """
+    if resume and checkpoint_path is None:
+        raise ValueError("resume=True требует указания checkpoint_path")
+    ckpt = Path(checkpoint_path) if checkpoint_path is not None else None
+    config_dict = pipeline.config.to_dict()
+    total = len(samples)
+    results_by_id: dict[str, SampleResult] = {}
+    contexts_by_id: dict[str, list[Chunk]] = {}
+    allowed_fields = {f.name for f in fields(SampleResult)}
+
+    if resume and ckpt is not None and ckpt.is_file():
+        saved = json.loads(ckpt.read_text(encoding="utf-8"))
+        expected_items = [[s.id, s.question] for s in samples]
+        if saved.get("items") != expected_items or saved.get("config") != config_dict:
+            raise ValueError(
+                "Чекпоинт относится к другому набору вопросов или другой конфигурации — "
+                "используйте новый путь --checkpoint (или запустите без --resume)"
+            )
+        for row in saved.get("results", []):
+            clean = {k: v for k, v in row.items() if k in allowed_fields}
+            r = SampleResult(**clean)
+            results_by_id[r.sample_id] = r
+        for sid, chunks in (saved.get("contexts") or {}).items():
+            contexts_by_id[sid] = [Chunk.from_dict(c) for c in chunks]
+        log.info("Чекпоинт восстановлен: ответов %d из %d", len(results_by_id), total)
+
+    # Проход 1: ответы и обычные метрики (без вызова судьи).
     for number, sample in enumerate(samples, start=1):
+        if sample.id in results_by_id and sample.id in contexts_by_id:
+            continue
         answer = pipeline.ask(sample.question)
         result = score_sample(sample, answer)
-        if judge is not None:
-            verdict = judge.judge(sample.question, answer.context_chunks, sample.reference_answer, answer.text)
-            result.judge = _verdict_dict(verdict)
-        results.append(result)
-        if progress:
-            progress(number, len(samples), result)
-    return EvalReport(results=results, config=pipeline.config.to_dict())
+        results_by_id[sample.id] = result
+        contexts_by_id[sample.id] = list(answer.context_chunks)
+        if ckpt is not None:
+            _write_checkpoint(ckpt, config_dict, samples, results_by_id, contexts_by_id)
+        if progress is not None:
+            progress(number, total, result)
+
+    if judge is None:
+        return EvalReport(results=[results_by_id[s.id] for s in samples], config=config_dict)
+
+    # Перерыв между моделями: выгрузка ответчика и эмбеддера перед загрузкой судьи.
+    if before_judge is not None:
+        before_judge()
+
+    # Проход 2: судья по сохранённым ответам и контекстам (ответчик уже не вызывается).
+    for number, sample in enumerate(samples, start=1):
+        result = results_by_id[sample.id]
+        if result.judge is not None:
+            continue
+        verdict = judge.judge(
+            sample.question,
+            contexts_by_id.get(sample.id, []),
+            sample.reference_answer,
+            result.answer,
+        )
+        result.judge = _verdict_dict(verdict)
+        if ckpt is not None:
+            _write_checkpoint(ckpt, config_dict, samples, results_by_id, contexts_by_id)
+        if judge_progress is not None:
+            judge_progress(number, total, result)
+
+    return EvalReport(results=[results_by_id[s.id] for s in samples], config=config_dict)
+
+
+def _write_checkpoint(
+    path: Path,
+    config_dict: dict[str, Any],
+    samples: list[EvalSample],
+    results_by_id: dict[str, SampleResult],
+    contexts_by_id: dict[str, list[Chunk]],
+) -> None:
+    payload = {
+        "version": 1,
+        "config": config_dict,
+        "items": [[s.id, s.question] for s in samples],
+        "results": [asdict(results_by_id[s.id]) for s in samples if s.id in results_by_id],
+        "contexts": {sid: [c.to_dict() for c in chunks] for sid, chunks in contexts_by_id.items()},
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
 def score_sample(sample: EvalSample, answer: Answer) -> SampleResult:

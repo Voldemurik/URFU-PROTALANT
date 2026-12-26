@@ -197,7 +197,11 @@ def cmd_eval(args: argparse.Namespace) -> int:
         if path:
             Path(path).parent.mkdir(parents=True, exist_ok=True)
 
+    if args.resume and not args.checkpoint:
+        sys.exit("Ошибка: --resume требует указания --checkpoint")
+
     judge = None
+    before_judge = None
     if args.judge:
         if args.offline:
             log.warning("LLM-судья недоступен в офлайн-режиме — пропускаю")
@@ -207,15 +211,45 @@ def cmd_eval(args: argparse.Namespace) -> int:
             judge_cfg = pipeline.config.llm
             if args.judge_model:
                 judge_cfg = replace(judge_cfg, model=args.judge_model)
-            judge = LLMJudge(OllamaLLM(OllamaClient(pipeline.config.ollama), judge_cfg))
+            client = OllamaClient(pipeline.config.ollama)
+            judge = LLMJudge(OllamaLLM(client, judge_cfg))
+
+            def before_judge() -> None:
+                print(
+                    "\nПроход ответов завершён — выгружаю модели ответов и эмбеддингов "
+                    "из памяти Ollama перед загрузкой судьи.",
+                    flush=True,
+                )
+                if not args.offline and args.answerer != "extractive":
+                    client.unload(pipeline.config.llm.model)
+                if not args.offline and pipeline.config.embeddings.provider == "ollama":
+                    client.unload(pipeline.config.embeddings.model)
 
     def progress(done: int, total: int, result) -> None:
         status = "отказ" if result.refused else f"F1={result.token_f1:.2f}"
         print(f"[{done}/{total}] {result.sample_id}: recall@k={result.recall_at_k:.2f}, {status}")
 
+    def judge_progress(done: int, total: int, result) -> None:
+        if result.judge and result.judge.get("parsed"):
+            print(
+                f"[судья {done}/{total}] {result.sample_id}: "
+                f"faithfulness={result.judge['faithfulness']:.2f}, completeness={result.judge['completeness']:.2f}"
+            )
+        else:
+            print(f"[судья {done}/{total}] {result.sample_id}: вердикт судьи не распознан (parsed=false)")
+
     try:
-        report = evaluate(pipeline, samples, judge=judge, progress=progress)
-    except OllamaError as exc:
+        report = evaluate(
+            pipeline,
+            samples,
+            judge=judge,
+            progress=progress,
+            judge_progress=judge_progress if judge is not None else None,
+            before_judge=before_judge,
+            checkpoint_path=args.checkpoint,
+            resume=args.resume,
+        )
+    except (OllamaError, ValueError) as exc:
         sys.exit(f"Ошибка: {exc}")
 
     print()
@@ -289,11 +323,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("eval", help="оценить качество на наборе вопросов")
     p.add_argument("dataset", help="JSONL-файл с вопросами")
-    p.add_argument("--judge", action="store_true", help="дополнительно оценить ответы LLM-судьёй")
+    p.add_argument("--judge", action="store_true", help="дополнительно оценить ответы LLM-судьёй (двухпроходно: сначала все ответы, потом судья)")
     p.add_argument("--judge-model", default=None, help="модель судьи (по умолчанию — llm.model из конфигурации)")
     p.add_argument("--answerer", choices=["ollama", "extractive"], default="ollama", help="кто отвечает")
     p.add_argument("--report-json", default=None)
     p.add_argument("--report-md", default=None)
+    p.add_argument("--checkpoint", default=None, help="JSON-чекпоинт прогона (атомарная запись после каждого ответа и оценки судьи; без --resume перезаписывается)")
+    p.add_argument("--resume", action="store_true", help="продолжить по существующему --checkpoint (пропуск готовых ответов и уже оценённых строк)")
     common(p)
     p.set_defaults(func=cmd_eval)
 

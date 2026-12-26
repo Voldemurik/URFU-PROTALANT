@@ -6,11 +6,14 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import requests
 
 from techdoc_assistant.config import OllamaConfig
+
+log = logging.getLogger(__name__)
 
 
 class OllamaError(RuntimeError):
@@ -69,6 +72,21 @@ class OllamaClient:
     def has_model(self, name: str) -> bool:
         wanted = name if ":" in name else f"{name}:latest"
         return wanted in set(self.list_models())
+
+    def unload(self, model: str) -> None:
+        """Выгрузить модель из памяти Ollama (``keep_alive: 0``), не генерируя токенов.
+
+        Нужно между двумя проходами оценки, чтобы ответчик и эмбеддер освободили
+        видеопамять под судью. Ошибка выгрузки не роняет прогон (модель выгрузится
+        по стандартному таймеру keep_alive), а пишется в журнал.
+        """
+        try:
+            self._post(
+                "/api/generate",
+                {"model": model, "prompt": "", "stream": False, "keep_alive": 0},
+            )
+        except (OllamaError, ValueError) as exc:
+            log.warning("Не удалось явно выгрузить модель %s из Ollama: %s", model, exc)
 
     def embed(self, model: str, texts: list[str]) -> list[list[float]]:
         """Эмбеддинги для списка текстов (эндпоинт ``/api/embed``)."""
