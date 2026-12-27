@@ -172,8 +172,8 @@
 - Черновик контура дообучения LoRA (относится к периоду 2): сборка SFT-набора, скрипт обучения, инструкция по подключению к Ollama.
 - Тесты (работают без Ollama), CI на GitHub Actions, шаблоны issue/PR.
 
-[Unreleased]: https://github.com/Voldemurik/URFU-PROTALANT/compare/main...HEAD
-[1.1.6]: https://github.com/Voldemurik/URFU-PROTALANT/compare/v1.1.5...main
+[Unreleased]: https://github.com/Voldemurik/URFU-PROTALANT/compare/v1.1.6...HEAD
+[1.1.6]: https://github.com/Voldemurik/URFU-PROTALANT/compare/v1.1.5...v1.1.6
 [1.1.5]: https://github.com/Voldemurik/URFU-PROTALANT/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/Voldemurik/URFU-PROTALANT/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Voldemurik/URFU-PROTALANT/compare/v1.1.2...v1.1.3
