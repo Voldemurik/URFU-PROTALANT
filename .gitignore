@@ -18,3 +18,10 @@ reports/**/reranker_checkpoint.json
 LOCAL_TASKS.md
 training/data/
 training/output/
+
+# Чекпоинты двухпроходных прогонов и локальные индексы внутри папок отчётов в Git не нужны
+reports/**/ckpt.json
+reports/**/indexes/
+dist/
+# Исключение выше: config.yaml внутри answers/ серверных отчётов мы публикуем в Git
+!reports/**/answers/**/config.yaml

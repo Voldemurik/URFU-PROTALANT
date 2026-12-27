@@ -44,9 +44,19 @@ def summarize(rows: list[dict[str, float]]) -> dict[str, float | int]:
     }
 
 
+def _answerable_samples(args: argparse.Namespace) -> list[EvalSample]:
+    samples = [s for s in load_dataset(args.dataset) if s.answerable]
+    split = getattr(args, "split", None)
+    if split is not None:
+        samples = [s for s in samples if s.split == split]
+    if not samples:
+        raise ValueError("После фильтров набор вопросов пуст")
+    return samples
+
+
 def run_grid(args: argparse.Namespace) -> dict:
     documents = load_documents([args.documents])
-    samples = [s for s in load_dataset(args.dataset) if s.answerable]
+    samples = _answerable_samples(args)
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -89,19 +99,40 @@ def run_grid(args: argparse.Namespace) -> dict:
             }
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False), flush=True)
-    best = max(rows, key=lambda r: (r["mrr"], r["recall"], r["hit_rate"], -r["chunks"]))
+    has_chunk_labels = any("chunk_mrr" in r for r in rows)
+    if has_chunk_labels:
+        # На корпусе из одного файла документные MRR/recall почти всегда равны 1.0 (потолок
+        # одного документа), поэтому при наличии разметки фрагментов выбираем по chunk_mrr,
+        # затем chunk_recall, затем документные mrr/recall и меньшее число чанков.
+        best = max(
+            rows,
+            key=lambda r: (
+                r.get("chunk_mrr", 0.0),
+                r.get("chunk_recall", 0.0),
+                r["mrr"],
+                r["recall"],
+                -r["chunks"],
+            ),
+        )
+        criterion = "chunk_mrr, затем chunk_recall, затем mrr, recall и меньшее число чанков (размечены relevant_chunks)"
+    else:
+        best = max(rows, key=lambda r: (r["mrr"], r["recall"], r["hit_rate"], -r["chunks"]))
+        criterion = "mrr, затем recall, hit_rate и меньшее число чанков (relevant_chunks не заданы)"
     report = {
         "created_at": time.time(),
         "documents": args.documents,
         "dataset": args.dataset,
+        "split": getattr(args, "split", None),
+        "answerable_samples": len(samples),
         "embedding_model": args.embedding_model,
         "candidates": args.candidates,
         "chunking": {"chunk_size_grid": list(args.chunk_sizes), "chunk_overlap": args.overlap, "min_chunk_size": 80},
+        "selection_criterion": criterion,
         "note": (
             "Однодокументная разметка релевантных документов не различает качество фрагментов при потолке recall. "
-            "Критерий выбора: MRR, затем recall, hit_rate, меньшее число чанков. "
-            "Сетка переписана 26.12.2026: ранее документы нарезались дважды (с фактическим размером 900), "
-            "поэтому строки старого прогона до перепрогона недействительны для size != 900."
+            f"Критерий выбора: {criterion}. "
+            "Сетка исправлена 26.12.2026 (ранее документы нарезались дважды с фактическим размером 900); "
+            "параметры Config по умолчанию сетка автоматически не меняет."
         ),
         "best": best,
         "results": rows,
@@ -111,7 +142,7 @@ def run_grid(args: argparse.Namespace) -> dict:
 
 
 def run_rerank(args: argparse.Namespace) -> dict:
-    samples = [s for s in load_dataset(args.dataset) if s.answerable]
+    samples = _answerable_samples(args)
     config = Config()
     config.embeddings.model = args.embedding_model
     config.embeddings.batch_size = args.batch_size
@@ -169,6 +200,7 @@ def run_rerank(args: argparse.Namespace) -> dict:
         "created_at": time.time(),
         "documents": args.documents,
         "dataset": args.dataset,
+        "split": getattr(args, "split", None),
         "embedding_model": args.embedding_model,
         "reranker_model": args.reranker_model,
         "top_k": args.top_k,
@@ -204,6 +236,7 @@ def main() -> int:
         p.add_argument("--embedding-model", default="qwen3-embedding:0.6b")
         p.add_argument("--batch-size", type=int, default=8)
         p.add_argument("--candidates", type=int, default=20)
+        p.add_argument("--split", choices=["dev", "holdout"], default=None, help="взять только этот split набора (до отбора answerable)")
         p.set_defaults(func=func)
         if name == "grid":
             p.add_argument("--chunk-sizes", type=int, nargs="+", default=[400, 700, 900, 1200])

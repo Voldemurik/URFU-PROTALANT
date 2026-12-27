@@ -16,6 +16,7 @@ import time
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from typing import Any
 
 from techdoc_assistant.chunking import split_documents
 from techdoc_assistant.config import Config
@@ -62,6 +63,9 @@ class Answer:
     raw_answer: str = ""  # ответ генератора ДО верификатора ("" — LLM не вызывалась)
     raw_refused: bool | None = None  # отказ в raw_answer по is_refusal
     verification_rejected: bool = False  # верификатор заменил ответ на маркер отказа
+    verification_verdict: str = ""  # сырой текст вердикта верификатора ("" — верификатор не вызывался)
+    llm_metrics: dict[str, Any] = field(default_factory=dict)  # счётчики Ollama вызова ответа
+    verification_metrics: dict[str, Any] = field(default_factory=dict)  # счётчики Ollama верификатора
 
     @property
     def context_chunks(self) -> list[Chunk]:
@@ -211,15 +215,20 @@ class RagPipeline:
             build_user_prompt(question, chunks),
         )
         raw_answer = raw.strip()
+        llm_metrics = dict(getattr(self.llm, "last_metrics", None) or {})
         raw_refused = is_refusal(raw_answer)
         text = raw_answer
         refused = raw_refused
         verification_rejected = False
+        verification_verdict = ""
+        verification_metrics: dict[str, Any] = {}
         if self.config.answer.verification and not refused:
             verdict = self.llm.generate(
                 VERIFICATION_SYSTEM_PROMPT,
                 build_verification_prompt(question, text, chunks),
             )
+            verification_verdict = verdict.strip()
+            verification_metrics = dict(getattr(self.llm, "last_metrics", None) or {})
             if verification_rejects(verdict):
                 text = NO_ANSWER_MARKER
                 refused = True
@@ -235,6 +244,9 @@ class RagPipeline:
             raw_answer=raw_answer,
             raw_refused=raw_refused,
             verification_rejected=verification_rejected,
+            verification_verdict=verification_verdict,
+            llm_metrics=llm_metrics,
+            verification_metrics=verification_metrics,
         )
 
 

@@ -15,6 +15,19 @@ from techdoc_assistant.config import OllamaConfig
 
 log = logging.getLogger(__name__)
 
+# Поля ответа /api/chat, которые Ollama возвращает для профилирования скорости и токенов.
+_CHAT_METRIC_KEYS = (
+    "model",
+    "created_at",
+    "done_reason",
+    "total_duration",
+    "load_duration",
+    "prompt_eval_count",
+    "prompt_eval_duration",
+    "eval_count",
+    "eval_duration",
+)
+
 
 class OllamaError(RuntimeError):
     """Ошибка взаимодействия с сервером Ollama."""
@@ -25,6 +38,7 @@ class OllamaClient:
         self.cfg = cfg or OllamaConfig()
         self.base_url = self.cfg.host.rstrip("/")
         self._session = requests.Session()
+        self.last_chat_metrics: dict[str, Any] = {}
 
     # ----------------------------------------------------------------- utils
     def _post(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -109,7 +123,12 @@ class OllamaClient:
         think: bool | None = None,
         json_mode: bool = False,
     ) -> str:
-        """Один ход диалога без стриминга; возвращает текст ответа."""
+        """Один ход диалога без стриминга; возвращает текст ответа.
+
+        Служебные счётчики последнего вызова (`eval_count`, `eval_duration`,
+        `load_duration`, `prompt_eval_count`, длина скрытого `thinking` и т.п.)
+        сохраняются в `self.last_chat_metrics` — на текст ответа они не влияют.
+        """
         options: dict[str, Any] = {"temperature": temperature}
         if num_ctx:
             options["num_ctx"] = num_ctx
@@ -127,4 +146,10 @@ class OllamaClient:
             payload["format"] = "json"
         data = self._post("/api/chat", payload)
         message = data.get("message") or {}
-        return str(message.get("content", "")).strip()
+        content = str(message.get("content", ""))
+        metrics: dict[str, Any] = {key: data[key] for key in _CHAT_METRIC_KEYS if key in data}
+        thinking = message.get("thinking")
+        metrics["thinking_chars"] = len(str(thinking)) if thinking else 0
+        metrics["response_chars"] = len(content)
+        self.last_chat_metrics = metrics
+        return content.strip()

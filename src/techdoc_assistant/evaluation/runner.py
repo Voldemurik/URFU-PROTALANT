@@ -47,6 +47,9 @@ class SampleResult:
     raw_answer: str = ""  # текст до верификатора (пусто, если LLM не вызывалась или старый отчёт)
     raw_refused: bool | None = None
     verification_rejected: bool = False
+    verification_verdict: str = ""  # сырой вердикт верификатора (1.1.7+)
+    llm_metrics: dict[str, Any] = field(default_factory=dict)  # счётчики Ollama ответа (1.1.7+)
+    verification_metrics: dict[str, Any] = field(default_factory=dict)  # счётчики Ollama верификатора
 
 
 @dataclass
@@ -280,6 +283,9 @@ def score_sample(sample: EvalSample, answer: Answer) -> SampleResult:
         raw_answer=answer.raw_answer,
         raw_refused=answer.raw_refused,
         verification_rejected=answer.verification_rejected,
+        verification_verdict=answer.verification_verdict,
+        llm_metrics=dict(answer.llm_metrics),
+        verification_metrics=dict(answer.verification_metrics),
     )
 
 

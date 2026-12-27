@@ -323,3 +323,126 @@ def test_recover_cited_docs_from_bracket_numbers():
         "doc_a",
     ]
     assert module.recover_cited_docs("Ответ без ссылок.", chunks) == []
+
+
+# ------------------------------------------- верификатор и счётчики Ollama (1.1.7)
+@pytest.mark.parametrize(
+    ("verdict", "rejects"),
+    [
+        ("SUPPORTED", False),
+        ("supported", False),
+        ("  SUPPORTED  ", False),
+        ("SUPPORTED.", False),
+        ("**SUPPORTED**", False),
+        ("«SUPPORTED»", False),
+        ('"SUPPORTED"', False),
+        ("(SUPPORTED).", False),
+        ("`SUPPORTED`", False),
+        ("REJECT", True),
+        ("reject", True),
+        ("REJECT.", True),
+        ("SUPPORTED, потому что всё верно", True),
+        ("SUPPORTED — подтверждено контекстом", True),
+        ("SUPPORTED.\nОтвет соответствует фрагменту [1].", True),
+        ("SUPPORTED REJECT", True),
+        ("", True),
+        ("   ", True),
+    ],
+)
+def test_verification_rejects_parser(verdict: str, rejects: bool):
+    from techdoc_assistant.prompts import verification_rejects
+
+    assert verification_rejects(verdict) is rejects
+
+
+def _verifying_pipeline(offline_config: Config, sample_documents, verdict: str) -> RagPipeline:
+    offline_config.answer.verification = True
+    llm = FakeLLM()
+
+    def responder(system: str, user: str) -> str:
+        if "Проверяемый ответ:" in user:
+            llm.last_metrics = {"eval_count": 3, "eval_duration": 100_000_000, "thinking_chars": 0}
+            return verdict
+        llm.last_metrics = {
+            "eval_count": 42,
+            "eval_duration": 3_000_000_000,
+            "prompt_eval_count": 310,
+            "total_duration": 4_000_000_000,
+            "load_duration": 50_000_000,
+            "thinking_chars": 17,
+            "done_reason": "stop",
+        }
+        return "Код перегрева — E12 [1]."
+
+    llm.responder = responder
+    pipe = RagPipeline(offline_config, embedder=HashingEmbedder(), llm=llm)
+    pipe.ingest_documents(sample_documents)
+    return pipe
+
+
+def test_verifier_verdict_and_metrics_propagate_to_sample_result(offline_config, sample_documents):
+    pipe = _verifying_pipeline(offline_config, sample_documents, "**SUPPORTED.**")
+    sample = EvalSample(
+        id="t1",
+        question="Какой код ошибки означает перегрев шпинделя?",
+        reference_answer="Код E12",
+        must_include=["E12"],
+    )
+    answer = pipe.ask(sample.question)
+    assert not answer.refused and not answer.verification_rejected
+    assert answer.verification_verdict == "**SUPPORTED.**"
+    assert answer.llm_metrics["eval_count"] == 42
+    assert answer.verification_metrics["eval_count"] == 3
+
+    r = score_sample(sample, answer)
+    assert r.verification_verdict == "**SUPPORTED.**"
+    assert r.llm_metrics["eval_count"] == 42
+    assert r.llm_metrics["thinking_chars"] == 17
+    assert r.verification_metrics["eval_count"] == 3
+
+
+def test_verifier_reject_keeps_raw_verdict_and_raw_answer(offline_config, sample_documents):
+    pipe = _verifying_pipeline(offline_config, sample_documents, "REJECT: нет факта")
+    answer = pipe.ask("Какой код ошибки означает перегрев шпинделя?")
+    assert answer.refused and answer.verification_rejected
+    assert answer.text == NO_ANSWER_MARKER
+    assert answer.raw_answer == "Код перегрева — E12 [1]."
+    assert answer.verification_verdict == "REJECT: нет факта"
+
+
+def test_evaluate_resume_with_legacy_checkpoint_without_new_fields(offline_config, sample_documents, tmp_path):
+    from techdoc_assistant.evaluation.runner import evaluate
+
+    pipe = _verifying_pipeline(offline_config, sample_documents, "SUPPORTED.")
+    samples = [
+        EvalSample(
+            id="t1",
+            question="Какой код ошибки означает перегрев шпинделя?",
+            reference_answer="Код E12",
+            must_include=["E12"],
+        ),
+        EvalSample(
+            id="t2",
+            question="Какой код ошибки означает перегрев шпинделя?",
+            reference_answer="Код E12",
+            must_include=["E12"],
+        ),
+    ]
+    ckpt = tmp_path / "ckpt.json"
+    report1 = evaluate(pipe, samples, checkpoint_path=ckpt)
+    assert report1.results[0].llm_metrics["eval_count"] == 42
+
+    saved = json.loads(ckpt.read_text(encoding="utf-8"))
+    for row in saved["results"]:
+        for key in ("verification_verdict", "llm_metrics", "verification_metrics"):
+            del row[key]
+        row["judge"] = {"faithfulness": 1.0, "completeness": 1.0, "unsupported_claims": [], "parsed": True}
+    ckpt.write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
+
+    report2 = evaluate(pipe, samples, judge=object(), checkpoint_path=ckpt, resume=True)
+    assert len(report2.results) == 2
+    for r in report2.results:
+        assert r.verification_verdict == ""
+        assert r.llm_metrics == {}
+        assert r.verification_metrics == {}
+        assert r.judge and r.judge["parsed"]

@@ -179,3 +179,62 @@ def test_split_and_limit_filtering(tmp_path: Path):
     assert [s.id for s in samples] == ["q1", "q2"]
     with pytest.raises(ValueError):
         mod.select_samples(ds, split="holdout", limit=0)
+
+
+def test_embedding_model_flag_isolated_index_cache_and_preflight(tmp_path: Path):
+    doc, ds = _inputs(tmp_path)
+    cfg_default = Config()
+    cfg_bge = Config()
+    cfg_bge.embeddings.model = "bge-m3"
+    samples = mod.select_samples(ds, split="dev")
+    assert mod._answer_cache_key(cfg_default, "sha", samples) != mod._answer_cache_key(cfg_bge, "sha", samples)
+
+    with pytest.raises(SystemExit) as exc:
+        mod.preflight_models(FakeOllamaClient(["qwen3-embedding:0.6b"]), [("qwen3.5:4b", "qwen3.5:27b")], cfg_bge)
+    assert "ollama pull bge-m3" in str(exc.value)
+
+    seen_models: list[str] = []
+    client = FakeOllamaClient(["qwen3.5:4b", "qwen3.5:27b", "bge-m3"])
+
+    def pipeline_factory(cfg):
+        seen_models.append(cfg.embeddings.model)
+        return RagPipeline(cfg, embedder=HashingEmbedder(), llm=FakeLLM("Код E12 [1]."))
+
+    class OkJudge:
+        def judge(self, question, chunks, reference, answer):
+            from techdoc_assistant.evaluation.judge import JudgeVerdict
+
+            return JudgeVerdict(faithfulness=1.0, completeness=1.0, parsed=True)
+
+    rows = mod.run_matrix(
+        _args(
+            tmp_path,
+            doc,
+            ds,
+            pairs=["qwen3.5:4b=qwen3.5:27b"],
+            split="dev",
+            embedding_model="bge-m3",
+            prompt_profile="strict",
+            verification=False,
+        ),
+        client=client,
+        pipeline_factory=pipeline_factory,
+        judge_factory=lambda cl, jcfg: OkJudge(),
+    )
+    assert seen_models == ["bge-m3"]
+    assert rows[0]["summary"]["samples"] == 1
+    out = tmp_path / "out"
+    run_meta = json.loads((out / "run_meta.json").read_text(encoding="utf-8"))
+    assert run_meta["base_config"]["embeddings"]["model"] == "bge-m3"
+    assert run_meta["base_config"]["answer"]["prompt_profile"] == "strict"
+    assert run_meta["base_config"]["answer"]["verification"] is False
+    assert (out / "indexes").is_dir()
+
+
+def test_embedding_model_cli_option_parsed():
+    parser = mod.build_parser()
+    args = parser.parse_args(["--embedding-model", "bge-m3", "--prompt-profile", "strict", "--no-verification"])
+    assert args.embedding_model == "bge-m3"
+    assert args.prompt_profile == "strict"
+    assert args.verification is False
+    # Обратная совместимость ручного Namespace без поля embedding_model проверяется в старом тесте выше.

@@ -126,8 +126,22 @@ def build_verification_prompt(question: str, answer: str, chunks: list[Chunk]) -
     return f"{build_user_prompt(question, chunks)}\n\nПроверяемый ответ: {answer}"
 
 
+# Допустимое «обрамление» одного слова SUPPORTED: пробелы, Markdown-выделение,
+# кавычки/скобки вокруг слова и финальная точка. Запятые, тире и слова после
+# SUPPORTED не срезаются с середины, поэтому пояснения по-прежнему отклоняются.
+_VERDICT_EDGE_CHARS = " \t\r\n\ufeff*_`\"'«»“”()."
+
+
 def verification_rejects(verdict: str) -> bool:
-    return verdict.strip().upper() != "SUPPORTED"
+    """Следует ли заменить ответ на отказ по вердикту верификатора.
+
+    Принимается ровно одно слово ``SUPPORTED`` (без учёта регистра), допускается
+    обрамление в Markdown/кавычки и точка на конце (``SUPPORTED.``).
+    Пояснения после слова (``SUPPORTED, так как…``), ``REJECT`` и пустой ответ —
+    отклонение (строка ``verdict`` в любом случае сохраняется в отчёте как есть).
+    """
+    cleaned = (verdict or "").strip(_VERDICT_EDGE_CHARS).upper()
+    return cleaned != "SUPPORTED"
 
 
 USER_TEMPLATE = """Контекст:

@@ -215,6 +215,8 @@ def run_matrix(
 ) -> list[dict[str, Any]]:
     pairs = list(dict.fromkeys(parse_pair(p) if isinstance(p, str) else tuple(p) for p in args.pairs))
     cfg_base = Config.load(args.config)
+    if getattr(args, "embedding_model", None) is not None:
+        cfg_base.embeddings.model = args.embedding_model
     if args.prompt_profile is not None:
         cfg_base.answer.prompt_profile = args.prompt_profile
     if args.verification is not None:
@@ -401,6 +403,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("-c", "--config", default="config.example.yaml", help="базовый YAML-конфиг (по умолчанию config.example.yaml)")
     parser.add_argument("--split", choices=["dev", "holdout"], default=None, help="взять только эту часть набора (по полю split)")
     parser.add_argument("--limit", type=int, default=None, help="ограничить число вопросов (для короткой проверки на сервере)")
+    parser.add_argument("--embedding-model", default=None, help="переопределить embeddings.model (например bge-m3); индекс и кэш изолируются по этой модели")
     parser.add_argument("--prompt-profile", choices=["baseline", "strict"], default=None, help="переопределить answer.prompt_profile")
     parser.add_argument(
         "--verification",

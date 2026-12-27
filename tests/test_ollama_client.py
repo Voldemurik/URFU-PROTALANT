@@ -135,3 +135,45 @@ def test_connection_error_is_explained():
     assert not client.is_available()
     with pytest.raises(OllamaError, match="ollama serve"):
         client.embed("bge-m3", ["x"])
+
+
+def test_chat_last_metrics_and_ollama_llm_forward(monkeypatch):
+    client = OllamaClient(OllamaConfig())
+    full_response = {
+        "model": "qwen3.5:4b",
+        "created_at": "2026-12-27T12:00:00Z",
+        "done_reason": "stop",
+        "total_duration": 5_000_000_000,
+        "load_duration": 500_000_000,
+        "prompt_eval_count": 50,
+        "prompt_eval_duration": 400_000_000,
+        "eval_count": 120,
+        "eval_duration": 4_000_000_000,
+        "message": {"role": "assistant", "content": "  Ок [1]. ", "thinking": "тайное рассуждение"},
+    }
+    monkeypatch.setattr(client, "_post", lambda path, payload: full_response)
+    text = client.chat("qwen3.5:4b", [{"role": "user", "content": "2+2?"}], think=True)
+    assert text == "Ок [1]."
+    m = client.last_chat_metrics
+    assert m["eval_count"] == 120
+    assert m["eval_duration"] == 4_000_000_000
+    assert m["load_duration"] == 500_000_000
+    assert m["thinking_chars"] == len("тайное рассуждение")
+    assert m["response_chars"] == len("  Ок [1]. ")
+    assert m["done_reason"] == "stop"
+
+    llm = OllamaLLM(client, LLMConfig(model="qwen3.5:4b"))
+    assert llm.generate("сист", "юзер") == "Ок [1]."
+    assert llm.last_metrics["eval_count"] == 120
+    assert llm.last_metrics["thinking_chars"] == len("тайное рассуждение")
+
+    # Второй ответ без необязательных полей: старые счётчики не должны «залипать».
+    monkeypatch.setattr(
+        client,
+        "_post",
+        lambda path, payload: {"message": {"role": "assistant", "content": "коротко"}},
+    )
+    assert llm.generate("сист", "юзер") == "коротко"
+    assert "eval_count" not in llm.last_metrics
+    assert llm.last_metrics["thinking_chars"] == 0
+    assert llm.last_metrics["response_chars"] == len("коротко")

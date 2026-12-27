@@ -3,3 +3,6 @@ reports/server_matrix_2026_12_27/** text eol=lf
 # Исходные серверные summary.csv записаны модулем csv с CRLF — сохраняем их побайтово при выгрузке на любой ОС.
 reports/server_matrix_2026_12_27/holdout/summary.csv text eol=crlf
 reports/server_matrix_2026_12_27/dev/summary.csv text eol=crlf
+# Папки итоговых серверных сеансов периода 1: LF по умолчанию (SHA256SUMS не плывёт на Windows)
+reports/period1_final_*/** text eol=lf
+reports/period1_final_*/**/summary.csv text eol=crlf

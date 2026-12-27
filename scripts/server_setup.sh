@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Первичная настройка арендованного GPU-сервера (Ubuntu 22.04 / 24.04) под матрицу связок:
-#   рабочие модели: qwen3.5:4b, qwen3.5:9b; судьи: qwen3.5:9b, qwen3.5:27b; эмбеддер: qwen3-embedding:0.6b.
+# Первичная настройка арендованного GPU-сервера (Ubuntu 22.04 / 24.04) под итоговый сеанс периода 1:
+#   рабочие модели: qwen3.5:4b, qwen3.5:9b; судья: qwen3.5:27b;
+#   эмбеддеры: qwen3-embedding:0.6b, bge-m3; дополнительно (необязательно): gemma4:12b.
 #
 # Запуск из корня склонированного репозитория:
 #   bash scripts/server_setup.sh
@@ -100,11 +101,14 @@ python -m pip install --upgrade pip
 pip install -e ".[dev,faiss,pdf,docx,morphology]"
 
 if [[ "$NO_PULL" -eq 0 ]]; then
-  echo "=== 4/5. Скачивание моделей (ровно те, что нужны для трёх связок) ==="
+  echo "=== 4/5. Скачивание моделей для итогового сеанса периода 1 ==="
   ollama pull qwen3-embedding:0.6b
+  ollama pull bge-m3
   ollama pull qwen3.5:4b
   ollama pull qwen3.5:9b
   ollama pull qwen3.5:27b
+  # Дополнительная модель из другого семейства: её отсутствие не должно ронять установку.
+  ollama pull gemma4:12b || echo "ВНИМАНИЕ: gemma4:12b не скачалась — блок gemma4 будет пропущен скриптом сеанса."
 else
   echo "=== 4/5. Скачивание моделей пропущено (--no-pull) ==="
 fi
@@ -126,14 +130,16 @@ techdoc doctor -c .tmp/server_4b.yaml
 
 cat <<'NEXT'
 
-Готово! Для запуска матрицы на GPU-сервере (внутри tmux, чтобы не умерло при обрыве SSH):
+Готово! Итоговый серверный сеанс периода 1 одной командой (внутри tmux, чтобы не умерло при обрыве SSH):
 
   source .venv/bin/activate
-  tmux new -s matrix
-  python scripts/run_server_matrix.py --output-dir reports/server_matrix_holdout
+  python scripts/run_period1_final_session.py --dry-run   # проверка плана без запуска моделей
+  tmux new -s session
+  python scripts/run_period1_final_session.py --output-dir reports/period1_final_2026_12_27 2>&1 | tee .tmp/period1_final_console.log
   # отсоединиться от tmux: Ctrl+B, затем D
-  # вернуться и смотреть прогресс: tmux attach -t matrix
+  # вернуться и смотреть прогресс: tmux attach -t session
+  # после обрыва/остановки — повторить ту же команду БЕЗ --fresh (продолжит с чекпоинтов)
 
-Быстрая проверка связки на 6 вопросах перед длинным прогоном:
-  python scripts/run_server_matrix.py --limit 6 --output-dir .tmp/server_smoke
+Быстрая проверка одной связки на 6 вопросах перед длинным сеансом (в .tmp, не в отчёты):
+  python scripts/run_server_matrix.py --pairs qwen3.5:4b=qwen3.5:27b --limit 6 --output-dir .tmp/server_smoke
 NEXT

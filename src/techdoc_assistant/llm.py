@@ -8,7 +8,7 @@ Ollama; добавить llama.cpp или vLLM — вопрос одного к�
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Protocol
+from typing import Any, Protocol
 
 from techdoc_assistant.config import LLMConfig
 from techdoc_assistant.ollama_client import OllamaClient
@@ -22,13 +22,14 @@ class OllamaLLM:
     def __init__(self, client: OllamaClient, cfg: LLMConfig | None = None):
         self.client = client
         self.cfg = cfg or LLMConfig()
+        self.last_metrics: dict[str, Any] = {}
 
     def generate(self, system: str, user: str, *, json_mode: bool = False) -> str:
         messages = [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ]
-        return self.client.chat(
+        text = self.client.chat(
             self.cfg.model,
             messages,
             temperature=self.cfg.temperature,
@@ -37,6 +38,8 @@ class OllamaLLM:
             think=self.cfg.think,
             json_mode=json_mode,
         )
+        self.last_metrics = dict(getattr(self.client, "last_chat_metrics", None) or {})
+        return text
 
 
 class FakeLLM:
@@ -45,6 +48,7 @@ class FakeLLM:
     def __init__(self, responder: str | Callable[[str, str], str] = "ответ"):
         self.responder = responder
         self.calls: list[tuple[str, str]] = []
+        self.last_metrics: dict[str, Any] = {}
 
     def generate(self, system: str, user: str, *, json_mode: bool = False) -> str:
         self.calls.append((system, user))
