@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -56,6 +57,10 @@ def test_build_package_creates_valid_hf_bundle(tmp_path: Path, monkeypatch):
     card = (out_dir / "README.md").read_text(encoding="utf-8")
     assert card.startswith("---\n")
     assert "license: other" in card
+    # Hugging Face Hub отклоняет коммит, если license_name не slug вида [a-z0-9-.]+.
+    m = re.search(r"^license_name:\s*(.+)$", card, flags=re.MULTILINE)
+    assert m and re.fullmatch(r"[a-z0-9-.]+", m.group(1).strip())
+    assert "- retrieval-qa" not in card
     assert "configs:" in card and "path: data/dev.jsonl" in card
     assert "is_refusal" in card and "v3" in card
     assert "GFDL-1.1-or-later" in card and "CC BY 4.0" in card

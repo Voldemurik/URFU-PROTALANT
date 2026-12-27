@@ -107,11 +107,11 @@ pretty_name: LinuxCNC-RU-110
 language:
   - ru
 license: other
-license_name: CC BY 4.0 (разметка) + GFDL-1.1-or-later (эталоны и документ-источник LinuxCNC)
+license_name: cc-by-4.0-and-gfdl-1.1-or-later
 license_link: https://creativecommons.org/licenses/by/4.0/
 task_categories:
   - question-answering
-  - retrieval-qa
+  - text-retrieval
 tags:
   - rag
   - technical-documentation
