@@ -1,0 +1,31 @@
+{
+  "answerer": "qwen3.5:9b",
+  "judge": "qwen3.5:27b",
+  "summary": {
+    "samples": 55.0,
+    "retrieval/recall@k": 1.0,
+    "retrieval/hit_rate": 1.0,
+    "retrieval/mrr": 1.0,
+    "retrieval/chunk_labeled_samples": 47.0,
+    "retrieval/chunk_recall@k": 0.9680851063829787,
+    "retrieval/chunk_hit_rate": 0.9787234042553191,
+    "retrieval/chunk_mrr": 0.7960992907801417,
+    "answer/token_f1": 0.5260413131382986,
+    "answer/must_include": 0.8439716312056738,
+    "citations/precision": 1.0,
+    "citations/recall": 1.0,
+    "citations/answered_with_citation": 1.0,
+    "answer/answered_rate": 0.9787234042553191,
+    "hallucination/false_refusal_rate": 0.02127659574468085,
+    "hallucination/trap_refusal_rate": 1.0,
+    "latency/mean_s": 1.2934785694174935,
+    "verification/rejected_rate": 0.02127659574468085,
+    "judge/faithfulness": 0.980909090909091,
+    "judge/completeness": 0.9763636363636364,
+    "judge/hallucination_rate": 0.019090909090909047
+  },
+  "judge_unparsed": 0,
+  "checkpoint": "/root/URFU-PROTALANT/reports/period1_final_2026_12_27/dev/bge_m3/strict_verification/pairs/qwen3_5_9b__qwen3_5_27b_e363269149/ckpt.json",
+  "report_json": "/root/URFU-PROTALANT/reports/period1_final_2026_12_27/dev/bge_m3/strict_verification/pairs/qwen3_5_9b__qwen3_5_27b_e363269149/report.json",
+  "report_md": "/root/URFU-PROTALANT/reports/period1_final_2026_12_27/dev/bge_m3/strict_verification/pairs/qwen3_5_9b__qwen3_5_27b_e363269149/report.md"
+}

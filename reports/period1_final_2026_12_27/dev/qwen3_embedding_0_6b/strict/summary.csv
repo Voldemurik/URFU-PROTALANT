@@ -1,0 +1,3 @@
+﻿answerer,judge,samples,answer/must_include,answer/token_f1,hallucination/trap_refusal_rate,hallucination/false_refusal_rate,answer/answered_rate,citations/precision,retrieval/recall@k,judge/faithfulness,judge/completeness,judge_unparsed,latency/mean_s,report_json
+qwen3.5:4b,qwen3.5:27b,55.0,0.7943,0.5256,1.0,0.0851,0.9149,1.0,1.0,0.9655,0.9645,0,12.3561,/root/URFU-PROTALANT/reports/period1_final_2026_12_27/dev/qwen3_embedding_0_6b/strict/pairs/qwen3_5_4b__qwen3_5_27b_ed1d629d0b/report.json
+qwen3.5:9b,qwen3.5:27b,55.0,0.7766,0.5036,1.0,0.0638,0.9362,1.0,1.0,0.9909,0.9809,0,1.0367,/root/URFU-PROTALANT/reports/period1_final_2026_12_27/dev/qwen3_embedding_0_6b/strict/pairs/qwen3_5_9b__qwen3_5_27b_3acd7f7414/report.json

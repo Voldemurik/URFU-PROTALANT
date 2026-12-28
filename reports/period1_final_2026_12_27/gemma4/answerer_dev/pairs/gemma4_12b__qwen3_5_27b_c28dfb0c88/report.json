@@ -1,0 +1,3354 @@
+{
+  "started_at": 1798440418.9709635,
+  "config": {
+    "ollama": {
+      "host": "http://localhost:11434",
+      "timeout": 600.0
+    },
+    "embeddings": {
+      "model": "qwen3-embedding:0.6b",
+      "batch_size": 16,
+      "provider": "ollama",
+      "device": "cpu"
+    },
+    "llm": {
+      "model": "gemma4:12b",
+      "temperature": 0.1,
+      "num_ctx": 8192,
+      "think": false,
+      "max_tokens": 1024
+    },
+    "answer": {
+      "prompt_profile": "baseline",
+      "verification": false
+    },
+    "chunking": {
+      "chunk_size": 900,
+      "chunk_overlap": 150,
+      "min_chunk_size": 80
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidates": 20,
+      "hybrid": true,
+      "bm25_normalization": "token",
+      "rrf_k": 60,
+      "min_score": 0.0,
+      "reranker_model": "",
+      "reranker_candidates": 20,
+      "reranker_batch_size": 8,
+      "reranker_device": "cpu"
+    },
+    "index_dir": "/root/URFU-PROTALANT/reports/period1_final_2026_12_27/gemma4/answerer_dev/indexes/idx_dec082ff0fbc"
+  },
+  "summary": {
+    "samples": 55.0,
+    "retrieval/recall@k": 1.0,
+    "retrieval/hit_rate": 1.0,
+    "retrieval/mrr": 1.0,
+    "retrieval/chunk_labeled_samples": 47.0,
+    "retrieval/chunk_recall@k": 0.9148936170212766,
+    "retrieval/chunk_hit_rate": 0.9148936170212766,
+    "retrieval/chunk_mrr": 0.7978723404255319,
+    "answer/token_f1": 0.5218122276279,
+    "answer/must_include": 0.8191489361702128,
+    "citations/precision": 1.0,
+    "citations/recall": 1.0,
+    "citations/answered_with_citation": 1.0,
+    "answer/answered_rate": 0.9574468085106383,
+    "hallucination/false_refusal_rate": 0.0425531914893617,
+    "hallucination/trap_refusal_rate": 1.0,
+    "latency/mean_s": 1.0311628883450545,
+    "verification/rejected_rate": 0.0,
+    "judge/faithfulness": 0.9627272727272728,
+    "judge/completeness": 0.9636363636363636,
+    "judge/hallucination_rate": 0.037272727272727235
+  },
+  "results": [
+    {
+      "sample_id": "lc67",
+      "question": "Как принудительно загружаться с RT-ядра через Synaptic?",
+      "answer": "Для принудительной загрузки системы с RT-ядром через Synaptic Package Manager выполните следующие действия:\n\n1. Откройте меню Applications > System > Synaptic Package Manager [1].\n2. Найдите пакет `linux-image` [1].\n3. Нажмите правой кнопкой мыши на оригинальное не-RT ядро и выберите «Mark for Complete Removal» (Отметить для полного удаления) [1].\n4. Перезагрузите систему [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#24",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#5",
+        "LinuxCNC_Getting_and_Running_10_pages.md#22"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.3,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.5393606040161103,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "Preempt-RT",
+        "Synaptic"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для принудительной загрузки системы с RT-ядром через Synaptic Package Manager выполните следующие действия:\n\n1. Откройте меню Applications > System > Synaptic Package Manager [1].\n2. Найдите пакет `linux-image` [1].\n3. Нажмите правой кнопкой мыши на оригинальное не-RT ядро и выберите «Mark for Complete Removal» (Отметить для полного удаления) [1].\n4. Перезагрузите систему [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:09.241694065Z",
+        "done_reason": "stop",
+        "total_duration": 1516660823,
+        "load_duration": 1161762,
+        "prompt_eval_count": 1510,
+        "prompt_eval_duration": 681532000,
+        "eval_count": 105,
+        "eval_duration": 654587000,
+        "thinking_chars": 0,
+        "response_chars": 379
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc66",
+      "question": "Где в Grub может быть скрыт выбор ядра RT?",
+      "answer": "Выбор ядра RT может быть скрыт в подменю «Advanced options for Debian Bookworm» в Grub [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#24",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#26",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.7000000000000001,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8668202870176174,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "Preempt-RT",
+        "Grub"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Выбор ядра RT может быть скрыт в подменю «Advanced options for Debian Bookworm» в Grub [2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:10.110167923Z",
+        "done_reason": "stop",
+        "total_duration": 846025332,
+        "load_duration": 1032733,
+        "prompt_eval_count": 1376,
+        "prompt_eval_duration": 532352999,
+        "eval_count": 26,
+        "eval_duration": 133305000,
+        "thinking_chars": 0,
+        "response_chars": 91
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc94",
+      "question": "Что содержит приложение gladevcp?",
+      "answer": "Приложение `gladevcp` содержит примеры приложений GladeVCP [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#32",
+        "LinuxCNC_Getting_and_Running_10_pages.md#30",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#33",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6250000000000001,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.9300586620229296,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "apps"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Приложение `gladevcp` содержит примеры приложений GladeVCP [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:11.041076464Z",
+        "done_reason": "stop",
+        "total_duration": 917899269,
+        "load_duration": 1233300,
+        "prompt_eval_count": 1391,
+        "prompt_eval_duration": 629167000,
+        "eval_count": 19,
+        "eval_duration": 112312000,
+        "thinking_chars": 0,
+        "response_chars": 63
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc96",
+      "question": "Для чего предназначена категория parport в apps?",
+      "answer": "Категория `parport` в `apps` предназначена для приложений для тестирования parport [1][2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#32",
+        "LinuxCNC_Getting_and_Running_10_pages.md#33",
+        "LinuxCNC_Getting_and_Running_10_pages.md#31",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#35"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5882352941176471,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.9022194329882041,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "apps"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Категория `parport` в `apps` предназначена для приложений для тестирования parport [1][2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:11.945047027Z",
+        "done_reason": "stop",
+        "total_duration": 888239899,
+        "load_duration": 1069414,
+        "prompt_eval_count": 1426,
+        "prompt_eval_duration": 560909000,
+        "eval_count": 26,
+        "eval_duration": 148688000,
+        "thinking_chars": 0,
+        "response_chars": 90
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc40",
+      "question": "Где скачать официальную нативную сборку LinuxCNC для macOS?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#16",
+        "LinuxCNC_Getting_and_Running_10_pages.md#13",
+        "LinuxCNC_Getting_and_Running_10_pages.md#27"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.42857142857142855,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.701090115995612,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "trap",
+        "macOS",
+        "unsupported"
+      ],
+      "answerable": false,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:12.648405149Z",
+        "done_reason": "stop",
+        "total_duration": 686898843,
+        "load_duration": 1083020,
+        "prompt_eval_count": 945,
+        "prompt_eval_duration": 436178000,
+        "eval_count": 15,
+        "eval_duration": 75462000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc85",
+      "question": "Для какого типа управления предназначен gmoccapy?",
+      "answer": "`gmoccapy` предназначен для управления через сенсорный экран (touch screen GUI) [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#30",
+        "LinuxCNC_Getting_and_Running_10_pages.md#32",
+        "LinuxCNC_Getting_and_Running_10_pages.md#35",
+        "LinuxCNC_Getting_and_Running_10_pages.md#31",
+        "LinuxCNC_Getting_and_Running_10_pages.md#33"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5555555555555556,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.9674679260060657,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "sim",
+        "GUI"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "`gmoccapy` предназначен для управления через сенсорный экран (touch screen GUI) [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:13.618030538Z",
+        "done_reason": "stop",
+        "total_duration": 953134989,
+        "load_duration": 1172072,
+        "prompt_eval_count": 1453,
+        "prompt_eval_duration": 656350000,
+        "eval_count": 23,
+        "eval_duration": 131783999,
+        "thinking_chars": 0,
+        "response_chars": 84
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc51",
+      "question": "С какими ядрами доступен Live Image на момент написания документа?",
+      "answer": "Для тестирования и симуляции можно запускать приложение `linuxcnc-uspace` на стандартном ядре (stock kernel) [3].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#3",
+        "LinuxCNC_Getting_and_Running_10_pages.md#7",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#19",
+        "LinuxCNC_Getting_and_Running_10_pages.md#14"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.08695652173913043,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8412065339798573,
+      "chunk_recall_at_k": 0.0,
+      "chunk_hit_rate": 0.0,
+      "chunk_mrr": 0.0,
+      "tags": [
+        "Live",
+        "kernel"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 0.5,
+        "completeness": 0.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для тестирования и симуляции можно запускать приложение `linuxcnc-uspace` на стандартном ядре (stock kernel) [3].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:14.461958493Z",
+        "done_reason": "stop",
+        "total_duration": 827188745,
+        "load_duration": 1088861,
+        "prompt_eval_count": 1069,
+        "prompt_eval_duration": 482504000,
+        "eval_count": 32,
+        "eval_duration": 169074000,
+        "thinking_chars": 0,
+        "response_chars": 113
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc52",
+      "question": "Как Update Manager помогает обновлять LinuxCNC после обычной установки?",
+      "answer": "При обычной установке Update Manager уведомляет о наличии обновлений LinuxCNC при выходе в сеть и позволяет легко выполнить обновление без необходимости обладать знаниями Linux [1]. При этом разрешается обновлять всё, кроме операционной системы [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#17",
+        "LinuxCNC_Getting_and_Running_10_pages.md#25",
+        "LinuxCNC_Getting_and_Running_10_pages.md#16",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#22"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.3333333333333333,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.0442688900220674,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "updates"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "При обычной установке Update Manager уведомляет о наличии обновлений LinuxCNC при выходе в сеть и позволяет легко выполнить обновление без необходимости обладать знаниями Linux [1]. При этом разрешается обновлять всё, кроме операционной системы [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:15.509170101Z",
+        "done_reason": "stop",
+        "total_duration": 1029839798,
+        "load_duration": 999970,
+        "prompt_eval_count": 1142,
+        "prompt_eval_duration": 510955000,
+        "eval_count": 50,
+        "eval_duration": 347127000,
+        "thinking_chars": 0,
+        "response_chars": 249
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc16",
+      "question": "Какая команда dd показана для записи образа LinuxCNC на /dev/sde в Linux?",
+      "answer": "Команда для записи образа на устройство `/dev/sde` в Linux:\n\n```bash\ndd if=linuxcnc_2.9.4-amd64.hybrid.iso of=/dev/sde\n``` [1]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9",
+        "LinuxCNC_Getting_and_Running_10_pages.md#12",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.8421052631578947,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.9483574400073849,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.3.2.3",
+        "Linux",
+        "dd",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Команда для записи образа на устройство `/dev/sde` в Linux:\n\n```bash\ndd if=linuxcnc_2.9.4-amd64.hybrid.iso of=/dev/sde\n``` [1]",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:16.460696727Z",
+        "done_reason": "stop",
+        "total_duration": 933207187,
+        "load_duration": 1082519,
+        "prompt_eval_count": 1123,
+        "prompt_eval_duration": 482082000,
+        "eval_count": 51,
+        "eval_duration": 278019000,
+        "thinking_chars": 0,
+        "response_chars": 126
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc81",
+      "question": "Нужно ли запускать LinuxCNC для элементов категории apps?",
+      "answer": "Элементы категории `apps` обычно являются либо утилитами, которые не требуют запуска LinuxCNC, либо демонстрациями приложений, которые могут использоваться с LinuxCNC [1][5].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#32",
+        "LinuxCNC_Getting_and_Running_10_pages.md#33",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#27",
+        "LinuxCNC_Getting_and_Running_10_pages.md#31"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4666666666666667,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.112883348017931,
+      "chunk_recall_at_k": 0.0,
+      "chunk_hit_rate": 0.0,
+      "chunk_mrr": 0.0,
+      "tags": [
+        "apps"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Элементы категории `apps` обычно являются либо утилитами, которые не требуют запуска LinuxCNC, либо демонстрациями приложений, которые могут использоваться с LinuxCNC [1][5].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:17.576736496Z",
+        "done_reason": "stop",
+        "total_duration": 1097929564,
+        "load_duration": 981434,
+        "prompt_eval_count": 1214,
+        "prompt_eval_duration": 537786000,
+        "eval_count": 38,
+        "eval_duration": 222133000,
+        "thinking_chars": 0,
+        "response_chars": 174
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc13",
+      "question": "Как записать образ LinuxCNC для Raspberry Pi?",
+      "answer": "Образ для Raspberry Pi необходимо записать на SD-карту с помощью приложения [Raspberry Pi Imager App](https://www.raspberrypi.com/software/) [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#8",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4",
+        "LinuxCNC_Getting_and_Running_10_pages.md#26",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5365853658536586,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.875013927987311,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.3.2.1",
+        "Raspberry Pi"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Образ для Raspberry Pi необходимо записать на SD-карту с помощью приложения [Raspberry Pi Imager App](https://www.raspberrypi.com/software/) [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:18.456056022Z",
+        "done_reason": "stop",
+        "total_duration": 861816061,
+        "load_duration": 985982,
+        "prompt_eval_count": 1005,
+        "prompt_eval_duration": 447609000,
+        "eval_count": 39,
+        "eval_duration": 225958000,
+        "thinking_chars": 0,
+        "response_chars": 145
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc49",
+      "question": "По какому слову найти примерные конфигурации с экранными 3D-моделями станков?",
+      "answer": "Для поиска конфигураций с экранными 3D-моделями станков следует искать слово «Vismach» [1][2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#15",
+        "LinuxCNC_Getting_and_Running_10_pages.md#14",
+        "LinuxCNC_Getting_and_Running_10_pages.md#35",
+        "LinuxCNC_Getting_and_Running_10_pages.md#31",
+        "LinuxCNC_Getting_and_Running_10_pages.md#34"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.23529411764705882,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.9462501849920955,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "Live",
+        "simulation"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для поиска конфигураций с экранными 3D-моделями станков следует искать слово «Vismach» [1][2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:19.405612206Z",
+        "done_reason": "stop",
+        "total_duration": 931541573,
+        "load_duration": 1001843,
+        "prompt_eval_count": 1165,
+        "prompt_eval_duration": 533294999,
+        "eval_count": 30,
+        "eval_duration": 165982000,
+        "thinking_chars": 0,
+        "response_chars": 94
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc20",
+      "question": "Как записать ISO LinuxCNC на DVD в Windows через InfraRecorder?",
+      "answer": "Для записи ISO-образа на DVD в Windows через InfraRecorder выполните следующие действия:\n\n1. Скачайте и установите бесплатную программу с открытым исходным кодом InfraRecorder по адресу: <http://infrarecorder.org/> [1].\n2. Вставьте пустой CD в привод и выберите «Do nothing» или «Cancel», если появится диалоговое окно автозапуска [1].\n3. Откройте InfraRecorder, перейдите в меню Actions и выберите Burn image [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#13",
+        "LinuxCNC_Getting_and_Running_10_pages.md#12",
+        "LinuxCNC_Getting_and_Running_10_pages.md#7",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4054054054054054,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.6017644980165642,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.3.2",
+        "DVD",
+        "Windows"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 0.95,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для записи ISO-образа на DVD в Windows через InfraRecorder выполните следующие действия:\n\n1. Скачайте и установите бесплатную программу с открытым исходным кодом InfraRecorder по адресу: <http://infrarecorder.org/> [1].\n2. Вставьте пустой CD в привод и выберите «Do nothing» или «Cancel», если появится диалоговое окно автозапуска [1].\n3. Откройте InfraRecorder, перейдите в меню Actions и выберите Burn image [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:21.011357054Z",
+        "done_reason": "stop",
+        "total_duration": 1586997634,
+        "load_duration": 2237137,
+        "prompt_eval_count": 1236,
+        "prompt_eval_duration": 581259000,
+        "eval_count": 110,
+        "eval_duration": 717868000,
+        "thinking_chars": 0,
+        "response_chars": 414
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc02",
+      "question": "Можно ли тестировать LinuxCNC на обычном ядре и какое приложение для этого используется?",
+      "answer": "Да, для тестирования кода и симуляции можно запускать приложение `linuxcnc-uspace` на обычном (stock) ядре [2][3][4].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#27"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5714285714285715,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8601822189812083,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "1.3",
+        "simulation",
+        "kernel"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Да, для тестирования кода и симуляции можно запускать приложение `linuxcnc-uspace` на обычном (stock) ядре [2][3][4].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:21.876232339Z",
+        "done_reason": "stop",
+        "total_duration": 846311234,
+        "load_duration": 942168,
+        "prompt_eval_count": 1080,
+        "prompt_eval_duration": 468746000,
+        "eval_count": 38,
+        "eval_duration": 204716000,
+        "thinking_chars": 0,
+        "response_chars": 117
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc47",
+      "question": "Встроена ли программа md5sum в Windows и Mac OS X?",
+      "answer": "Windows и Mac OS X не поставляются с программой `md5sum`, однако существуют альтернативы [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#13",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9",
+        "LinuxCNC_Getting_and_Running_10_pages.md#12",
+        "LinuxCNC_Getting_and_Running_10_pages.md#5"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5454545454545454,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.0599301210022531,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "checksum",
+        "Windows",
+        "macOS"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Windows и Mac OS X не поставляются с программой `md5sum`, однако существуют альтернативы [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:22.941507603Z",
+        "done_reason": "stop",
+        "total_duration": 1046204095,
+        "load_duration": 817768,
+        "prompt_eval_count": 1480,
+        "prompt_eval_duration": 619499000,
+        "eval_count": 25,
+        "eval_duration": 184707000,
+        "thinking_chars": 0,
+        "response_chars": 93
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc19",
+      "question": "Какую скорость записи DVD с LinuxCNC рекомендуется выбрать в Linux?",
+      "answer": "Рекомендуется записывать на самой низкой возможной скорости [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#12",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#14",
+        "LinuxCNC_Getting_and_Running_10_pages.md#13",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.125,
+      "must_include_coverage": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.92740986100398,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.3.2",
+        "DVD",
+        "Linux"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Рекомендуется записывать на самой низкой возможной скорости [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:23.874166583Z",
+        "done_reason": "stop",
+        "total_duration": 913405058,
+        "load_duration": 1019788,
+        "prompt_eval_count": 1380,
+        "prompt_eval_duration": 578996000,
+        "eval_count": 15,
+        "eval_duration": 112282000,
+        "thinking_chars": 0,
+        "response_chars": 64
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc100",
+      "question": "Как создать значок конфигурации на рабочем столе Ubuntu?",
+      "answer": "Для создания значка конфигурации на рабочем столе Ubuntu выполните следующие действия:\n\n1. Выберите нужную конфигурацию в Configuration Selector [1].\n2. Выберите «Create Desktop Shortcut» [1].\n3. Нажмите «OK» [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#33",
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#31",
+        "LinuxCNC_Getting_and_Running_10_pages.md#36",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.25,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.2723171999969054,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "Configuration Selector",
+        "Ubuntu"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для создания значка конфигурации на рабочем столе Ubuntu выполните следующие действия:\n\n1. Выберите нужную конфигурацию в Configuration Selector [1].\n2. Выберите «Create Desktop Shortcut» [1].\n3. Нажмите «OK» [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:25.151134306Z",
+        "done_reason": "stop",
+        "total_duration": 1258313489,
+        "load_duration": 987125,
+        "prompt_eval_count": 1633,
+        "prompt_eval_duration": 703452000,
+        "eval_count": 56,
+        "eval_duration": 320158000,
+        "thinking_chars": 0,
+        "response_chars": 213
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc33",
+      "question": "Как запустить LinuxCNC после установки?",
+      "answer": "После установки LinuxCNC можно запустить следующими способами:\n1. Выполнить команду `linuxcnc` в терминале [1].\n2. Выбрать программу в меню Applications → CNC [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#27",
+        "LinuxCNC_Getting_and_Running_10_pages.md#16",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#3"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5333333333333333,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8017594470002223,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.4.1",
+        "startup"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "После установки LinuxCNC можно запустить следующими способами:\n1. Выполнить команду `linuxcnc` в терминале [1].\n2. Выбрать программу в меню Applications → CNC [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:25.958701079Z",
+        "done_reason": "stop",
+        "total_duration": 788182940,
+        "load_duration": 1076357,
+        "prompt_eval_count": 768,
+        "prompt_eval_duration": 327636000,
+        "eval_count": 44,
+        "eval_duration": 238571000,
+        "thinking_chars": 0,
+        "response_chars": 163
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc24",
+      "question": "Какой пункт загрузки запускает графическую установку LinuxCNC с Live CD?",
+      "answer": "Для установки LinuxCNC из Live CD необходимо выбрать Install (Graphical) при загрузке [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#16",
+        "LinuxCNC_Getting_and_Running_10_pages.md#18",
+        "LinuxCNC_Getting_and_Running_10_pages.md#3",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#7"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.8000000000000002,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.6729208710021339,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.3.4",
+        "installation"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для установки LinuxCNC из Live CD необходимо выбрать Install (Graphical) при загрузке [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:26.637956022Z",
+        "done_reason": "stop",
+        "total_duration": 658335538,
+        "load_duration": 956316,
+        "prompt_eval_count": 764,
+        "prompt_eval_duration": 326659000,
+        "eval_count": 21,
+        "eval_duration": 148559000,
+        "thinking_chars": 0,
+        "response_chars": 90
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc46",
+      "question": "Как работает zsync в Windows и где взять эту версию?",
+      "answer": "В Windows существует порт `zsync`, который работает как консольное приложение [1]. Его можно скачать по адресу <https://www.assembla.com/spaces/zsync-windows/documents> [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#5",
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9",
+        "LinuxCNC_Getting_and_Running_10_pages.md#13",
+        "LinuxCNC_Getting_and_Running_10_pages.md#3"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5517241379310346,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.0868170110043138,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "zsync",
+        "Windows"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В Windows существует порт `zsync`, который работает как консольное приложение [1]. Его можно скачать по адресу <https://www.assembla.com/spaces/zsync-windows/documents> [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:27.730154978Z",
+        "done_reason": "stop",
+        "total_duration": 1072749376,
+        "load_duration": 978308,
+        "prompt_eval_count": 1324,
+        "prompt_eval_duration": 570258000,
+        "eval_count": 45,
+        "eval_duration": 313363000,
+        "thinking_chars": 0,
+        "response_chars": 173
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc83",
+      "question": "Вокруг чего организованы наиболее полезные для новичков конфигурации sim?",
+      "answer": "Конфигурации `sim` часто являются наиболее полезной отправной точкой для новых пользователей и организованы вокруг поддерживаемых графических интерфейсов (GUIs) [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#35",
+        "LinuxCNC_Getting_and_Running_10_pages.md#30",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#15",
+        "LinuxCNC_Getting_and_Running_10_pages.md#14"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5714285714285714,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.1401680559793022,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "sim",
+        "GUI"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Конфигурации `sim` часто являются наиболее полезной отправной точкой для новых пользователей и организованы вокруг поддерживаемых графических интерфейсов (GUIs) [2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:28.876083981Z",
+        "done_reason": "stop",
+        "total_duration": 1126098488,
+        "load_duration": 1092778,
+        "prompt_eval_count": 1323,
+        "prompt_eval_duration": 573438000,
+        "eval_count": 37,
+        "eval_duration": 223636000,
+        "thinking_chars": 0,
+        "response_chars": 165
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc27",
+      "question": "Какие пакет и ядро указаны для Debian Bookworm на amd64 и arm64 и для чего они обычно применяются?",
+      "answer": "Для Debian Bookworm на архитектурах amd64 и arm64 указаны следующие данные:\n\n*   **Ядро:** preempt-rt [1].\n*   **Пакет:** linuxcnc-uspace [1].\n*   **Типичное использование:** управление машиной и симуляция (machine control & simulation) [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#22",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#24"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.7999999999999999,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.3598924249818083,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.3.7",
+        "Debian",
+        "table"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для Debian Bookworm на архитектурах amd64 и arm64 указаны следующие данные:\n\n*   **Ядро:** preempt-rt [1].\n*   **Пакет:** linuxcnc-uspace [1].\n*   **Типичное использование:** управление машиной и симуляция (machine control & simulation) [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:30.242520823Z",
+        "done_reason": "stop",
+        "total_duration": 1344144978,
+        "load_duration": 1147484,
+        "prompt_eval_count": 1524,
+        "prompt_eval_duration": 660077000,
+        "eval_count": 75,
+        "eval_duration": 451202000,
+        "thinking_chars": 0,
+        "response_chars": 241
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc86",
+      "question": "Что демонстрирует pyvcp_demo?",
+      "answer": "`pyvcp_demo` — это Python Virtual Control Panel [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#30",
+        "LinuxCNC_Getting_and_Running_10_pages.md#32",
+        "LinuxCNC_Getting_and_Running_10_pages.md#33",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#35"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.7692307692307692,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.83741894501145,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "sim",
+        "GUI"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "`pyvcp_demo` — это Python Virtual Control Panel [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:31.083158679Z",
+        "done_reason": "stop",
+        "total_duration": 825104513,
+        "load_duration": 909044,
+        "prompt_eval_count": 1280,
+        "prompt_eval_duration": 532732000,
+        "eval_count": 17,
+        "eval_duration": 112883000,
+        "thinking_chars": 0,
+        "response_chars": 52
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc74",
+      "question": "Какую команду выполнить для удаления документации uspace перед установкой RTAI?",
+      "answer": "Для удаления документации uspace перед установкой RTAI необходимо выполнить команду:\n\n`sudo apt-get purge linuxcnc-doc*` [1]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#25",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6666666666666666,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.0892971869907342,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "RTAI",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для удаления документации uspace перед установкой RTAI необходимо выполнить команду:\n\n`sudo apt-get purge linuxcnc-doc*` [1]",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:32.178914028Z",
+        "done_reason": "stop",
+        "total_duration": 1074921036,
+        "load_duration": 956536,
+        "prompt_eval_count": 1438,
+        "prompt_eval_duration": 608345000,
+        "eval_count": 33,
+        "eval_duration": 239316000,
+        "thinking_chars": 0,
+        "response_chars": 124
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc99",
+      "question": "Как запустить выбранную конфигурацию в Configuration Selector?",
+      "answer": "Для запуска выбранной конфигурации в Configuration Selector необходимо выполнить следующие действия:\n\n1. Дважды щелкнуть по конфигурации или нажать кнопку OK [2].\n2. Также можно выбрать «Create Desktop Shortcut» и нажать OK, чтобы добавить иконку на рабочий стол Ubuntu для прямого запуска конфигурации без отображения экрана Configuration Selector [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#28",
+        "LinuxCNC_Getting_and_Running_10_pages.md#33",
+        "LinuxCNC_Getting_and_Running_10_pages.md#36",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#37"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.26666666666666666,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.3472755599941593,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "Configuration Selector"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для запуска выбранной конфигурации в Configuration Selector необходимо выполнить следующие действия:\n\n1. Дважды щелкнуть по конфигурации или нажать кнопку OK [2].\n2. Также можно выбрать «Create Desktop Shortcut» и нажать OK, чтобы добавить иконку на рабочий стол Ubuntu для прямого запуска конфигурации без отображения экрана Configuration Selector [2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:33.533126101Z",
+        "done_reason": "stop",
+        "total_duration": 1333081351,
+        "load_duration": 968700,
+        "prompt_eval_count": 1284,
+        "prompt_eval_duration": 537701000,
+        "eval_count": 74,
+        "eval_duration": 516188999,
+        "thinking_chars": 0,
+        "response_chars": 353
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc08",
+      "question": "Как установить zsync в Linux через терминал?",
+      "answer": "Для установки `zsync` в Linux через терминал необходимо выполнить следующую команду:\n\n```bash\nsudo apt-get install zsync\n``` [1]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#5",
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5333333333333333,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.1719943179923575,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.3.1.2",
+        "zsync",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 0.85,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для установки `zsync` в Linux через терминал необходимо выполнить следующую команду:\n\n```bash\nsudo apt-get install zsync\n``` [1]",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:34.712846127Z",
+        "done_reason": "stop",
+        "total_duration": 1158030795,
+        "load_duration": 1084202,
+        "prompt_eval_count": 1466,
+        "prompt_eval_duration": 650972000,
+        "eval_count": 34,
+        "eval_duration": 190320000,
+        "thinking_chars": 0,
+        "response_chars": 128
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc68",
+      "question": "Можно ли сохранить обычное и RT-ядра одновременно?",
+      "answer": "Да, вы можете сохранить оба ядра, но в этом случае потребуются изменения в конфигурации загрузчика Grub, которые выходят за рамки данного документа [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#24",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.38709677419354843,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.062288912013173,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "Preempt-RT",
+        "Grub"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Да, вы можете сохранить оба ядра, но в этом случае потребуются изменения в конфигурации загрузчика Grub, которые выходят за рамки данного документа [2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:35.782817914Z",
+        "done_reason": "stop",
+        "total_duration": 1049494284,
+        "load_duration": 1111204,
+        "prompt_eval_count": 1417,
+        "prompt_eval_duration": 594569000,
+        "eval_count": 35,
+        "eval_duration": 276213000,
+        "thinking_chars": 0,
+        "response_chars": 152
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc56",
+      "question": "Какие ядро и пакет указаны для Debian Bullseye amd64 с поддержкой симуляции?",
+      "answer": "Для Debian Bullseye amd64 с поддержкой симуляции указаны следующие данные:\n*   Ядро: preempt-rt [1]\n*   Пакет: linuxcnc-uspace [1]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#22",
+        "LinuxCNC_Getting_and_Running_10_pages.md#24"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6666666666666666,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.2649898609961383,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "Debian",
+        "table"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для Debian Bullseye amd64 с поддержкой симуляции указаны следующие данные:\n*   Ядро: preempt-rt [1]\n*   Пакет: linuxcnc-uspace [1]",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:37.051709755Z",
+        "done_reason": "stop",
+        "total_duration": 1252881017,
+        "load_duration": 644774,
+        "prompt_eval_count": 1518,
+        "prompt_eval_duration": 673082000,
+        "eval_count": 46,
+        "eval_duration": 267094000,
+        "thinking_chars": 0,
+        "response_chars": 130
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc43",
+      "question": "Какая контрольная сумма MD5 указана для образа amd64?",
+      "answer": "Контрольная сумма MD5 для образа amd64 составляет 1815aceaac0e786174aa34d61846e79 [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.0734752969874535,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "checksum",
+        "amd64"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 0.0,
+        "completeness": 1.0,
+        "unsupported_claims": [
+          "Контрольная сумма MD5 для образа amd64 составляет 1815aceaac0e786174aa34d61846e79"
+        ],
+        "parsed": true
+      },
+      "raw_answer": "Контрольная сумма MD5 для образа amd64 составляет 1815aceaac0e786174aa34d61846e79 [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:38.133024098Z",
+        "done_reason": "stop",
+        "total_duration": 1060632346,
+        "load_duration": 1011753,
+        "prompt_eval_count": 1530,
+        "prompt_eval_duration": 648374000,
+        "eval_count": 43,
+        "eval_duration": 233754000,
+        "thinking_chars": 0,
+        "response_chars": 86
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc79",
+      "question": "По какому признаку организованы конфигурации by_interface?",
+      "answer": "Конфигурации `by_interface` организованы вокруг общих поддерживаемых интерфейсов, таких как: [1]\n\n- `generalmechatronics`\n- `mesa`\n- `parport`\n- `pico`\n- `pluto`\n- `servotogo`\n- `vigilant`\n- `vitalsystems`",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#31",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#34",
+        "LinuxCNC_Getting_and_Running_10_pages.md#35",
+        "LinuxCNC_Getting_and_Running_10_pages.md#30"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.2608695652173913,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.1823268859880045,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "configuration"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 0.5,
+        "completeness": 0.2,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Конфигурации `by_interface` организованы вокруг общих поддерживаемых интерфейсов, таких как: [1]\n\n- `generalmechatronics`\n- `mesa`\n- `parport`\n- `pico`\n- `pluto`\n- `servotogo`\n- `vigilant`\n- `vitalsystems`",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:39.323520438Z",
+        "done_reason": "stop",
+        "total_duration": 1167902283,
+        "load_duration": 1107768,
+        "prompt_eval_count": 1293,
+        "prompt_eval_duration": 541848000,
+        "eval_count": 78,
+        "eval_duration": 394589000,
+        "thinking_chars": 0,
+        "response_chars": 205
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc63",
+      "question": "Какими двумя командами обновить пакеты Debian перед настройкой LinuxCNC?",
+      "answer": "Для обновления пакетов Debian до последней версии необходимо выполнить следующие команды в терминале:\n\n1. `sudo apt-get update` [2]\n2. `sudo apt-get dist-upgrade` [2]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#22",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#25",
+        "LinuxCNC_Getting_and_Running_10_pages.md#24"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5625,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.3071641009883024,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "Debian",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для обновления пакетов Debian до последней версии необходимо выполнить следующие команды в терминале:\n\n1. `sudo apt-get update` [2]\n2. `sudo apt-get dist-upgrade` [2]",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:40.639168168Z",
+        "done_reason": "stop",
+        "total_duration": 1292600899,
+        "load_duration": 1009458,
+        "prompt_eval_count": 1574,
+        "prompt_eval_duration": 710941000,
+        "eval_count": 46,
+        "eval_duration": 263903000,
+        "thinking_chars": 0,
+        "response_chars": 166
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc59",
+      "question": "Какая строка apt-репозитория указана для RTAI в Debian Bookworm?",
+      "answer": "Строка apt-репозитория для RTAI в Debian Bookworm: `deb http://linuxcnc.org bookworm base` [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#25",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#22"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.9600000000000001,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.084904240007745,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "RTAI",
+        "repository"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Строка apt-репозитория для RTAI в Debian Bookworm: `deb http://linuxcnc.org bookworm base` [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:41.732727409Z",
+        "done_reason": "stop",
+        "total_duration": 1070195719,
+        "load_duration": 1002204,
+        "prompt_eval_count": 1508,
+        "prompt_eval_duration": 616741000,
+        "eval_count": 32,
+        "eval_duration": 192146000,
+        "thinking_chars": 0,
+        "response_chars": 95
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc109",
+      "question": "Какая версия LinuxCNC предназначена для 32-разрядной Windows?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4615384615384615,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.895606512989616,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "trap",
+        "Windows"
+      ],
+      "answerable": false,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:42.637637975Z",
+        "done_reason": "stop",
+        "total_duration": 881676585,
+        "load_duration": 958790,
+        "prompt_eval_count": 1337,
+        "prompt_eval_duration": 551433000,
+        "eval_count": 15,
+        "eval_duration": 77418000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc31",
+      "question": "Какие изменения пакетов и какое ядро указаны для экспериментальной установки RTAI в Debian Bookworm?",
+      "answer": "Для экспериментальной установки RTAI в Debian Bookworm указаны следующие сведения:\n\n1. **Ядро**: `5.4.258-rtai` [2].\n2. **Изменения пакетов**:\n   - Удалить существующую версию uspace: `sudo apt-get purge linuxcnc-uspace` и `sudo apt-get purge linuxcnc-doc*` [2].\n   - Установить новое ядро RTAI, сам RTAI и версию LinuxCNC для RTAI: `sudo apt-get install linuxcnc` [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#25",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#24"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6516853932584269,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.6176149640232325,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "1.3.7.2",
+        "RTAI",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 0.95,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для экспериментальной установки RTAI в Debian Bookworm указаны следующие сведения:\n\n1. **Ядро**: `5.4.258-rtai` [2].\n2. **Изменения пакетов**:\n   - Удалить существующую версию uspace: `sudo apt-get purge linuxcnc-uspace` и `sudo apt-get purge linuxcnc-doc*` [2].\n   - Установить новое ядро RTAI, сам RTAI и версию LinuxCNC для RTAI: `sudo apt-get install linuxcnc` [2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:44.264495513Z",
+        "done_reason": "stop",
+        "total_duration": 1602986496,
+        "load_duration": 1014147,
+        "prompt_eval_count": 1511,
+        "prompt_eval_duration": 599019000,
+        "eval_count": 126,
+        "eval_duration": 750871000,
+        "thinking_chars": 0,
+        "response_chars": 369
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc70",
+      "question": "Как запустить linuxcnc-install.sh после назначения права исполнения?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#16",
+        "LinuxCNC_Getting_and_Running_10_pages.md#18",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#22",
+        "LinuxCNC_Getting_and_Running_10_pages.md#19"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 0.7427993589953985,
+      "chunk_recall_at_k": 0.0,
+      "chunk_hit_rate": 0.0,
+      "chunk_mrr": 0.0,
+      "tags": [
+        "Debian",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:45.017306159Z",
+        "done_reason": "stop",
+        "total_duration": 728777742,
+        "load_duration": 1012794,
+        "prompt_eval_count": 1077,
+        "prompt_eval_duration": 476871000,
+        "eval_count": 15,
+        "eval_duration": 76788000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc101",
+      "question": "Какой максимальный ход оси X указан для LinuxCNC?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#27",
+        "LinuxCNC_Getting_and_Running_10_pages.md#15",
+        "LinuxCNC_Getting_and_Running_10_pages.md#14"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.783766687993193,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "trap",
+        "specification"
+      ],
+      "answerable": false,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:45.811338917Z",
+        "done_reason": "stop",
+        "total_duration": 770074147,
+        "load_duration": 987856,
+        "prompt_eval_count": 1004,
+        "prompt_eval_duration": 461150000,
+        "eval_count": 15,
+        "eval_duration": 75402000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc62",
+      "question": "Как выбрать другое окружение рабочего стола вместо Gnome при установке Debian?",
+      "answer": "После записи ISO-образа и загрузки системы, если вы не хотите использовать рабочий стол Gnome, необходимо выбрать «Advanced Options» > «Alternative desktop environments» и выбрать подходящее окружение [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#22",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#19"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4117647058823529,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.199797065986786,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "Debian",
+        "installation"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "После записи ISO-образа и загрузки системы, если вы не хотите использовать рабочий стол Gnome, необходимо выбрать «Advanced Options» > «Alternative desktop environments» и выбрать подходящее окружение [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:47.02048892Z",
+        "done_reason": "stop",
+        "total_duration": 1186098924,
+        "load_duration": 1012594,
+        "prompt_eval_count": 1439,
+        "prompt_eval_duration": 606844000,
+        "eval_count": 42,
+        "eval_duration": 349288000,
+        "thinking_chars": 0,
+        "response_chars": 205
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc77",
+      "question": "Какие две основные группы конфигураций предлагает Configuration Selector?",
+      "answer": "Configuration Selector предлагает следующие две основные группы конфигураций:\n1. **My Configurations** — пользовательские конфигурации, расположенные в `linuxcnc/configs` в домашнем каталоге [3].\n2. **Sample Configurations** — примерные конфигурации, которые при выборе копируются в `linuxcnc/configs` [3][4].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#28",
+        "LinuxCNC_Getting_and_Running_10_pages.md#36",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#33",
+        "LinuxCNC_Getting_and_Running_10_pages.md#37"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.2285714285714286,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.2756365350214764,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "Configuration Selector"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Configuration Selector предлагает следующие две основные группы конфигураций:\n1. **My Configurations** — пользовательские конфигурации, расположенные в `linuxcnc/configs` в домашнем каталоге [3].\n2. **Sample Configurations** — примерные конфигурации, которые при выборе копируются в `linuxcnc/configs` [3][4].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:48.306191629Z",
+        "done_reason": "stop",
+        "total_duration": 1261397710,
+        "load_duration": 985752,
+        "prompt_eval_count": 1283,
+        "prompt_eval_duration": 540416000,
+        "eval_count": 72,
+        "eval_duration": 411311000,
+        "thinking_chars": 0,
+        "response_chars": 309
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc103",
+      "question": "Какой размер оперативной памяти обязателен для всех конфигураций sim?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#35",
+        "LinuxCNC_Getting_and_Running_10_pages.md#30",
+        "LinuxCNC_Getting_and_Running_10_pages.md#15",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#14"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8443879229889717,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "trap",
+        "hardware"
+      ],
+      "answerable": false,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:49.161187059Z",
+        "done_reason": "stop",
+        "total_duration": 830377398,
+        "load_duration": 1018605,
+        "prompt_eval_count": 1321,
+        "prompt_eval_duration": 557513000,
+        "eval_count": 15,
+        "eval_duration": 94392000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc37",
+      "question": "Каков URL официального нативного установщика LinuxCNC для Windows 11?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#4",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#16",
+        "LinuxCNC_Getting_and_Running_10_pages.md#5",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8020094190142117,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "trap",
+        "Windows",
+        "unsupported"
+      ],
+      "answerable": false,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:49.973760283Z",
+        "done_reason": "stop",
+        "total_duration": 787970721,
+        "load_duration": 931408,
+        "prompt_eval_count": 984,
+        "prompt_eval_duration": 445533000,
+        "eval_count": 15,
+        "eval_duration": 75448000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc73",
+      "question": "Какую команду выполнить для обновления списка пакетов linuxcnc.org при установке RTAI?",
+      "answer": "Для обновления списка пакетов linuxcnc.org необходимо выполнить команду:\n\n```bash\nsudo apt-get update\n``` [2]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#25",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6923076923076924,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.0709098969819024,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "RTAI",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Для обновления списка пакетов linuxcnc.org необходимо выполнить команду:\n\n```bash\nsudo apt-get update\n``` [2]",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:51.051657142Z",
+        "done_reason": "stop",
+        "total_duration": 1056558565,
+        "load_duration": 1077960,
+        "prompt_eval_count": 1410,
+        "prompt_eval_duration": 574831000,
+        "eval_count": 28,
+        "eval_duration": 186890000,
+        "thinking_chars": 0,
+        "response_chars": 109
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc90",
+      "question": "Есть ли tormach среди примеров by_machine?",
+      "answer": "Да, `tormach` входит в список конфигураций, организованных по принципу `by_machine` [1][2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#31",
+        "LinuxCNC_Getting_and_Running_10_pages.md#32",
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#15",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.9055229179793969,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "by_machine"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Да, `tormach` входит в список конфигураций, организованных по принципу `by_machine` [1][2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:51.968468993Z",
+        "done_reason": "stop",
+        "total_duration": 891468338,
+        "load_duration": 988668,
+        "prompt_eval_count": 1312,
+        "prompt_eval_duration": 546790000,
+        "eval_count": 29,
+        "eval_duration": 169226000,
+        "thinking_chars": 0,
+        "response_chars": 91
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc09",
+      "question": "Нужно ли проверять контрольную сумму после zsync и какими командами проверить обычную загрузку?",
+      "answer": "Проверка контрольной суммы не требуется, если вы использовали `zsync` [2].\n\nДля проверки контрольной суммы при обычной загрузке используйте следующие команды:\n1. `md5sum linuxcnc-2.9.4-amd64.iso` [2]\n2. `sha256sum linuxcnc-2.9.4-amd64.iso` [2]",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#5",
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#18",
+        "LinuxCNC_Getting_and_Running_10_pages.md#10",
+        "LinuxCNC_Getting_and_Running_10_pages.md#11"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.625,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.3272056730056647,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "1.3.1.3",
+        "checksum",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Проверка контрольной суммы не требуется, если вы использовали `zsync` [2].\n\nДля проверки контрольной суммы при обычной загрузке используйте следующие команды:\n1. `md5sum linuxcnc-2.9.4-amd64.iso` [2]\n2. `sha256sum linuxcnc-2.9.4-amd64.iso` [2]",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:53.301477503Z",
+        "done_reason": "stop",
+        "total_duration": 1312108041,
+        "load_duration": 594938,
+        "prompt_eval_count": 1411,
+        "prompt_eval_duration": 593816000,
+        "eval_count": 87,
+        "eval_duration": 484240000,
+        "thinking_chars": 0,
+        "response_chars": 243
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc108",
+      "question": "Какой сервер Discord официально назначен для установки LinuxCNC?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4",
+        "LinuxCNC_Getting_and_Running_10_pages.md#27"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4615384615384615,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8078888040035963,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "trap",
+        "support"
+      ],
+      "answerable": false,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:54.121208597Z",
+        "done_reason": "stop",
+        "total_duration": 795676208,
+        "load_duration": 949933,
+        "prompt_eval_count": 1040,
+        "prompt_eval_duration": 470667000,
+        "eval_count": 15,
+        "eval_duration": 76257000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc34",
+      "question": "Где хранятся пользовательские конфигурации и что происходит с выбранной примерной конфигурацией?",
+      "answer": "Пользовательские конфигурации хранятся в директории `linuxcnc/configs` в домашнем каталоге пользователя [1][3].\n\nПри выборе примерной конфигурации (Sample Configuration) происходит следующее:\n1. Она автоматически копируется в директорию `~/linuxcnc/configs` [2].\n2. После копирования конфигурация отображается в разделе «My Configurations» при следующем запуске Configuration Selector [1][2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#33",
+        "LinuxCNC_Getting_and_Running_10_pages.md#36",
+        "LinuxCNC_Getting_and_Running_10_pages.md#37",
+        "LinuxCNC_Getting_and_Running_10_pages.md#28"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.6060606060606061,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.3048836399975698,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.4.2",
+        "Configuration Selector"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Пользовательские конфигурации хранятся в директории `linuxcnc/configs` в домашнем каталоге пользователя [1][3].\n\nПри выборе примерной конфигурации (Sample Configuration) происходит следующее:\n1. Она автоматически копируется в директорию `~/linuxcnc/configs` [2].\n2. После копирования конфигурация отображается в разделе «My Configurations» при следующем запуске Configuration Selector [1][2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:55.437491935Z",
+        "done_reason": "stop",
+        "total_duration": 1290945456,
+        "load_duration": 1179907,
+        "prompt_eval_count": 1292,
+        "prompt_eval_duration": 545316000,
+        "eval_count": 94,
+        "eval_duration": 522768000,
+        "thinking_chars": 0,
+        "response_chars": 392
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc11",
+      "question": "Какая контрольная сумма MD5 указана для образа arm64 Raspberry Pi?",
+      "answer": "Контрольная сумма MD5 для образа arm64 (Pi) составляет 4547e8a72433efb033f0a5cf166a5cd2 [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#8",
+        "LinuxCNC_Getting_and_Running_10_pages.md#4",
+        "LinuxCNC_Getting_and_Running_10_pages.md#26",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.7777777777777778,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.0651651519874576,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "1.3.1.3",
+        "checksum",
+        "arm64"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Контрольная сумма MD5 для образа arm64 (Pi) составляет 4547e8a72433efb033f0a5cf166a5cd2 [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:56.515454891Z",
+        "done_reason": "stop",
+        "total_duration": 1052723124,
+        "load_duration": 1065967,
+        "prompt_eval_count": 1338,
+        "prompt_eval_duration": 562458000,
+        "eval_count": 49,
+        "eval_duration": 262515000,
+        "thinking_chars": 0,
+        "response_chars": 92
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc105",
+      "question": "Какой пароль root по умолчанию задан в Live-образе LinuxCNC для входа в систему?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#18",
+        "LinuxCNC_Getting_and_Running_10_pages.md#14",
+        "LinuxCNC_Getting_and_Running_10_pages.md#3",
+        "LinuxCNC_Getting_and_Running_10_pages.md#16"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4615384615384615,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.743731967988424,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "trap",
+        "password"
+      ],
+      "answerable": false,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:57.271712308Z",
+        "done_reason": "stop",
+        "total_duration": 730930366,
+        "load_duration": 1226677,
+        "prompt_eval_count": 914,
+        "prompt_eval_duration": 417309000,
+        "eval_count": 15,
+        "eval_duration": 75637000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc80",
+      "question": "По какому признаку организованы конфигурации by_machine?",
+      "answer": "Конфигурации `by_machine` организованы вокруг полных известных систем [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#29",
+        "LinuxCNC_Getting_and_Running_10_pages.md#31",
+        "LinuxCNC_Getting_and_Running_10_pages.md#34",
+        "LinuxCNC_Getting_and_Running_10_pages.md#35",
+        "LinuxCNC_Getting_and_Running_10_pages.md#30"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.4615384615384615,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.030422562995227,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "configuration"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Конфигурации `by_machine` организованы вокруг полных известных систем [2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:58.314575767Z",
+        "done_reason": "stop",
+        "total_duration": 1018172445,
+        "load_duration": 1025268,
+        "prompt_eval_count": 1293,
+        "prompt_eval_duration": 557897000,
+        "eval_count": 20,
+        "eval_duration": 165568000,
+        "thinking_chars": 0,
+        "response_chars": 74
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc48",
+      "question": "Можно ли в Live-сеансе менять большинство системных настроек?",
+      "answer": "Нет, в Live-сеансе нельзя изменять большинство системных настроек [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#14",
+        "LinuxCNC_Getting_and_Running_10_pages.md#19",
+        "LinuxCNC_Getting_and_Running_10_pages.md#18",
+        "LinuxCNC_Getting_and_Running_10_pages.md#3",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.9333333333333333,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8114713469985873,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "Live",
+        "limitations"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Нет, в Live-сеансе нельзя изменять большинство системных настроек [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:44:59.138880057Z",
+        "done_reason": "stop",
+        "total_duration": 799374164,
+        "load_duration": 927930,
+        "prompt_eval_count": 1045,
+        "prompt_eval_duration": 473729000,
+        "eval_count": 20,
+        "eval_duration": 147676000,
+        "thinking_chars": 0,
+        "response_chars": 70
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc44",
+      "question": "Какая контрольная сумма SHA-256 указана для образа arm64?",
+      "answer": "Контрольная сумма SHA-256 для образа arm64 составляет: ff3ba9b8dfb93baf1e2232746655f8521a606bc0fab91bffc04ba74cc3be6bf0 [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#6",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9",
+        "LinuxCNC_Getting_and_Running_10_pages.md#8",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.7142857142857143,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.2670364010264166,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "checksum",
+        "arm64"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Контрольная сумма SHA-256 для образа arm64 составляет: ff3ba9b8dfb93baf1e2232746655f8521a606bc0fab91bffc04ba74cc3be6bf0 [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:45:00.418679164Z",
+        "done_reason": "stop",
+        "total_duration": 1254647676,
+        "load_duration": 1033775,
+        "prompt_eval_count": 1245,
+        "prompt_eval_duration": 548140000,
+        "eval_count": 71,
+        "eval_duration": 395265000,
+        "thinking_chars": 0,
+        "response_chars": 124
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc54",
+      "question": "Для каких пользователей предназначены альтернативные методы установки?",
+      "answer": "Альтернативные методы установки предназначены для опытных пользователей, знакомых с администрированием системы Debian (поиск установочных образов, манипулирование источниками apt, изменение версий ядра и т.д.) [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#19",
+        "LinuxCNC_Getting_and_Running_10_pages.md#9",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#3"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.3870967741935484,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.970036192011321,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "alternate installation"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Альтернативные методы установки предназначены для опытных пользователей, знакомых с администрированием системы Debian (поиск установочных образов, манипулирование источниками apt, изменение версий ядра и т.д.) [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:45:01.40244027Z",
+        "done_reason": "stop",
+        "total_duration": 956384339,
+        "load_duration": 1029817,
+        "prompt_eval_count": 1057,
+        "prompt_eval_duration": 475217000,
+        "eval_count": 51,
+        "eval_duration": 296142000,
+        "thinking_chars": 0,
+        "response_chars": 214
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc57",
+      "question": "На каких архитектурах указана установка Debian Buster с preempt-rt?",
+      "answer": "Установка Debian Buster с preempt-rt указана для архитектур amd64 и arm64 [1].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#23",
+        "LinuxCNC_Getting_and_Running_10_pages.md#21",
+        "LinuxCNC_Getting_and_Running_10_pages.md#22",
+        "LinuxCNC_Getting_and_Running_10_pages.md#24"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.7058823529411764,
+      "must_include_coverage": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 1.1319318349997047,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 1.0,
+      "tags": [
+        "Debian",
+        "table"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Установка Debian Buster с preempt-rt указана для архитектур amd64 и arm64 [1].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:45:02.548405142Z",
+        "done_reason": "stop",
+        "total_duration": 1119241968,
+        "load_duration": 968969,
+        "prompt_eval_count": 1512,
+        "prompt_eval_duration": 665990000,
+        "eval_count": 24,
+        "eval_duration": 150886000,
+        "thinking_chars": 0,
+        "response_chars": 78
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc104",
+      "question": "Какой лицензионный ключ нужен для активации LinuxCNC?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#27",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#16",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.5,
+      "must_include_coverage": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.6754494799824897,
+      "chunk_recall_at_k": null,
+      "chunk_hit_rate": null,
+      "chunk_mrr": null,
+      "tags": [
+        "trap",
+        "license"
+      ],
+      "answerable": false,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:45:03.237599505Z",
+        "done_reason": "stop",
+        "total_duration": 663302673,
+        "load_duration": 917581,
+        "prompt_eval_count": 894,
+        "prompt_eval_duration": 410758000,
+        "eval_count": 15,
+        "eval_duration": 75458000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc69",
+      "question": "Как сделать загруженный linuxcnc-install.sh исполняемым?",
+      "answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "refused": true,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#16",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2",
+        "LinuxCNC_Getting_and_Running_10_pages.md#3",
+        "LinuxCNC_Getting_and_Running_10_pages.md#18",
+        "LinuxCNC_Getting_and_Running_10_pages.md#19"
+      ],
+      "cited_docs": [],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.0,
+      "must_include_coverage": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "refusal_correct": false,
+      "latency_s": 0.7142842950124759,
+      "chunk_recall_at_k": 0.0,
+      "chunk_hit_rate": 0.0,
+      "chunk_mrr": 0.0,
+      "tags": [
+        "Debian",
+        "command"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "В предоставленной документации нет информации для ответа на этот вопрос.",
+      "raw_refused": true,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:45:03.965856212Z",
+        "done_reason": "stop",
+        "total_duration": 701826057,
+        "load_duration": 1080205,
+        "prompt_eval_count": 863,
+        "prompt_eval_duration": 382108000,
+        "eval_count": 15,
+        "eval_duration": 75140000,
+        "thinking_chars": 0,
+        "response_chars": 72
+      },
+      "verification_metrics": {}
+    },
+    {
+      "sample_id": "lc58",
+      "question": "Для чего предназначена строка Any/Any/Stock/linuxcnc-uspace в таблице?",
+      "answer": "Строка Any/Any/Stock/linuxcnc-uspace в таблице предназначена для использования только в целях симуляции (simulation ONLY) [2].",
+      "refused": false,
+      "retrieved_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "retrieved_chunks": [
+        "LinuxCNC_Getting_and_Running_10_pages.md#35",
+        "LinuxCNC_Getting_and_Running_10_pages.md#20",
+        "LinuxCNC_Getting_and_Running_10_pages.md#1",
+        "LinuxCNC_Getting_and_Running_10_pages.md#0",
+        "LinuxCNC_Getting_and_Running_10_pages.md#2"
+      ],
+      "cited_docs": [
+        "LinuxCNC_Getting_and_Running_10_pages.md"
+      ],
+      "recall_at_k": 1.0,
+      "hit_rate": 1.0,
+      "mrr": 1.0,
+      "token_f1": 0.8333333333333333,
+      "must_include_coverage": 0.5,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "refusal_correct": true,
+      "latency_s": 0.8471058580034878,
+      "chunk_recall_at_k": 1.0,
+      "chunk_hit_rate": 1.0,
+      "chunk_mrr": 0.5,
+      "tags": [
+        "kernel",
+        "simulation"
+      ],
+      "answerable": true,
+      "judge": {
+        "faithfulness": 1.0,
+        "completeness": 1.0,
+        "unsupported_claims": [],
+        "parsed": true
+      },
+      "raw_answer": "Строка Any/Any/Stock/linuxcnc-uspace в таблице предназначена для использования только в целях симуляции (simulation ONLY) [2].",
+      "raw_refused": false,
+      "verification_rejected": false,
+      "verification_verdict": "",
+      "llm_metrics": {
+        "model": "gemma4:12b",
+        "created_at": "2026-12-28T06:45:04.82791921Z",
+        "done_reason": "stop",
+        "total_duration": 834748072,
+        "load_duration": 1076117,
+        "prompt_eval_count": 1141,
+        "prompt_eval_duration": 496368000,
+        "eval_count": 34,
+        "eval_duration": 187212000,
+        "thinking_chars": 0,
+        "response_chars": 126
+      },
+      "verification_metrics": {}
+    }
+  ]
+}

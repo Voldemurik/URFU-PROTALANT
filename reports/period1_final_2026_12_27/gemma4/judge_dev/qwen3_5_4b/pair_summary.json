@@ -1,0 +1,29 @@
+{
+  "answerer": "qwen3.5:4b",
+  "judge": "gemma4:12b",
+  "summary": {
+    "samples": 55.0,
+    "retrieval/recall@k": 1.0,
+    "retrieval/hit_rate": 1.0,
+    "retrieval/mrr": 1.0,
+    "retrieval/chunk_labeled_samples": 47.0,
+    "retrieval/chunk_recall@k": 0.9148936170212766,
+    "retrieval/chunk_hit_rate": 0.9148936170212766,
+    "retrieval/chunk_mrr": 0.7978723404255319,
+    "answer/token_f1": 0.5167143267492821,
+    "answer/must_include": 0.7730496453900709,
+    "citations/precision": 1.0,
+    "citations/recall": 1.0,
+    "citations/answered_with_citation": 1.0,
+    "answer/answered_rate": 0.9148936170212766,
+    "hallucination/false_refusal_rate": 0.0851063829787234,
+    "hallucination/trap_refusal_rate": 1.0,
+    "latency/mean_s": 1.7823795192150018,
+    "verification/rejected_rate": 0.0,
+    "judge/faithfulness": 0.9818181818181818,
+    "judge/completeness": 0.9727272727272728,
+    "judge/hallucination_rate": 0.018181818181818188
+  },
+  "judge_unparsed": 0,
+  "report_json": "/root/URFU-PROTALANT/reports/period1_final_2026_12_27/gemma4/judge_dev/qwen3_5_4b/report.json"
+}

@@ -1,0 +1,2 @@
+﻿answerer,judge,samples,answer/must_include,answer/token_f1,hallucination/trap_refusal_rate,hallucination/false_refusal_rate,answer/answered_rate,citations/precision,retrieval/recall@k,judge/faithfulness,judge/completeness,judge_unparsed,latency/mean_s,report_json
+qwen3.5:4b,qwen3.5:27b,55.0,0.7801,0.4743,1.0,0.0213,0.9787,1.0,1.0,0.9418,0.95,0,0.6366,/root/URFU-PROTALANT/reports/period1_final_2026_12_27/holdout_final/qwen3_5_4b/pairs/qwen3_5_4b__qwen3_5_27b_874accc818/report.json

@@ -1,0 +1,56 @@
+{
+  "document": "/root/URFU-PROTALANT/data/test_docs/LinuxCNC_Getting_and_Running_10_pages.md",
+  "document_sha256": "da7d7a4e484875c86c50360884c5c53d6a698fc822bf4fa23877ce8fc334b06a",
+  "dataset": "/root/URFU-PROTALANT/data/eval/holdout.jsonl",
+  "dataset_sha256": "aba17be3bb1dc84cb19e5ecc742a62657e5abed5603e89a0533ad9ffbc4a6b1f",
+  "split": null,
+  "limit": null,
+  "samples": 55,
+  "pairs": [
+    [
+      "qwen3.5:9b",
+      "qwen3.5:27b"
+    ]
+  ],
+  "base_config": {
+    "ollama": {
+      "host": "http://localhost:11434",
+      "timeout": 600.0
+    },
+    "embeddings": {
+      "model": "bge-m3",
+      "batch_size": 16,
+      "provider": "ollama",
+      "device": "cpu"
+    },
+    "llm": {
+      "model": "qwen3.5:0.8b",
+      "temperature": 0.1,
+      "num_ctx": 8192,
+      "think": false,
+      "max_tokens": 1024
+    },
+    "answer": {
+      "prompt_profile": "strict",
+      "verification": false
+    },
+    "chunking": {
+      "chunk_size": 900,
+      "chunk_overlap": 150,
+      "min_chunk_size": 80
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidates": 20,
+      "hybrid": true,
+      "bm25_normalization": "token",
+      "rrf_k": 60,
+      "min_score": 0.0,
+      "reranker_model": "",
+      "reranker_candidates": 20,
+      "reranker_batch_size": 8,
+      "reranker_device": "cpu"
+    },
+    "index_dir": "storage/index"
+  }
+}

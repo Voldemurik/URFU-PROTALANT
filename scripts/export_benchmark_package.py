@@ -33,6 +33,7 @@ DEFAULT_HOLDOUT_DATASET = Path("data/eval/holdout.jsonl")
 DEFAULT_DOCS_ROOT = Path("data/test_docs")
 DEFAULT_DOCUMENT = Path("data/test_docs/LinuxCNC_Getting_and_Running_10_pages.md")
 DEFAULT_REPORT_DIR = Path("reports/server_matrix_2026_12_27")
+DEFAULT_FINAL_SESSION_DIR = Path("reports/period1_final_2026_12_27")
 DEFAULT_OUT_DIR = Path("dist/linuxcnc-ru-110-v2")
 
 
@@ -91,17 +92,213 @@ def _metrics_table(rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def _session_row_line(label: str, row: dict[str, Any], *, is_reference: bool = False) -> str:
+    s = row["summary"]
+    n = int(s.get("samples", 0))
+    unparsed = int(row.get("judge_unparsed", 0))
+    if is_reference:
+        # Эталон 27.12 — всегда baseline на qwen3-embedding:0.6b без верификатора;
+        # в записи эталона FINAL_SUMMARY.json эти поля не дублируются.
+        mode = str(row.get("prompt_profile") or "baseline")
+        emb = str(row.get("embedding") or "qwen3-embedding:0.6b")
+        src = "эталон 27.12 (пересчёт is_refusal v3)"
+    else:
+        mode = str(row.get("prompt_profile") or "—")
+        if row.get("verification"):
+            mode += " + вериф."
+        emb = str(row.get("embedding") or "—")
+        src = "переиспользован замер 27.12" if row.get("reused_from") else "свежий замер сеанса"
+    return (
+        f"| {label} | `{row.get('answerer', '—')}` | `{emb}` | {mode} | {src} | {n} | "
+        f"{_fmt(s.get('answer/must_include'))} | {_fmt(s.get('answer/token_f1'))} | "
+        f"{_fmt(s.get('hallucination/trap_refusal_rate'))} | "
+        f"{_fmt(s.get('hallucination/false_refusal_rate'))} | "
+        f"{_fmt(s.get('judge/faithfulness'))} | {_fmt(s.get('judge/completeness'))} | "
+        f"{n - unparsed}/{n} |"
+    )
+
+
+def build_final_session_section(
+    summary: dict[str, Any],
+    *,
+    session_manifest: dict[str, Any] | None = None,
+    grid_report: dict[str, Any] | None = None,
+) -> str:
+    """Построить раздел карточки строго по реальному FINAL_SUMMARY.json итогового сеанса."""
+    created = str(summary.get("created_at") or "").split(" ")[0] or "дата в FINAL_SUMMARY.json"
+    version = summary.get("package_version", "—")
+    sel = summary.get("selection_on_dev") or {}
+    lines = [
+        f"## 7. Итоговый замер выбранных конфигураций периода 1 ({created}, пакет кода {version} для замеров, время UTC на сервере)",
+        "",
+        "Это результаты итогового серверного сеанса `run_period1_final_session.py`",
+        "(полный разбор, все 6 кандидатов на ответчика и ограничения — в репозитории",
+        "`reports/period1_final_2026_12_27/SESSION_REPORT.md` и `docs/evaluation.md`).",
+        f"«Пакет кода {version} для замеров» — это версия кода (Git-тег `v{version}`), которым на сервере",
+        "выполнялись сами замеры; пересборка пакета датасета новее версией только добавляет готовые",
+        "таблицы в эту карточку и не пересчитывает метрики.",
+        "",
+        "Во всех таблицах ниже числа даны через точку. Колонки `судья faith.` и `судья compl.` — это",
+        "средние баллы LLM-судьи по всем 55 строкам с разобранным вердиктом (включая ловушки и отказы,",
+        "которые судья оценивает не всегда последовательно), поэтому главными критериями выбора служат",
+        "детерминированные `must_include`, `trap_refusal` и `false_refusal` (`is_refusal` v3).",
+        "",
+        "Как гарантировалась честность проверки:",
+        "1. На открытой половине `dev` (55 вопросов) сравнивались 6 вариантов на ответчика:",
+        "   2 эмбеддера (`qwen3-embedding:0.6b`, `bge-m3`) × 3 режима (`baseline`, `strict`,",
+        "   `strict + verification`) при едином судье `qwen3.5:27b`.",
+        "2. Победитель для каждого ответчика выбирался заранее записанным в коде правилом,",
+        "   затем `selection_on_dev.json` сохранялся с контрольной суммой SHA-256 **до**",
+        "   старта проверки выбранных вариантов на `holdout`.",
+        f"   - SHA-256 `selection_on_dev.json`: `{summary.get('selection_on_dev_sha256', '—')}`",
+    ]
+    if session_manifest:
+        integ = session_manifest.get("selection_integrity_check")
+        if integ:
+            lines.append(f"   - Проверка неизменности файла после `holdout`: **{integ}**.")
+        locked_at = session_manifest.get("selection_locked_at")
+        if locked_at:
+            lines.append(f"   - Время фиксации выбора (до `holdout`, UTC на сервере): `{locked_at}`.")
+    lines.append(f"   - Версия правила выбора: `{sel.get('rule_version', '—')}`.")
+    lines += [
+        "3. На `holdout` запускался **только** выбранный вариант каждого ответчика (по одному",
+        "   разу). Если победил исходный `baseline` на `qwen3-embedding:0.6b` без верификатора,",
+        "   переиспользовался уже измеренный 27.12.2026 результат с пересчётом отказов `is_refusal` v3.",
+        "4. Метрики `dev` и `holdout` ниже приведены **раздельно** — среднее на 110 не считается.",
+        "",
+        "### Победители на `dev` (по предобъявленному правилу)",
+        "",
+        "| Ответчик | Победивший эмбеддер | Режим | Верификатор | Гейт ловушек | Обоснование |",
+        "|---|---|---|---|---|---|",
+    ]
+    for answerer, info in (sel.get("answerers") or {}).items():
+        w = info.get("winner", {})
+        mode = w.get("prompt_profile", "—")
+        reason = str(info.get("reason", "")).replace("|", "/").replace("\n", " ")
+        gate_note = "смягчён (100% нет ни у одного)" if info.get("gate_relaxed") else "trap_refusal = 1.0"
+        lines.append(
+            f"| `{answerer}` | `{w.get('embedding', '—')}` | `{mode}` | "
+            f"{'включён' if w.get('verification') else 'выключен'} | {gate_note} | {reason} |"
+        )
+
+    lines += [
+        "",
+        "### Контрольный замер выбранных конфигураций на закрытой половине `holdout` (55 вопросов)",
+        "",
+        "| Часть | Ответчик | Эмбеддер | Режим | Источник | Вопросов | must_include | token_f1 | trap_refusal | false_refusal | судья faith. | судья compl. | Судья JSON ок |",
+        "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    selected_rows = list(summary.get("holdout_selected") or [])
+    reference_rows = list(summary.get("holdout_baseline_27_12_reference") or [])
+    answerers_ordered = sorted({str(r.get("answerer") or "") for r in selected_rows + reference_rows})
+    for answerer in answerers_ordered:
+        for row in selected_rows:
+            if row.get("answerer") == answerer:
+                lines.append(_session_row_line("`holdout` (выбранный)", row))
+        for row in reference_rows:
+            if row.get("answerer") == answerer:
+                lines.append(_session_row_line("`holdout` (эталон 27.12)", row, is_reference=True))
+
+    lines += ["", "### Лучшие варианты `dev` каждого ответчика (для сравнения на тренировочной половине)", ""]
+    for answerer, info in (sel.get("answerers") or {}).items():
+        w = info.get("winner", {})
+        lines += [
+            f"- **`{answerer}`:** эмбеддер `{w.get('embedding')}`, режим `{w.get('prompt_profile')}`, "
+            f"верификатор {'включён' if w.get('verification') else 'выключен'}"
+            + (f" (`must_include` на `dev` = {_fmt(w.get('must_include'))})." if "must_include" in w else "."),
+        ]
+
+    stage3 = summary.get("stage3_grid") or {}
+    grid_best = stage3.get("best") or (grid_report or {}).get("best")
+    if grid_best:
+        criterion = str(stage3.get("selection_criterion") or (grid_report or {}).get("selection_criterion") or "chunk_mrr")
+        lines += [
+            "",
+            "### Перепрогон сетки разбиения шага 3.4 (только поиск на `dev`, без LLM)",
+            "",
+            f"- Критерий выбора: {criterion}.",
+            "- Лучшая строка: "
+            f"`chunk_size={grid_best.get('chunk_size')}`, `top_k={grid_best.get('top_k')}` — "
+            f"`chunk_mrr = {_fmt(grid_best.get('chunk_mrr'))}`, `chunk_recall = {_fmt(grid_best.get('chunk_recall'))}`, "
+            f"документный `mrr = {_fmt(grid_best.get('mrr'))}` (на одном документе потолок документного поиска = 1.0).",
+        ]
+
+    gemma = summary.get("gemma4") or {}
+    lines += ["", "### Дополнительная проверка `gemma4` из другого семейства моделей", ""]
+    status = gemma.get("status")
+    if status == "ok" or status == "partial":
+        if gemma.get("answerer_rows"):
+            lines += [
+                f"Ответчик `{gemma.get('model', 'gemma4:12b')}` на `dev` (`baseline`, эмбеддер `qwen3-embedding:0.6b`, судья `qwen3.5:27b`):",
+                "",
+                "| Роль | Ответчик | Судья | Вопросов | must_include | token_f1 | trap_refusal | false_refusal | судья faith. | судья compl. | Судья JSON ок |",
+                "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+            for r in gemma["answerer_rows"]:
+                s = r["summary"]
+                n = int(s.get("samples", 0))
+                lines.append(
+                    f"| ответчик (`dev`) | `{r['answerer']}` | `{r['judge']}` | {n} | "
+                    f"{_fmt(s.get('answer/must_include'))} | {_fmt(s.get('answer/token_f1'))} | "
+                    f"{_fmt(s.get('hallucination/trap_refusal_rate'))} | {_fmt(s.get('hallucination/false_refusal_rate'))} | "
+                    f"{_fmt(s.get('judge/faithfulness'))} | {_fmt(s.get('judge/completeness'))} | {n - int(r['judge_unparsed'])}/{n} |"
+                )
+            lines.append("")
+        if gemma.get("judge_rows"):
+            lines += [
+                f"Кросс-семейный судья `{gemma.get('model', 'gemma4:12b')}` оценивал **те же самые** базовые ответы `4b` и `9b` на `dev`, что и судья `27b`:",
+                "",
+                "| Ответчик | Кросс-судья | Вопросов | судья faith. | судья compl. | Судья JSON ок |",
+                "|---|---|---:|---:|---:|---:|",
+            ]
+            for r in gemma["judge_rows"]:
+                s = r["summary"]
+                n = int(s.get("samples", 0))
+                lines.append(
+                    f"| `{r['answerer']}` | `{r['judge']}` | {n} | "
+                    f"{_fmt(s.get('judge/faithfulness'))} | {_fmt(s.get('judge/completeness'))} | "
+                    f"{n - int(r['judge_unparsed'])}/{n} |"
+                )
+            lines.append("")
+        if status == "partial":
+            raw_errors = gemma.get("errors") or ["не все строки блока были получены"]
+            err_text = "; ".join(str(e) for e in raw_errors) if isinstance(raw_errors, list) else str(raw_errors)
+            lines.append(f"Часть шагов блока завершилась не полностью (`status = partial`): {err_text}.")
+    else:
+        lines.append(f"Блок не выполнен: статус `{status}` ({gemma.get('probe_error') or 'пропущен по настройке'}). Основные итоги `dev` и `holdout` сохранены до этого блока и не зависят от него.")
+
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _load_final_session_section(final_session_dir: Path | None) -> str:
+    if final_session_dir is None:
+        return ""
+    summary_path = final_session_dir / "FINAL_SUMMARY.json"
+    if not summary_path.is_file():
+        return ""
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    manifest_path = final_session_dir / "session_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else None
+    grid_path = final_session_dir / "stage3_grid_dev" / "chunk_grid.json"
+    grid = json.loads(grid_path.read_text(encoding="utf-8")) if grid_path.is_file() else None
+    return build_final_session_section(summary, session_manifest=manifest, grid_report=grid)
+
+
 def build_card(
     *,
     doc_bytes: bytes,
     dataset_bytes: bytes,
     holdout_rows: list[dict[str, Any]],
     dev_rows: list[dict[str, Any]],
+    final_session_section: str = "",
 ) -> str:
     doc_sha = _sha256_bytes(doc_bytes)
     dataset_sha = _sha256_bytes(dataset_bytes)
     holdout_table = _metrics_table(holdout_rows)
     dev_table = _metrics_table(dev_rows)
+    lim_num = 8 if final_session_section else 7
+    lic_num = 9 if final_session_section else 8
     return f"""---
 pretty_name: LinuxCNC-RU-110
 language:
@@ -273,7 +470,8 @@ python scripts/run_server_matrix.py --pairs qwen3.5:4b=qwen3.5:27b --dataset dat
 Полные тексты ответов, вердиктов и подробный разбор — в репозитории:
 `reports/server_matrix_2026_12_27/REPORT.md` и `docs/evaluation.md`.
 
-## 7. Честные ограничения набора (что он НЕ измеряет)
+{final_session_section}
+## {lim_num}. Честные ограничения набора (что он НЕ измеряет)
 
 1. **Один узкий источник.** Всего один 10-страничный фрагмент одного руководства (LinuxCNC 2.9,
    разделы 1.3–1.4). Набор не покрывает программирование G-кода, HAL, настройку осей, диагностику
@@ -296,7 +494,7 @@ python scripts/run_server_matrix.py --pairs qwen3.5:4b=qwen3.5:27b --dataset dat
    а не доля предложений с фактическими ошибками. Судья из того же семейства моделей, что и
    ответчик, может разделять его слепые зоны.
 
-## 8. Лицензии и как ссылаться
+## {lic_num}. Лицензии и как ссылаться
 
 Набор имеет **двойную лицензию** — это важно соблюдать при переразмещении:
 
@@ -332,6 +530,7 @@ def build_package(
     docs_root: Path = DEFAULT_DOCS_ROOT,
     document: Path = DEFAULT_DOCUMENT,
     report_dir: Path = DEFAULT_REPORT_DIR,
+    final_session_dir: Path | None = None,
     make_zip: bool = True,
 ) -> Path:
     errors = validate(dataset, docs_root, min_samples=100, min_traps=10)
@@ -396,6 +595,7 @@ def build_package(
         dataset_bytes=full_bytes,
         holdout_rows=holdout_rows,
         dev_rows=dev_rows,
+        final_session_section=_load_final_session_section(final_session_dir),
     )
     _write_lf_text(out_dir / "README.md", card)
 
@@ -422,10 +622,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET, help="полный JSONL набора (110 строк)")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="куда собрать папку пакета (по умолчанию dist/linuxcnc-ru-110-v2)")
     parser.add_argument("--no-zip", action="store_true", help="не создавать ZIP-архив рядом с папкой")
+    parser.add_argument(
+        "--final-session-dir",
+        type=Path,
+        default=DEFAULT_FINAL_SESSION_DIR,
+        help="папка итогового сеанса с FINAL_SUMMARY.json для добавления блока в карточку (если папки/файла нет — блок пропускается)",
+    )
+    parser.add_argument(
+        "--no-final-session",
+        action="store_true",
+        help="не добавлять блок итогового сеанса в карточку даже при наличии FINAL_SUMMARY.json",
+    )
     args = parser.parse_args(argv)
-    result = build_package(out_dir=args.out_dir, dataset=args.dataset, make_zip=not args.no_zip)
+    result = build_package(
+        out_dir=args.out_dir,
+        dataset=args.dataset,
+        final_session_dir=None if args.no_final_session else args.final_session_dir,
+        make_zip=not args.no_zip,
+    )
     print(f"Готово: {result}")
-    print("Внешняя публикация на Hugging Face Datasets / Zenodo не выполнялась — она делается с аккаунта владельца.")
+    print("Публикация на Hugging Face Datasets / Zenodo этим скриптом не выполняется — она делается с аккаунта владельца.")
     return 0
 
 
