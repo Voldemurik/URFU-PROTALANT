@@ -101,7 +101,7 @@ techdoc ask "What real-time kernels does LinuxCNC require to operate machinery?"
 
 **Актуальное состояние на 26.12.2026:**
 - В Git закоммичены 25-страничная вырезка `docs/LinuxCNC_Documentation_2.9.pdf` (страницы 56–80 полного PDF, разделы 1.1–1.2 — не 10-страничный Markdown!) и канонический файл `data/test_docs/LinuxCNC_Getting_and_Running_10_pages.md` (разделы 1.3–1.4, страницы 61–70 полного PDF = страницы 6–15 вырезки). Дубль `docs/LinuxCNC_Getting_and_Running_10_pages.md` удалён.
-- Локальная папка скриншотов `reports/pdf_audit/linuxcnc_25_pages_qa/` (около 8 МБ PNG) в Git **не хранится** и перенесена в локальный бэкап владельца вне репозитория; в `.md` на неё нет ссылок.
+- Локальная папка скриншотов `reports/pdf_audit/linuxcnc_25_pages_qa/` (около 8 МБ PNG) в Git **не хранится** и перенесена в локальный бэкап вне репозитория; в `.md` на неё нет ссылок.
 - `git diff --check` сейчас чист. Числа `before`/`after` аудита по полному 1347-страничному PDF см. в [отчёте аудита PDF](../pdf_audit/linuxcnc_step6_report.md) с его баннером.
 
 ## Итог

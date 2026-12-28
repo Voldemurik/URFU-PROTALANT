@@ -4,7 +4,7 @@ Copyright (c) 2026 Voldemurik, TechDoc Assistant.
 
 ## 1. Что лицензируется под CC BY 4.0
 
-Оригинальная авторская разметка в каталоге `data/eval/` — формулировки вопросов, выбор обязательных фактов `must_include`, теги, деление `dev`/`holdout` и структура наборов в файлах `linuxcnc_ru_110.jsonl`, `holdout.jsonl`, `sample_qa.jsonl` и `bm25_morphology_qa.jsonl` — предоставляется по лицензии **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+Оригинальная разметка в каталоге `data/eval/` — формулировки вопросов, выбор обязательных фактов `must_include`, теги, деление `dev`/`holdout` и структура наборов в файлах `linuxcnc_ru_110.jsonl`, `holdout.jsonl`, `sample_qa.jsonl` и `bm25_morphology_qa.jsonl` — предоставляется по лицензии **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
 Вы вправе распространять, копировать, изменять и использовать эту разметку, включая коммерческое использование, при соблюдении условий:
 
@@ -28,6 +28,6 @@ Copyright (c) 2026 Voldemurik, TechDoc Assistant.
 - при распространении этих эталонных текстов (отдельно или в составе производного набора) сохраняйте уведомления об авторских правах LinuxCNC (`Copyright (c) 2000-2020 LinuxCNC.org` / `Copyright (c) 2000-2022 LinuxCNC.org` — см. `docs/corpus.md` и `LICENSES/README.md`) и условия GFDL;
 - на производные от текста LinuxCNC фрагменты нельзя накладывать более строгие ограничения, противоречащие GFDL.
 
-Двойная маркировка здесь означает: авторская разметка (вопросы, теги, структура) — CC BY 4.0, текстовые пересказы/цитаты документации LinuxCNC — GFDL-1.1-or-later. Текст лицензии GFDL 1.1 лежит в репозитории в файле `LICENSES/GFDL-1.1.txt`, карта лицензий — в `LICENSES/README.md`. Официальная копия: https://www.gnu.org/licenses/old-licenses/fdl-1.1.html.
+Двойная маркировка здесь означает: разметка (вопросы, теги, структура) — CC BY 4.0, текстовые пересказы/цитаты документации LinuxCNC — GFDL-1.1-or-later. Текст лицензии GFDL 1.1 лежит в репозитории в файле `LICENSES/GFDL-1.1.txt`, карта лицензий — в `LICENSES/README.md`. Официальная копия: https://www.gnu.org/licenses/old-licenses/fdl-1.1.html.
 
 Исходный код проекта (включая `scripts/build_linuxcnc_ru_benchmark.py`) лицензирован по MIT (`LICENSE`).

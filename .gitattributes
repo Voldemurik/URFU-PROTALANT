@@ -1,4 +1,4 @@
-# Файлы серверных отчётов выдаём и храним с LF, чтобы SHA256SUMS.txt совпадал на любой ОС.
+# Файлы серверных отчётов сохраняются с LF, чтобы SHA256SUMS.txt совпадал на любой ОС.
 reports/server_matrix_2026_12_27/** text eol=lf
 # Исходные серверные summary.csv записаны модулем csv с CRLF — сохраняем их побайтово при выгрузке на любой ОС.
 reports/server_matrix_2026_12_27/holdout/summary.csv text eol=crlf

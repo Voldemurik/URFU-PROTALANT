@@ -23,5 +23,5 @@ training/output/
 reports/**/ckpt.json
 reports/**/indexes/
 dist/
-# Исключение выше: config.yaml внутри answers/ серверных отчётов мы публикуем в Git
+# Исключение выше: config.yaml внутри answers/ серверных отчётов публикуется в Git
 !reports/**/answers/**/config.yaml

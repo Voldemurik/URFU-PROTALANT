@@ -56,7 +56,7 @@ if [[ "$SKIP_SYSTEM" -eq 0 ]]; then
   fi
 
   # Настройки лимитов Ollama: одновременно в памяти максимум отвечающая + эмбеддер;
-  # перед судьёй наш скрипт явно выгружает их через keep_alive: 0.
+  # перед судьёй скрипт явно выгружает их через keep_alive: 0.
   if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files ollama.service >/dev/null 2>&1 \
       && systemctl cat ollama.service >/dev/null 2>&1; then
     $SUDO mkdir -p /etc/systemd/system/ollama.service.d
